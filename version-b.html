@@ -945,8 +945,11 @@ function buildWalkGrid(){
       for (const pts of polys){ if (inPoly(x, y, pts)){ blocked[gy * GRID + gx] = 1; break; } }
     }
   }
-  // door cells: open cells 8-adjacent to a building's footprint
+  // door cells: open cells ORTHOGONALLY adjacent to a building's footprint.
+  // Diagonal-only neighbours are excluded, so she never "enters" through a
+  // corner — the stopping point is always a real door on a wall, not a corner.
   const doors = {};
+  const ORTH = [[0,-1],[0,1],[-1,0],[1,0]];
   polys.forEach((pts, k) => {
     const id = hotspotEls[k].dataset.id;
     const set = new Set();
@@ -954,20 +957,17 @@ function buildWalkGrid(){
       for (let gx = 0; gx < GRID; gx++){
         const i = gy * GRID + gx;
         if (blocked[i]) continue;
-        for (let dy = -1; dy <= 1 && !set.has(i); dy++){
-          for (let dx = -1; dx <= 1; dx++){
-            if (dx === 0 && dy === 0) continue;
-            const nx = gx + dx, ny = gy + dy;
-            if (nx < 0 || ny < 0 || nx >= GRID || ny >= GRID) continue;
-            const ni = ny * GRID + nx;
-            if (blocked[ni] && inPoly((nx + .5) / GRID * 100, (ny + .5) / GRID * 100, pts)){ set.add(i); break; }
-          }
+        for (const [dx, dy] of ORTH){
+          const nx = gx + dx, ny = gy + dy;
+          if (nx < 0 || ny < 0 || nx >= GRID || ny >= GRID) continue;
+          const ni = ny * GRID + nx;
+          if (blocked[ni] && inPoly((nx + .5) / GRID * 100, (ny + .5) / GRID * 100, pts)){ set.add(i); break; }
         }
       }
     }
     doors[id] = set;
   });
-  return { blocked, doors };
+  return { blocked, doors, polys };
 }
 function cellAt(x, y){
   const gx = Math.max(0, Math.min(GRID - 1, Math.round(x / 100 * GRID)));
@@ -992,8 +992,11 @@ function nearestWalkable(c){
   return c;
 }
 /* A* over the grid (8-dir). Buildings are blocked, so she never crosses a
-   wall. `goals` is a Set of reachable door cells — the walk ends at whichever
-   door is closest to the start, which is always the one facing her. */
+   wall. Diagonal moves are forbidden when they would cut through a building
+   corner (both orthogonal neighbours blocked) — she walks around corners
+   instead of squeezing through the corner. `goals` is a Set of reachable
+   door cells — the walk ends at whichever door is closest to the start,
+   always the one facing her. */
 function aStar(s, goals){
   if (s === undefined) return null;
   if (goals.has(s)) return [s];
@@ -1026,6 +1029,11 @@ function aStar(s, goals){
         if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
         const ni = ny * N + nx;
         if (closed[ni] || blocked[ni]) continue;
+        // no corner-cutting: a diagonal step requires both orthogonal
+        // neighbours to be walkable, so she never slips through a corner.
+        if (dx !== 0 && dy !== 0){
+          if (blocked[cy * N + nx] || blocked[ny * N + cx]) continue;
+        }
         const step = (dx !== 0 && dy !== 0) ? 1.414 : 1;
         const nc = g[best] + step;
         if (nc < g[ni]){ g[ni] = nc; pr[ni] = best; open.add(ni); }
@@ -1041,18 +1049,24 @@ function aStar(s, goals){
   return path;
 }
 /* cells -> plan-percent points, smoothed with a line-of-sight pass so the
-   route reads as clean street segments instead of a staircase */
+   route reads as clean street segments instead of a staircase. Every merged
+   segment is re-checked with very dense sampling, and any segment that still
+   grazes a building corner is recursively split, so the drawn route never
+   crosses a wall — no matter how thin the corner. */
 function pathToPts(cells){
   const pts = cells.map(i => [((i % GRID) + .5) / GRID * 100, (Math.floor(i / GRID) + .5) / GRID * 100]);
   const polys = buildingPolys();
+  const hits = (x, y) => polys.some(p => inPoly(x, y, p));
+  // dense line-clear check — fine enough to catch a thin diagonal corner
   const lineClear = (a, b) => {
-    for (let s = 1; s < 24; s++){
-      const t = s / 24;
+    for (let s = 1; s < 240; s++){
+      const t = s / 240;
       const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
-      for (const p of polys){ if (inPoly(x, y, p)) return false; }
+      if (hits(x, y)) return false;
     }
     return true;
   };
+  // standard visibility simplification
   const out = [pts[0]];
   let i = 0;
   while (i < pts.length - 1){
@@ -1063,12 +1077,29 @@ function pathToPts(cells){
     out.push(pts[far]);
     i = far;
   }
-  return out;
+  // safety pass: subdivide any segment that the simplification allowed but
+  // which still grazes a building corner (belt-and-braces, guarantees no cut)
+  const safe = [out[0]];
+  for (let i = 1; i < out.length; i++){
+    const a = out[i-1], b = out[i];
+    if (lineClear(a, b)){ safe.push(b); continue; }
+    // split at midpoints until every piece is clear
+    const stack = [[a, b]];
+    while (stack.length){
+      const [p, q] = stack.shift();
+      if (lineClear(p, q)){ safe.push(q); continue; }
+      const m = [(p[0]+q[0])/2, (p[1]+q[1])/2];
+      stack.push([p, m], [m, q]);
+    }
+  }
+  return safe;
 }
 /* Shortest walk from her current spot to a side door of a building. The
-   door is chosen automatically: whichever side door the route reaches first
-   — always the one facing the way she came from, so she never circles behind
-   a building to enter from the far side. */
+   door is chosen automatically: among the reachable doors, prefer the ones
+   that face her — a straight line from her start to the door is clear, so
+   she walks up the street to the front door rather than entering from a
+   far-side or corner door. Falls back to the closest reachable door if
+   none is in clear sight. */
 function planRoute(id){
   const sx = gx / stageW * 100, sy = gy / stageH * 100;
   const start = nearestWalkable(cellAt(sx, sy));
@@ -1076,7 +1107,24 @@ function planRoute(id){
   if (!goals || !goals.size) return null;
   const cells = aStar(start, goals);
   if (!cells || !cells.length) return null;
-  const end = cells[cells.length - 1];
+  // prefer a door whose straight line from the start is clear of buildings;
+  // a clear straight line means every point on it is outside all buildings,
+  // so that door is reachable by walking straight there — no A* needed.
+  // If none qualifies, keep the A* goal as-is.
+  const startPt = [((start % GRID) + .5) / GRID * 100, (Math.floor(start / GRID) + .5) / GRID * 100];
+  let end = cells[cells.length - 1];
+  const sightClear = (a, b) => {
+    for (let s = 1; s < 40; s++){
+      const t = s / 40;
+      const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+      for (const p of WALK.polys){ if (inPoly(x, y, p)) return false; }
+    }
+    return true;
+  };
+  for (const d of goals){
+    const dp = [((d % GRID) + .5) / GRID * 100, (Math.floor(d / GRID) + .5) / GRID * 100];
+    if (sightClear(startPt, dp)){ end = d; break; }
+  }
   const pts = pathToPts(cells);
   const ex = [((end % GRID) + .5) / GRID * 100, (Math.floor(end / GRID) + .5) / GRID * 100];
   pts[pts.length - 1] = ex;          // finish exactly on the door

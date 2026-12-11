@@ -67,12 +67,7 @@
     font-size:1.02em;letter-spacing:.14em;text-transform:uppercase;
     white-space:nowrap;line-height:1;
     color:rgba(56,53,45,.9);
-    padding:.62em .78em;
-    background:rgba(243,237,226,.94);
-    border:1px solid rgba(92,70,50,.24);
-    border-radius:2px;
-    box-shadow:0 2px 8px rgba(56,45,32,.11);
-    opacity:0;transition:opacity 1.1s var(--ease),color .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease);
+    opacity:0;transition:opacity 1.1s var(--ease),color .45s var(--ease),text-shadow .45s var(--ease);
   }
   .plate b{font-weight:400;font-size:.92em;letter-spacing:.1em;color:rgba(133,84,54,.78);transition:color .45s var(--ease)}
   .plate .tick{
@@ -82,7 +77,7 @@
   .plate[data-id="life"] .tick{height:1.3em}
   .plate[data-id="people"] .tick{height:1.8em}
   .plate.on{opacity:.92}
-  .plate:hover,.plate.hov{color:var(--ink);background:rgba(248,239,222,.98);border-color:rgba(177,80,47,.58);box-shadow:0 3px 12px rgba(56,45,32,.15)}
+  .plate:hover,.plate.hov{color:var(--ink);text-shadow:0 1px 6px rgba(243,237,226,.9)}
   .plate:hover b,.plate.hov b{color:var(--accent)}
   @media (max-width:760px){
     .plate:not([data-id="people"]):not([data-id="work"]){display:none}
@@ -423,6 +418,18 @@ const rooms   = [...document.querySelectorAll('.room')];
 
 const PLACE_IDS = ['work','coffee','film','life','people','writing'];
 
+/* ------------------------------------------------------- building doorways
+   Where she walks to before a room opens — the front step of each building,
+   in plan percentages. She approaches from wherever she currently stands. */
+const DOOR = {
+  work:    [52.8, 49.6],
+  writing: [40.0, 51.6],
+  film:    [44.0, 61.6],
+  coffee:  [74.6, 66.6],
+  life:    [52.0, 84.4],
+  people:  [56.6, 73.0]
+};
+
 /* --------------------------------------------------------------- the route
    percentages of the plan; a slow walk from the open road, across the
    crossing, along the street and up into the square. */
@@ -665,6 +672,7 @@ const START_MS = 900;       // she appears
 const IN_MS    = 700;       // fade-in
 let done = false, arrivedAt = 0;
 let fastMode = false;
+let walkingTo = false;   // true while she's walking to a chosen building
 
 function progressAt(t){
   // distance along the route: slow to set off, steady, slow to arrive
@@ -733,7 +741,7 @@ function frame(now){
   if (!startTime) startTime = now - T0 * 1000;
   const el = now - startTime;
 
-  if (SAMP && !done){
+  if (SAMP && !done && !walkingTo){
     const t = Math.min(1, Math.max(0, (el - START_MS) / walkMs));
     const u = progressAt(t);
     const p = pointAt(u);
@@ -834,24 +842,50 @@ function releaseHover(e){
 hotspotEls.forEach(el => {
   el.addEventListener('pointerenter', () => hover(el.dataset.id));
   el.addEventListener('pointerleave', releaseHover);
-  el.addEventListener('click', () => open(el.dataset.id, el));
+  el.addEventListener('click', () => walkTo(el.dataset.id, el));
 });
 plateEls.forEach(el => {
   el.addEventListener('pointerenter', () => hover(el.dataset.id));
   el.addEventListener('pointerleave', releaseHover);
   el.addEventListener('focus', () => hover(el.dataset.id));
   el.addEventListener('blur', () => hover(null));
-  el.addEventListener('click', () => open(el.dataset.id, el));
+  el.addEventListener('click', () => walkTo(el.dataset.id, el));
 });
 navEls.forEach(el => {
   el.addEventListener('pointerenter', () => hover(el.dataset.id));
   el.addEventListener('pointerleave', releaseHover);
-  el.addEventListener('click', () => open(el.dataset.id, el));
+  el.addEventListener('click', () => walkTo(el.dataset.id, el));
 });
 
 /* ------------------------------------------------------------------ rooms */
 const visited = new Set();
 let activeRoom = null, busy = false;
+
+/* Walk her from wherever she stands to the doorway of `id`, then open. */
+function walkTo(id, from){
+  const door = DOOR[id];
+  if (REDUCED || !door || !SAMP){ open(id, from); return; }
+  const tx = door[0] / 100 * stageW, ty = door[1] / 100 * stageH;
+  const x0 = gx, y0 = gy;
+  const dist = Math.hypot(tx - x0, ty - y0);
+  if (dist < 6){ open(id, from); return; }
+
+  busy = true;
+  const dur = Math.min(2600, Math.max(900, dist * 7));
+  const t0 = performance.now();
+  (function step(now){
+    let p = Math.min(1, (now - t0) / dur);
+    const e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;   // ease in-out
+    gx = x0 + (tx - x0) * e; gy = y0 + (ty - y0) * e;
+    const moving = p < .98;
+    const phase = (dist * e) / Math.max(8, gsize * 0.55) * Math.PI;
+    clearGirl();
+    drawGirl(gx, gy, gsize, phase, moving, now / 1000);
+    lastX = gx; lastY = gy;
+    if (p < 1){ requestAnimationFrame(step); }
+    else { done = true; arrivedAt = performance.now(); busy = false; open(id, from); }
+  })(performance.now());
+}
 
 function open(id, from){
   if (busy || activeRoom) return;

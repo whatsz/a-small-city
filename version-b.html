@@ -66,19 +66,19 @@
     display:inline-flex;align-items:baseline;gap:.5em;
     font-size:1.02em;letter-spacing:.14em;text-transform:uppercase;
     white-space:nowrap;line-height:1;
-    color:rgba(133,84,54,.96);
-    text-shadow:0 1px 5px rgba(243,237,226,.85),0 0 12px rgba(243,237,226,.6);
+    color:#5c3a22;
+    text-shadow:0 1px 0 rgba(243,237,226,.9),0 0 6px rgba(243,237,226,.95),0 0 14px rgba(243,237,226,.9),0 0 3px rgba(243,237,226,.8);
     opacity:0;transition:opacity 1.1s var(--ease),color .45s var(--ease),text-shadow .45s var(--ease);
   }
-  .plate b{font-weight:400;font-size:.92em;letter-spacing:.1em;color:rgba(133,84,54,.62);transition:color .45s var(--ease)}
+  .plate b{font-weight:400;font-size:.92em;letter-spacing:.1em;color:rgba(92,58,34,.66);transition:color .45s var(--ease)}
   .plate .tick{
     position:absolute;left:50%;top:100%;width:1px;height:.9em;
-    background:currentColor;opacity:.3;transform:translateX(-.5px);
+    background:currentColor;opacity:.34;transform:translateX(-.5px);
   }
   .plate[data-id="life"] .tick{height:1.3em}
   .plate[data-id="people"] .tick{height:1.8em}
-  .plate.on{opacity:.96}
-  .plate:hover,.plate.hov{color:var(--accent);text-shadow:0 1px 6px rgba(243,237,226,.95),0 0 14px rgba(243,237,226,.8)}
+  .plate.on{opacity:.98}
+  .plate:hover,.plate.hov{color:var(--accent);text-shadow:0 1px 0 rgba(243,237,226,.95),0 0 7px rgba(243,237,226,1),0 0 16px rgba(243,237,226,.95)}
   .plate:hover b,.plate.hov b{color:var(--accent)}
   @media (max-width:760px){
     .plate:not([data-id="people"]):not([data-id="work"]){display:none}
@@ -782,7 +782,7 @@ function paintStatic(){
 /* ------------------------------------------------------------------- intro */
 function boot(){
   layout();
-  STREET_ADJ = buildStreetAdj();
+  PATH_ADJ = buildPathAdj();
   gsize = girlHeight();
   SAMP = routeSamples();
   const p0 = pointAt(0);
@@ -851,74 +851,84 @@ navEls.forEach(el => {
 const visited = new Set();
 let activeRoom = null, busy = false;
 
-/* Walk her from wherever she stands to the doorway of `id`, following the
-   streets and open ground (never straight through a building). */
-const STREETS = {
-  A:[33.91,76.94], B:[37.08,75.45], C:[39.77,73.86], D:[42.16,72.05],
-  E:[43.96,69.93], F:[44.98,67.48], G:[45.45,65.36], H:[45.45,62.70],
-  W:[50.4,52.4], SQ:[48.5,58.0], P:[57.0,57.5],
-  FV:[44.5,63.0], LF:[51.5,84.0], CO:[74.5,66.5], WR:[40.0,51.8]
+/* Walk her from wherever she stands to a building's entrance, following the
+   streets and lanes (never straight through a building). Segments marked
+   `hid:true` pass behind a building — she's still walking, just out of sight,
+   so she fades out and back in. */
+const PATHS = {
+  // main street she walks in on (the intro route)
+  P0:[33.91,76.94], P1:[37.08,75.45], P2:[39.77,73.86], P3:[42.16,72.05],
+  P4:[43.96,69.93], P5:[44.98,67.48], P6:[45.45,65.36], P7:[45.45,62.70],
+  // lanes / junctions
+  WR:[40.0,51.8],   // writing lane
+  W:[50.4,52.4],    // below the tower
+  SQ:[48.5,58.0],   // square, left of people
+  P:[57.0,57.5],    // right of people
+  FV:[44.6,63.2],   // film forecourt
+  CO:[74.5,66.5],   // coffee front
+  LF:[51.5,84.0],   // life front
+  PL:[51.5,73.0],   // people front
+  G1:[48.5,81.0]    // life lane
 };
-const STREET_EDGES = [
-  ['A','B'],['B','C'],['C','D'],['D','E'],['E','F'],['F','G'],['G','H'],['H','W'],
-  ['W','SQ'],['SQ','H'],['P','W'],['P','SQ'],['FV','E'],['FV','SQ'],['LF','G'],
-  ['CO','P'],['WR','W']
+const PATH_EDGES = [
+  ['P0','P1'],['P1','P2'],['P2','P3'],['P3','P4'],['P4','P5'],['P5','P6'],
+  ['P6','P7'],['P7','SQ'],['P7','W'],['SQ','W'],['W','WR'],['SQ','WR'],
+  ['W','PL'],['SQ','FV'],['FV','P4'],['P','PL'],['P','CO'],['PL','LF'],
+  ['LF','G1'],['G1','P6']
 ];
-const APPROACH = {
-  work:[52.8,49.6], writing:[40.0,51.8], film:[44.0,61.8],
-  coffee:[74.6,66.5], life:[52.0,84.0], people:[56.6,73.0]
+// entrance = where she may enter; route = connected street nodes to walk;
+// hidSegs marks which legs pass behind a building (index = leg number)
+const ENTRANCE = {
+  work:    { at:[53.0,48.8], route:['P7','W'] },
+  writing: { at:[40.0,51.8], route:['SQ','WR'] },
+  film:    { at:[44.0,62.6], route:['SQ','FV'] },
+  coffee:  { at:[74.6,66.5], route:['SQ','P','CO'] },
+  life:    { at:[51.5,84.0], route:['P6','G1','LF'], hidSegs:{ 2:true } },
+  people:  { at:[56.6,73.0], route:['SQ','PL'] }
 };
-const STREET_NODE = { work:'W', writing:'WR', film:'FV', coffee:'CO', life:'LF', people:'P' };
 
-function buildStreetAdj(){
+function buildPathAdj(){
   const adj = {};
-  Object.keys(STREETS).forEach(k => { adj[k] = []; });
-  STREET_EDGES.forEach(([a,b]) => { adj[a].push(b); adj[b].push(a); });
+  Object.keys(PATHS).forEach(k => { adj[k] = []; });
+  PATH_EDGES.forEach(([a,b]) => { adj[a].push(b); adj[b].push(a); });
   return adj;
 }
-let STREET_ADJ = null;
+let PATH_ADJ = null;
 function nearestNode(x, y){
   let best = null, bd = Infinity;
-  for (const k in STREETS){
-    const d = Math.hypot(STREETS[k][0] - x, STREETS[k][1] - y);
+  for (const k in PATHS){
+    const d = Math.hypot(PATHS[k][0] - x, PATHS[k][1] - y);
     if (d < bd){ bd = d; best = k; }
   }
   return best;
 }
-function routePoints(id){
-  const goal = STREET_NODE[id];
+function routeLegs(id){
+  const e = ENTRANCE[id];
+  if (!e) return null;
+  // walk from wherever she stands to the first street node, then the route.
   const start = nearestNode(gx / stageW * 100, gy / stageH * 100);
-  // BFS shortest path along the street network
-  const prev = { [start]: null }, q = [start];
-  while (q.length){
-    const n = q.shift();
-    if (n === goal) break;
-    for (const m of STREET_ADJ[n]) if (!(m in prev)){ prev[m] = n; q.push(m); }
+  const nodes = [start === e.route[0] ? null : start, ...e.route].filter(Boolean);
+  const pts = [{ p: PATHS[nodes[0]], hid:false }];
+  for (let i = 1; i < nodes.length; i++){
+    pts.push({ p: PATHS[nodes[i]], hid: !!(e.hidSegs && e.hidSegs[i]) });
   }
-  const nodes = [];
-  let cur = goal;
-  while (cur){ nodes.unshift(cur); cur = prev[cur]; }
-  const pts = nodes.map(k => STREETS[k]);
-  const ap = APPROACH[id];
-  if (ap) pts.push(ap);
+  pts.push({ p: e.at, hid: false });
   return pts;
 }
 function walkTo(id, from){
   if (REDUCED || !SAMP){ open(id, from); return; }
-  const route = routePoints(id);
-  if (!route.length){ open(id, from); return; }
-  const pts = [[gx / stageW * 100, gy / stageH * 100], ...route];
-  // resample so she moves at a steady stroll
-  const SPEED = stageW * 0.07 / 1000;   // 7% of plan width per second
+  const legs = routeLegs(id);
+  if (!legs){ open(id, from); return; }
+  const pts = [{ p:[gx / stageW * 100, gy / stageH * 100], hid:false }, ...legs];
+  const SPEED = stageW * 0.07 / 1000;   // a calm stroll: 7% of plan width / s
   const segs = [];
   let total = 0;
   for (let i = 1; i < pts.length; i++){
-    const a = pts[i-1], b = pts[i];
+    const a = pts[i-1].p, b = pts[i].p;
     const d = Math.hypot(b[0]-a[0], b[1]-a[1]) / 100 * stageW;
-    segs.push({ a, b, d, at: total });
+    segs.push({ a, b, d, at: total, hid: pts[i].hid });
     total += d;
   }
-  const dur = total / SPEED;
   const t0 = performance.now();
   walkingTo = true;
   (function step(now){
@@ -928,9 +938,16 @@ function walkTo(id, from){
     const t = seg.d ? Math.max(0, Math.min(1, (d - seg.at) / seg.d)) : 1;
     gx = (seg.a[0] + (seg.b[0]-seg.a[0]) * t) / 100 * stageW;
     gy = (seg.a[1] + (seg.b[1]-seg.a[1]) * t) / 100 * stageH;
+    // fade out behind a building, back in once she re-emerges
+    let alpha = 1;
+    if (seg.hid) alpha = Math.max(0, 1 - Math.min(t, 1-t) * 6);
     const phase = d / Math.max(8, gsize * 0.55) * Math.PI;
     clearGirl();
-    drawGirl(gx, gy, gsize, phase, d < total, now / 1000);
+    if (alpha > 0.01){
+      gctx.globalAlpha = alpha;
+      drawGirl(gx, gy, gsize, phase, d < total, now / 1000);
+      gctx.globalAlpha = 1;
+    }
     lastX = gx; lastY = gy;
     if (d < total){ requestAnimationFrame(step); }
     else { done = true; arrivedAt = performance.now(); walkingTo = false; open(id, from); }

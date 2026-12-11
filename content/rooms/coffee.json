@@ -1,0 +1,18 @@
+{
+  "id": "coffee",
+  "number": "02",
+  "title_pre": "The cheapest ",
+  "title_em": "third place",
+  "title_post": ".",
+  "paragraphs": [
+    "A café is a room you can rent with the price of a cup. I go for the window, the noise, and the fact that nobody asks me what I am doing there.",
+    "Half of this city was probably drawn on the back of a receipt in one."
+  ],
+  "list": [
+    { "label": "espresso", "num": "01" },
+    { "label": "window seats", "num": "02" },
+    { "label": "strangers", "num": "03" },
+    { "label": "long conversation", "num": "04" }
+  ],
+  "media": []
+}

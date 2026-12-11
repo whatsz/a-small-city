@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>媒体示例位预览 · work</title>
+<style>
+  :root{--ease:cubic-bezier(.2,.7,.2,1)}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eceae2;color:#1a1c18;
+    font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:48px clamp(20px,5vw,40px) 80px}
+  .eyebrow{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;color:rgba(26,28,24,.44);margin-bottom:clamp(18px,3vh,34px)}
+  .eyebrow i{display:block;width:44px;height:1px;background:rgba(26,28,24,.14);flex:0 0 auto}
+  h1{font-size:clamp(28px,3.6vw,46px);line-height:1.08;font-weight:500;margin:0 0 18px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:#61725a}
+  p.lead{font-size:clamp(15px,1.22vw,18px);line-height:1.72;color:rgba(26,28,24,.72);margin:0;max-width:44ch}
+
+  /* ---- 媒体示例样式（和网站 room 里一致）---- */
+  .media{margin:clamp(26px,3.4vh,40px) 0 0;display:grid;gap:clamp(18px,2.2vw,26px)}
+  .media.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  figure{margin:0}
+  figure img,figure video{display:block;width:100%;height:auto;
+    border:1px solid rgba(26,28,24,.14);border-radius:2px;background:rgba(26,28,24,.14)}
+  figcaption{margin-top:10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(26,28,24,.44);font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .media-note{margin-top:16px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(26,28,24,.44);font-family:ui-monospace,"SF Mono",Menlo,monospace}
+
+  /* 说明卡片 */
+  .hint{margin-top:40px;border-top:1px solid rgba(26,28,24,.14);padding-top:20px;
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;line-height:1.8;
+    color:rgba(26,28,24,.6)}
+  .hint code{background:rgba(26,28,24,.06);padding:1px 6px;border-radius:3px;font-size:11px}
+  .hint b{color:#1a1c18;font-weight:600}
+  @media (max-width:640px){.media.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><span>01</span><i></i><span>work</span></div>
+  <h1>A structure for <em>messy</em> things.</h1>
+  <p class="lead">这是 room 内容页的「图片 / 视频」示例位预览。下面的占位框展示后期加入图文视频后的排版效果 —— 换成你的真实文件即可。</p>
+
+  <div class="media">
+    <figure>
+      <img src="media/work-photo-1.webp" alt="图片位占位">
+      <figcaption>photo · 单张大图（说明文字写在这行）</figcaption>
+    </figure>
+
+    <div class="media grid2">
+      <figure>
+        <img src="media/work-photo-1.webp" alt="并排图片占位">
+        <figcaption>photo · 两张并排</figcaption>
+      </figure>
+      <figure>
+        <video controls poster="media/work-video-poster.webp">
+          <source src="" type="video/mp4">
+        </video>
+        <figcaption>video · 视频位（本地文件或外链）</figcaption>
+      </figure>
+    </div>
+
+    <p class="media-note">以上占位框 = 后期放图文视频的位置，替换 src 即可</p>
+  </div>
+
+  <div class="hint">
+    <b>后期自己怎么改</b><br>
+    改文字：编辑 <code>index.html</code> 里对应 room 的 <code>&lt;h1&gt;</code> / <code>&lt;p&gt;</code><br>
+    换图片：把图片放进 <code>media/</code>，把占位 <code>&lt;img src="..."&gt;</code> 改成你的文件名<br>
+    加视频：本地文件放 <code>media/</code> 改 <code>&lt;source src&gt;</code>；或整段换成 B 站/YouTube 的 <code>&lt;iframe&gt;</code><br>
+    改完刷新浏览器即可预览；上线后重新上传就同步到公开网址
+  </div>
+</div>
+</body>
+</html>

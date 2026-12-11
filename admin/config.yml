@@ -1,0 +1,75 @@
+backend:
+  # 用 Netlify 托管 + Netlify Identity 免费登录（git-gateway）
+  # 部署到 Netlify 后，在 Netlify 后台开启 Identity 即可邮箱验证码登录
+  name: git-gateway
+  branch: main
+
+# 图片/视频上传后存放的目录（网站可直接引用）
+# 用绝对路径 /media 确保上传落到仓库根目录的 media/，网站以 /media/... 引用
+media_folder: "/media"
+public_folder: "/media"
+
+# 后台界面语言与站点信息
+site_url: https://个人网站.netlify.app
+locale: "zh_Hans"
+
+collections:
+  # ============ 六栋楼内容 ============
+  - name: "rooms"
+    label: "🏠 六栋楼内容"
+    label_singular: "楼内容"
+    folder: "content/rooms"
+    format: "json"
+    create: false
+    extension: "json"
+    slug: "{{id}}"
+    sortable_fields: [number, title_pre]
+    preview_path: "/"
+    fields:
+      - { label: "标识 (id)", name: "id", widget: "string", hint: "建筑英文标识，勿改（work/coffee/film/life/people/writing）", pattern: ["^[a-z]+$", "只允许小写字母"] }
+      - { label: "编号", name: "number", widget: "string", required: false, hint: "如 01、02，显示在标题上方" }
+
+      - label: "标题"
+        name: "标题"
+        widget: "object"
+        collapsed: false
+        fields:
+          - { label: "斜体词前的文字", name: "title_pre", widget: "string" }
+          - { label: "斜体强调词", name: "title_em", widget: "string", hint: "显示为斜体/强调色的那个词" }
+          - { label: "斜体词后的文字", name: "title_post", widget: "string", required: false }
+
+      - label: "正文段落"
+        name: "paragraphs"
+        widget: "list"
+        field: { label: "一段文字", name: "text", widget: "text" }
+        hint: "每条一段；可增删、拖动排序"
+
+      - label: "列表项"
+        name: "list"
+        widget: "list"
+        fields:
+          - { label: "文字", name: "label", widget: "string" }
+          - { label: "编号", name: "num", widget: "string", default: "01" }
+        hint: "右侧列表，如 contracts / tenders …"
+
+      - label: "图片 / 视频"
+        name: "media"
+        widget: "list"
+        label_singular: "媒体"
+        collapsed: true
+        types:
+          - label: "图片"
+            name: "image"
+            widget: "object"
+            fields:
+              - { label: "图片", name: "src", widget: "image", hint: "上传或选择 media 里的图" }
+              - { label: "说明文字", name: "caption", widget: "string", required: false }
+              - { label: "替代文字(alt)", name: "alt", widget: "string", required: false, default: "" }
+          - label: "视频"
+            name: "video"
+            widget: "object"
+            fields:
+              - { label: "视频文件或外链", name: "src", widget: "string", hint: "上传文件会自动填路径；也可贴 mp4 直链" }
+              - { label: "封面图", name: "poster", widget: "image", required: false }
+              - { label: "说明文字", name: "caption", widget: "string", required: false }
+        hint: "点「添加 图片 / 视频」即可往这栋楼加内容"

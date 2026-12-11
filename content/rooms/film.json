@@ -1,0 +1,18 @@
+{
+  "id": "film",
+  "number": "03",
+  "title_pre": "One film, ",
+  "title_em": "slowly",
+  "title_post": ".",
+  "paragraphs": [
+    "I am trying to make a film about the distance between what a city looks like and what it feels like to live in one. It is going badly, and I keep going.",
+    "The dark room is here because a cinema is the only building in the city where sitting still is the point."
+  ],
+  "list": [
+    { "label": "a film in progress", "num": "01" },
+    { "label": "notes", "num": "02" },
+    { "label": "light tests", "num": "03" },
+    { "label": "night shooting", "num": "04" }
+  ],
+  "media": []
+}

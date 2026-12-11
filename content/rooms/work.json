@@ -1,0 +1,39 @@
+{
+  "id": "work",
+  "number": "01",
+  "title_pre": "A structure for ",
+  "title_em": "messy",
+  "title_post": " things.",
+  "paragraphs": [
+    "Most of my days are spent turning something shapeless into something other people can stand inside: an agreement, a system, a plan that survives contact with a Tuesday.",
+    "I like the moment it stops being a conversation and starts having edges. That moment is the whole job."
+  ],
+  "list": [
+    { "label": "contracts", "num": "01" },
+    { "label": "tenders", "num": "02" },
+    { "label": "projects", "num": "03" },
+    { "label": "negotiation", "num": "04" },
+    { "label": "systems", "num": "05" },
+    { "label": "AI", "num": "06" }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "src": "/media/work-photo-1.webp",
+      "caption": "photo · 这里放图片，说明文字写在这行",
+      "alt": "work 项目配图"
+    },
+    {
+      "type": "image",
+      "src": "/media/work-photo-1.webp",
+      "caption": "photo · 可并排放两张",
+      "alt": "work 第二张配图"
+    },
+    {
+      "type": "video",
+      "src": "",
+      "poster": "/media/work-video-poster.webp",
+      "caption": "video · 这里放视频，可本地上传或贴外链"
+    }
+  ]
+}

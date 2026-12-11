@@ -1,0 +1,18 @@
+{
+  "id": "writing",
+  "number": "06",
+  "title_pre": "Notes that don't ",
+  "title_em": "know yet",
+  "title_post": ".",
+  "paragraphs": [
+    "Half of what I make starts as a sentence I don't understand. The library is where I let it stay unfinished until it tells me what it is.",
+    "It is also the quietest room in the city. That is not a small thing."
+  ],
+  "list": [
+    { "label": "notes", "num": "01" },
+    { "label": "reading", "num": "02" },
+    { "label": "ideas", "num": "03" },
+    { "label": "drafts", "num": "04" }
+  ],
+  "media": []
+}

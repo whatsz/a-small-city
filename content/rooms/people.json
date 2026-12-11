@@ -1,0 +1,18 @@
+{
+  "id": "people",
+  "number": "05",
+  "title_pre": "The street is the ",
+  "title_em": "city",
+  "title_post": ".",
+  "paragraphs": [
+    "Everything interesting happens in the space between two buildings: the crossing, the wait, the accidental conversation. I would rather design that space than the buildings.",
+    "A city is not its roofs. It is the people who are slightly late."
+  ],
+  "list": [
+    { "label": "conversations", "num": "01" },
+    { "label": "crossings", "num": "02" },
+    { "label": "waiting", "num": "03" },
+    { "label": "neighbours", "num": "04" }
+  ],
+  "media": []
+}

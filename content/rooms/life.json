@@ -1,0 +1,18 @@
+{
+  "id": "life",
+  "number": "04",
+  "title_pre": "The unglamorous ",
+  "title_em": "middle",
+  "title_post": ".",
+  "paragraphs": [
+    "Bills, sleep, the walk to the supermarket, the plant that survives despite me. The part that isn't a story, and holds up all the other parts.",
+    "I am trying to give it the same care I give the work. It is harder than it sounds."
+  ],
+  "list": [
+    { "label": "home", "num": "01" },
+    { "label": "walking", "num": "02" },
+    { "label": "cooking", "num": "03" },
+    { "label": "sleep", "num": "04" }
+  ],
+  "media": []
+}

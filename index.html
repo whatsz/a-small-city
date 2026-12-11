@@ -812,7 +812,7 @@ function paintStatic(){
 /* ------------------------------------------------------------------- intro */
 function boot(){
   layout();
-  NET_ADJ = buildNet();
+  WALK = buildWalkGrid();
   gsize = girlHeight();
   SAMP = routeSamples();
   const p0 = pointAt(0);
@@ -882,72 +882,146 @@ const visited = new Set();
 let activeRoom = null, busy = false;
 
 /* ----------------------------------------------------- street network
-   Nodes sit on real streets and at each building's entrance (the blue
-   circles). Edges follow the roads, so Dijkstra finds the shortest legal
-   walk between ANY two places — never through a wall. */
-const NET = {
-  // entrances (one per building)
-  E_film:[45.0,62.0], E_work:[53.0,48.8], E_writing:[40.0,51.8],
-  E_coffee:[74.6,66.5], E_life:[51.5,81.0], E_people:[56.5,70.5],
-  // street junctions / corners (percent of the plan)
-  J1:[45.45,65.4], J2:[45.0,70.0], J3:[44.0,77.0], J4:[37.0,75.5], J5:[33.91,76.94],
-  J6:[51.0,81.0], J7:[57.5,81.5], J8:[70.0,80.0], J9:[74.5,74.0],
-  J10:[56.5,70.5], J11:[57.0,57.5], J12:[50.5,52.6], J13:[42.0,52.0],
-  J14:[34.5,46.0]
+   She walks on a grid laid over the plan. Every cell is traversable, but a
+   cell that falls inside a building's footprint costs much more — so A* finds
+   the shortest route that prefers the real streets and lanes, and only cuts
+   through a building when it is clearly shorter. While she is inside any
+   building (other than the one she is entering) she is occluded, i.e. out of
+   sight — so a building-back segment fades her out and back in. This gives the
+   shortest legal walk between ANY two places, never straight through a wall. */
+const ENTRANCE = {
+  work:    [55.0, 55.0],
+  writing: [41.8, 52.4],
+  film:    [48.4, 60.8],
+  coffee:  [79.6, 60.0],
+  life:    [49.0, 78.2],
+  people:  [56.2, 70.4]
 };
-const NET_EDGES = [
-  ['E_film','J1'],['J1','J2'],['J2','J3'],['J3','J4'],['J4','J5'],
-  ['J2','E_life'],['E_life','J6'],['J6','J7'],['J7','J8'],['J8','J9'],
-  ['J9','E_coffee'],['J2','J10'],['J10','E_people'],['J10','J7'],
-  ['J10','J11'],['J11','E_people'],['J11','J12'],['J12','E_work'],
-  ['J12','J13'],['J13','E_writing'],['J13','J14']
-];
-const ENTRANCE_NODE = {
-  work:'E_work', coffee:'E_coffee', film:'E_film',
-  life:'E_life', people:'E_people', writing:'E_writing'
-};
+const GRID = 100;                 // 100x100 cells over the plan (1% each)
+const CELL_IN   = 2.6;            // cost of stepping through a building
+const CELL_OPEN = 1.0;            // cost of a street / open cell
 
-function buildNet(){
-  const adj = {};
-  Object.keys(NET).forEach(k => { adj[k] = []; });
-  NET_EDGES.forEach(([a,b]) => {
-    const d = Math.hypot(NET[b][0]-NET[a][0], NET[b][1]-NET[a][1]);
-    adj[a].push({ n:b, d }); adj[b].push({ n:a, d });
-  });
-  return adj;
+let WALK = null;                  // { cost, polys }
+function buildingPolys(){
+  return hotspotEls.map(el =>
+    (el.getAttribute('points') || '').trim().split(/\s+/).map(p => p.split(',').map(Number)));
 }
-let NET_ADJ = null;
-function nearestNet(x, y){
-  let best = null, bd = Infinity;
-  for (const k in NET){
-    const d = Math.hypot(NET[k][0]-x, NET[k][1]-y);
-    if (d < bd){ bd = d; best = k; }
+function inPoly(x, y, pts){
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++){
+    const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
   }
-  return best;
+  return inside;
 }
-/* Shortest street walk from her current spot to a building's entrance.
-   Both ends are tied into the network via their nearest street node. */
-function planRoute(id){
-  const sx = gx / stageW * 100, sy = gy / stageH * 100;
-  const ex = NET[ENTRANCE_NODE[id]];
-  const start = nearestNet(sx, sy), end = nearestNet(ex[0], ex[1]);
-  if (start === end) return [ex];
-  const dist = { [start]:0 }, prev = {}, Q = new Set(Object.keys(NET));
-  while (Q.size){
-    let u = null, ud = Infinity;
-    for (const k of Q) if (dist[k] !== undefined && dist[k] < ud){ ud = dist[k]; u = k; }
-    if (u === null || u === end) break;
-    Q.delete(u);
-    for (const { n, d } of NET_ADJ[u]){
-      const nd = ud + d;
-      if (dist[n] === undefined || nd < dist[n]){ dist[n] = nd; prev[n] = u; }
+function buildWalkGrid(){
+  const polys = buildingPolys();
+  const cost = new Uint8Array(GRID * GRID);
+  for (let gy = 0; gy < GRID; gy++){
+    for (let gx = 0; gx < GRID; gx++){
+      const x = (gx + .5) / GRID * 100, y = (gy + .5) / GRID * 100;
+      let inside = false;
+      for (const pts of polys){ if (inPoly(x, y, pts)){ inside = true; break; } }
+      cost[gy * GRID + gx] = inside ? CELL_IN : CELL_OPEN;
     }
   }
-  if (dist[end] === undefined) return null;
+  return { cost, polys };
+}
+function cellAt(x, y){
+  const gx = Math.max(0, Math.min(GRID - 1, Math.round(x / 100 * GRID)));
+  const gy = Math.max(0, Math.min(GRID - 1, Math.round(y / 100 * GRID)));
+  return gy * GRID + gx;
+}
+/* If she's standing on a building cell, step out to the nearest open cell. */
+function nearestOpen(c){
+  if (WALK.cost[c] === CELL_OPEN) return c;
+  const cx = c % GRID, cy = (c - cx) / GRID;
+  for (let r = 1; r < GRID; r++){
+    for (let dy = -r; dy <= r; dy++){
+      for (let dx = -r; dx <= r; dx++){
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 0 || ny < 0 || nx >= GRID || ny >= GRID) continue;
+        const i = ny * GRID + nx;
+        if (WALK.cost[i] === CELL_OPEN) return i;
+      }
+    }
+  }
+  return c;
+}
+/* A* over the grid (8-dir), weighted by cell cost. */
+function aStar(s, t){
+  if (s === t) return [s];
+  const cost = WALK.cost, N = GRID;
+  const g  = new Float32Array(N * N).fill(Infinity);
+  const pr = new Int32Array(N * N).fill(-1);
+  const closed = new Uint8Array(N * N);
+  const open = new Set([s]);
+  g[s] = 0;
+  const h = i => {
+    const cx = i % N, cy = (i - cx) / N, tx = t % N, ty = (t - tx) / N;
+    return Math.hypot(tx - cx, ty - cy);
+  };
+  while (open.size){
+    let best = -1, bf = Infinity;
+    for (const i of open){ if (g[i] + h(i) < bf){ bf = g[i] + h(i); best = i; } }
+    if (best === t) break;
+    open.delete(best); closed[best] = 1;
+    const cx = best % N, cy = (best - cx) / N;
+    for (let dy = -1; dy <= 1; dy++){
+      for (let dx = -1; dx <= 1; dx++){
+        if (dx === 0 && dy === 0) continue;
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
+        const ni = ny * N + nx;
+        if (closed[ni]) continue;
+        const step = (dx !== 0 && dy !== 0) ? 1.414 : 1;
+        const nc = g[best] + step * cost[ni];
+        if (nc < g[ni]){ g[ni] = nc; pr[ni] = best; open.add(ni); }
+      }
+    }
+  }
+  if (t !== s && pr[t] === -1) return null;
   const path = [];
-  for (let c = end; c; c = prev[c]) path.unshift(NET[c]);
-  path.push(ex);
+  for (let c = t; c !== -1; c = pr[c]) path.unshift(c);
   return path;
+}
+/* cells -> plan-percent points, smoothed with a line-of-sight pass so the
+   route reads as clean street segments instead of a staircase */
+function pathToPts(cells){
+  const pts = cells.map(i => [((i % GRID) + .5) / GRID * 100, (Math.floor(i / GRID) + .5) / GRID * 100]);
+  const polys = WALK.polys;
+  const lineClear = (a, b) => {
+    for (let s = 1; s < 24; s++){
+      const t = s / 24;
+      const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+      for (const p of polys){ if (inPoly(x, y, p)) return false; }
+    }
+    return true;
+  };
+  const out = [pts[0]];
+  let i = 0;
+  while (i < pts.length - 1){
+    let far = i + 1;
+    for (let k = pts.length - 1; k > i; k--){
+      if (lineClear(pts[i], pts[k])){ far = k; break; }
+    }
+    out.push(pts[far]);
+    i = far;
+  }
+  return out;
+}
+/* Shortest walk from her current spot to a building's entrance. */
+function planRoute(id){
+  const sx = gx / stageW * 100, sy = gy / stageH * 100;
+  const ex = ENTRANCE[id];
+  const start = nearestOpen(cellAt(sx, sy));
+  const end   = nearestOpen(cellAt(ex[0], ex[1]));
+  const cells = aStar(start, end);
+  if (!cells || !cells.length) return null;
+  const pts = pathToPts(cells);
+  pts[pts.length - 1] = ex;          // finish exactly on the entrance
+  return pts;
 }
 
 /* Occlusion: she's hidden while standing behind any building (its silhouette

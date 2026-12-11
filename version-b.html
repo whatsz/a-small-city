@@ -661,7 +661,7 @@ const START_MS = 900;       // she appears
 const IN_MS    = 700;       // fade-in
 let done = false, arrivedAt = 0;
 let fastMode = false;
-let walkingTo = false;   // true while she's walking to a chosen building
+let walking = null;   // { segs, total, t0, to, from } while heading to a building
 
 function progressAt(t){
   // distance along the route: slow to set off, steady, slow to arrive
@@ -730,35 +730,65 @@ function frame(now){
   if (!startTime) startTime = now - T0 * 1000;
   const el = now - startTime;
 
-  if (SAMP && !done && !walkingTo){
+  // heading to a chosen building along the streets
+  if (walking){
+    const nowT = now;
+    const d = Math.min(walking.total, (nowT - walking.t0) * (stageW * 0.075 / 1000));
+    let seg = walking.segs[walking.segs.length-1];
+    for (const s of walking.segs){ if (d <= s.at + s.d){ seg = s; break; } }
+    const t = seg.d ? Math.max(0, Math.min(1, (d - seg.at) / seg.d)) : 1;
+    gx = (seg.a[0] + (seg.b[0]-seg.a[0]) * t) / 100 * stageW;
+    gy = (seg.a[1] + (seg.b[1]-seg.a[1]) * t) / 100 * stageH;
+    const phase = d / Math.max(8, gsize * 0.55) * Math.PI;
+    occludeExcept = walking.to;
+    const hidden = girlOccluded();
+    occludeExcept = null;
+    clearGirl();
+    if (!hidden){
+      gctx.globalAlpha = 1;
+      drawGirl(gx, gy, gsize, phase, d < walking.total, nowT / 1000);
+    }
+    lastX = gx; lastY = gy;
+    if (d >= walking.total){
+      const { to, from } = walking;
+      walking = null; done = true; arrivedAt = nowT;
+      open(to, from);
+    }
+  }
+  // intro: her first walk in from the road (page load)
+  else if (SAMP && !done){
     const t = Math.min(1, Math.max(0, (el - START_MS) / walkMs));
     const u = progressAt(t);
     const p = pointAt(u);
-    // gait is driven by distance, so steps stay even at any speed
     const dist = u * SAMP.total;
     const stride = Math.max(8, gsize * 0.55);
-    const stepMult = fastMode ? 2.2 : 1;          // feet swing faster when rushing
+    const stepMult = fastMode ? 2.2 : 1;
     const phase = dist / stride * Math.PI * stepMult;
     const moving = t > 0.002 && t < 0.998;
 
     gx = p.x; gy = p.y;
+    const hidden = girlOccluded();
     clearGirl();
-    if (el > START_MS - IN_MS * 0.6){
+    if (!hidden && el > START_MS - IN_MS * 0.6){
       const a = Math.min(1, Math.max(0, (el - (START_MS - IN_MS * .6)) / IN_MS));
       gctx.globalAlpha = a;
       drawGirl(gx, gy, gsize, phase, moving, (el / 1000));
       gctx.globalAlpha = 1;
-      lastX = gx; lastY = gy;
     }
+    lastX = gx; lastY = gy;
     if (t >= 1){ done = true; arrivedAt = el; }
   } else if (SAMP){
-    // she stays in the square; a quiet idle
+    // she waits at the door; a quiet idle
     if (now - lastPaint > 55){
       lastPaint = now;
       const it = (el - arrivedAt) / 1000;
+      occludeExcept = null;
+      const hidden = girlOccluded();
       clearGirl();
-      gctx.globalAlpha = 1;
-      drawGirl(gx, gy, gsize, 0, false, it);
+      if (!hidden){
+        gctx.globalAlpha = 1;
+        drawGirl(gx, gy, gsize, 0, false, it);
+      }
       lastX = gx; lastY = gy;
     }
   }
@@ -782,7 +812,7 @@ function paintStatic(){
 /* ------------------------------------------------------------------- intro */
 function boot(){
   layout();
-  PATH_ADJ = buildPathAdj();
+  NET_ADJ = buildNet();
   gsize = girlHeight();
   SAMP = routeSamples();
   const p0 = pointAt(0);
@@ -851,107 +881,110 @@ navEls.forEach(el => {
 const visited = new Set();
 let activeRoom = null, busy = false;
 
-/* Walk her from wherever she stands to a building's entrance, following the
-   streets and lanes (never straight through a building). Segments marked
-   `hid:true` pass behind a building — she's still walking, just out of sight,
-   so she fades out and back in. */
-const PATHS = {
-  // main street she walks in on (the intro route)
-  P0:[33.91,76.94], P1:[37.08,75.45], P2:[39.77,73.86], P3:[42.16,72.05],
-  P4:[43.96,69.93], P5:[44.98,67.48], P6:[45.45,65.36], P7:[45.45,62.70],
-  // lanes / junctions
-  WR:[40.0,51.8],   // writing lane
-  W:[50.4,52.4],    // below the tower
-  SQ:[48.5,58.0],   // square, left of people
-  P:[57.0,57.5],    // right of people
-  FV:[44.6,63.2],   // film forecourt
-  CO:[74.5,66.5],   // coffee front
-  LF:[51.5,84.0],   // life front
-  PL:[51.5,73.0],   // people front
-  G1:[48.5,81.0]    // life lane
+/* ----------------------------------------------------- street network
+   Nodes sit on real streets and at each building's entrance (the blue
+   circles). Edges follow the roads, so Dijkstra finds the shortest legal
+   walk between ANY two places — never through a wall. */
+const NET = {
+  // entrances (one per building)
+  E_film:[45.0,62.0], E_work:[53.0,48.8], E_writing:[40.0,51.8],
+  E_coffee:[74.6,66.5], E_life:[51.5,81.0], E_people:[56.5,70.5],
+  // street junctions / corners (percent of the plan)
+  J1:[45.45,65.4], J2:[45.0,70.0], J3:[44.0,77.0], J4:[37.0,75.5], J5:[33.91,76.94],
+  J6:[51.0,81.0], J7:[57.5,81.5], J8:[70.0,80.0], J9:[74.5,74.0],
+  J10:[56.5,70.5], J11:[57.0,57.5], J12:[50.5,52.6], J13:[42.0,52.0],
+  J14:[34.5,46.0]
 };
-const PATH_EDGES = [
-  ['P0','P1'],['P1','P2'],['P2','P3'],['P3','P4'],['P4','P5'],['P5','P6'],
-  ['P6','P7'],['P7','SQ'],['P7','W'],['SQ','W'],['W','WR'],['SQ','WR'],
-  ['W','PL'],['SQ','FV'],['FV','P4'],['P','PL'],['P','CO'],['PL','LF'],
-  ['LF','G1'],['G1','P6']
+const NET_EDGES = [
+  ['E_film','J1'],['J1','J2'],['J2','J3'],['J3','J4'],['J4','J5'],
+  ['J2','E_life'],['E_life','J6'],['J6','J7'],['J7','J8'],['J8','J9'],
+  ['J9','E_coffee'],['J2','J10'],['J10','E_people'],['J10','J7'],
+  ['J10','J11'],['J11','E_people'],['J11','J12'],['J12','E_work'],
+  ['J12','J13'],['J13','E_writing'],['J13','J14']
 ];
-// entrance = where she may enter; route = connected street nodes to walk;
-// hidSegs marks which legs pass behind a building (index = leg number)
-const ENTRANCE = {
-  work:    { at:[53.0,48.8], route:['P7','W'] },
-  writing: { at:[40.0,51.8], route:['SQ','WR'] },
-  film:    { at:[44.0,62.6], route:['SQ','FV'] },
-  coffee:  { at:[74.6,66.5], route:['SQ','P','CO'] },
-  life:    { at:[51.5,84.0], route:['P6','G1','LF'], hidSegs:{ 2:true } },
-  people:  { at:[56.6,73.0], route:['SQ','PL'] }
+const ENTRANCE_NODE = {
+  work:'E_work', coffee:'E_coffee', film:'E_film',
+  life:'E_life', people:'E_people', writing:'E_writing'
 };
 
-function buildPathAdj(){
+function buildNet(){
   const adj = {};
-  Object.keys(PATHS).forEach(k => { adj[k] = []; });
-  PATH_EDGES.forEach(([a,b]) => { adj[a].push(b); adj[b].push(a); });
+  Object.keys(NET).forEach(k => { adj[k] = []; });
+  NET_EDGES.forEach(([a,b]) => {
+    const d = Math.hypot(NET[b][0]-NET[a][0], NET[b][1]-NET[a][1]);
+    adj[a].push({ n:b, d }); adj[b].push({ n:a, d });
+  });
   return adj;
 }
-let PATH_ADJ = null;
-function nearestNode(x, y){
+let NET_ADJ = null;
+function nearestNet(x, y){
   let best = null, bd = Infinity;
-  for (const k in PATHS){
-    const d = Math.hypot(PATHS[k][0] - x, PATHS[k][1] - y);
+  for (const k in NET){
+    const d = Math.hypot(NET[k][0]-x, NET[k][1]-y);
     if (d < bd){ bd = d; best = k; }
   }
   return best;
 }
-function routeLegs(id){
-  const e = ENTRANCE[id];
-  if (!e) return null;
-  // walk from wherever she stands to the first street node, then the route.
-  const start = nearestNode(gx / stageW * 100, gy / stageH * 100);
-  const nodes = [start === e.route[0] ? null : start, ...e.route].filter(Boolean);
-  const pts = [{ p: PATHS[nodes[0]], hid:false }];
-  for (let i = 1; i < nodes.length; i++){
-    pts.push({ p: PATHS[nodes[i]], hid: !!(e.hidSegs && e.hidSegs[i]) });
+/* Shortest street walk from her current spot to a building's entrance.
+   Both ends are tied into the network via their nearest street node. */
+function planRoute(id){
+  const sx = gx / stageW * 100, sy = gy / stageH * 100;
+  const ex = NET[ENTRANCE_NODE[id]];
+  const start = nearestNet(sx, sy), end = nearestNet(ex[0], ex[1]);
+  if (start === end) return [ex];
+  const dist = { [start]:0 }, prev = {}, Q = new Set(Object.keys(NET));
+  while (Q.size){
+    let u = null, ud = Infinity;
+    for (const k of Q) if (dist[k] !== undefined && dist[k] < ud){ ud = dist[k]; u = k; }
+    if (u === null || u === end) break;
+    Q.delete(u);
+    for (const { n, d } of NET_ADJ[u]){
+      const nd = ud + d;
+      if (dist[n] === undefined || nd < dist[n]){ dist[n] = nd; prev[n] = u; }
+    }
   }
-  pts.push({ p: e.at, hid: false });
-  return pts;
+  if (dist[end] === undefined) return null;
+  const path = [];
+  for (let c = end; c; c = prev[c]) path.unshift(NET[c]);
+  path.push(ex);
+  return path;
 }
+
+/* Occlusion: she's hidden while standing behind any building (its silhouette
+   polygon) — except the one she's entering, so she's visible at its door. */
+let occludeExcept = null;
+function girlOccluded(){
+  const x = gx / stageW * 100, y = gy / stageH * 100;
+  for (const el of hotspotEls){
+    const id = el.dataset.id;
+    if (id === occludeExcept) continue;
+    const pts = (el.getAttribute('points') || '').trim().split(/\s+/).map(p => p.split(',').map(Number));
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++){
+      const [xi, yi] = pts[i], [xj, yj] = pts[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    if (inside) return true;
+  }
+  return false;
+}
+
 function walkTo(id, from){
-  if (REDUCED || !SAMP){ open(id, from); return; }
-  const legs = routeLegs(id);
-  if (!legs){ open(id, from); return; }
-  const pts = [{ p:[gx / stageW * 100, gy / stageH * 100], hid:false }, ...legs];
-  const SPEED = stageW * 0.07 / 1000;   // a calm stroll: 7% of plan width / s
+  if (REDUCED || !SAMP){ open(id, from); return true; }
+  const net = planRoute(id);
+  if (!net){ open(id, from); return true; }
+  const pts = [[gx / stageW * 100, gy / stageH * 100], ...net];
+  const SPEED = stageW * 0.075 / 1000;   // calm stroll
   const segs = [];
   let total = 0;
   for (let i = 1; i < pts.length; i++){
-    const a = pts[i-1].p, b = pts[i].p;
+    const a = pts[i-1], b = pts[i];
     const d = Math.hypot(b[0]-a[0], b[1]-a[1]) / 100 * stageW;
-    segs.push({ a, b, d, at: total, hid: pts[i].hid });
+    segs.push({ a, b, d, at: total });
     total += d;
   }
-  const t0 = performance.now();
-  walkingTo = true;
-  (function step(now){
-    const d = Math.min(total, (now - t0) * SPEED);
-    let seg = segs[segs.length-1];
-    for (const s of segs){ if (d <= s.at + s.d){ seg = s; break; } }
-    const t = seg.d ? Math.max(0, Math.min(1, (d - seg.at) / seg.d)) : 1;
-    gx = (seg.a[0] + (seg.b[0]-seg.a[0]) * t) / 100 * stageW;
-    gy = (seg.a[1] + (seg.b[1]-seg.a[1]) * t) / 100 * stageH;
-    // fade out behind a building, back in once she re-emerges
-    let alpha = 1;
-    if (seg.hid) alpha = Math.max(0, 1 - Math.min(t, 1-t) * 6);
-    const phase = d / Math.max(8, gsize * 0.55) * Math.PI;
-    clearGirl();
-    if (alpha > 0.01){
-      gctx.globalAlpha = alpha;
-      drawGirl(gx, gy, gsize, phase, d < total, now / 1000);
-      gctx.globalAlpha = 1;
-    }
-    lastX = gx; lastY = gy;
-    if (d < total){ requestAnimationFrame(step); }
-    else { done = true; arrivedAt = performance.now(); walkingTo = false; open(id, from); }
-  })(performance.now());
+  walking = { segs, total, t0: performance.now(), to: id, from };
+  return true;
 }
 
 function open(id, from){
@@ -1025,7 +1058,7 @@ enterEl.addEventListener('click', () => {
     startTime = now - (el * walkMs / oldMs);
     return;
   }
-  open('people', enterEl);
+  open('film', enterEl);
 });
 
 /* ----------------------------------------------------------------- resize */

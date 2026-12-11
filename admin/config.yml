@@ -73,3 +73,17 @@ collections:
               - { label: "封面图", name: "poster", widget: "image", required: false }
               - { label: "说明文字", name: "caption", widget: "string", required: false }
         hint: "点「添加 图片 / 视频」即可往这栋楼加内容"
+
+  # ============ 首页建筑标签（文字可编辑） ============
+  - name: "labels"
+    label: "🏷️ 首页建筑标签"
+    label_singular: "建筑标签"
+    folder: "content/labels"
+    format: "json"
+    create: false
+    extension: "json"
+    slug: "{{id}}"
+    fields:
+      - { label: "标识 (id)", name: "id", widget: "string", hint: "建筑英文标识，勿改（work/coffee/film/life/people/writing）", pattern: ["^[a-z]+$", "只允许小写字母"] }
+      - { label: "编号", name: "number", widget: "string", required: false, hint: "如 01、02，显示在标签前" }
+      - { label: "显示文字", name: "label", widget: "string", hint: "建筑名或自定义文字，首页标签与右侧列表都会用这个" }

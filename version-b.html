@@ -66,11 +66,11 @@
     display:inline-flex;align-items:baseline;gap:.5em;
     font-size:1.02em;letter-spacing:.14em;text-transform:uppercase;
     white-space:nowrap;line-height:1;
-    color:#5c3a22;
-    text-shadow:0 1px 0 rgba(243,237,226,.9),0 0 6px rgba(243,237,226,.95),0 0 14px rgba(243,237,226,.9),0 0 3px rgba(243,237,226,.8);
+    color:#38352d;
+    text-shadow:0 1px 0 rgba(243,237,226,.96),0 0 4px rgba(243,237,226,.85),0 0 10px rgba(243,237,226,.7);
     opacity:0;transition:opacity 1.1s var(--ease),color .45s var(--ease),text-shadow .45s var(--ease);
   }
-  .plate b{font-weight:400;font-size:.92em;letter-spacing:.1em;color:rgba(92,58,34,.66);transition:color .45s var(--ease)}
+  .plate b{font-weight:400;font-size:.92em;letter-spacing:.1em;color:rgba(56,53,45,.7);transition:color .45s var(--ease)}
   .plate .tick{
     position:absolute;left:50%;top:100%;width:1px;height:.9em;
     background:currentColor;opacity:.34;transform:translateX(-.5px);
@@ -515,7 +515,7 @@ if (!CanvasRenderingContext2D.prototype.roundRect){
   };
 }
 
-function drawGirl(x, y, h, phase, walking, idleT){
+function drawGirl(x, y, h, phase, walking, idleT, face){
   // soft cast shadow to the lower-left, matching the plan's light
   gctx.save();
   gctx.translate(x - h * .05, y + h * .02);
@@ -540,7 +540,7 @@ function drawGirl(x, y, h, phase, walking, idleT){
 
   gctx.save();
   gctx.translate(x, y - bob);
-  gctx.rotate(lean);
+  gctx.rotate(lean + (face || 0) - Math.PI / 2);
   gctx.lineCap = 'round';
 
   // legs
@@ -740,13 +740,15 @@ function frame(now){
     gx = (seg.a[0] + (seg.b[0]-seg.a[0]) * t) / 100 * stageW;
     gy = (seg.a[1] + (seg.b[1]-seg.a[1]) * t) / 100 * stageH;
     const phase = d / Math.max(8, gsize * 0.55) * Math.PI;
+    // face the direction she's heading, so she never walks backwards
+    const face = Math.atan2(seg.b[1] - seg.a[1], seg.b[0] - seg.a[0]);
     occludeExcept = walking.to;
     const hidden = girlOccluded();
     occludeExcept = null;
     clearGirl();
     if (!hidden){
       gctx.globalAlpha = 1;
-      drawGirl(gx, gy, gsize, phase, d < walking.total, nowT / 1000);
+      drawGirl(gx, gy, gsize, phase, d < walking.total, nowT / 1000, face);
     }
     lastX = gx; lastY = gy;
     if (d >= walking.total){
@@ -767,12 +769,14 @@ function frame(now){
     const moving = t > 0.002 && t < 0.998;
 
     gx = p.x; gy = p.y;
+    // face her walking direction along the intro route
+    const face = Math.atan2(p.dy, p.dx);
     const hidden = girlOccluded();
     clearGirl();
     if (!hidden && el > START_MS - IN_MS * 0.6){
       const a = Math.min(1, Math.max(0, (el - (START_MS - IN_MS * .6)) / IN_MS));
       gctx.globalAlpha = a;
-      drawGirl(gx, gy, gsize, phase, moving, (el / 1000));
+      drawGirl(gx, gy, gsize, phase, moving, (el / 1000), face);
       gctx.globalAlpha = 1;
     }
     lastX = gx; lastY = gy;
@@ -812,7 +816,7 @@ function paintStatic(){
 /* ------------------------------------------------------------------- intro */
 function boot(){
   layout();
-  NET_ADJ = buildNet();
+  WALK = buildWalkGrid();
   gsize = girlHeight();
   SAMP = routeSamples();
   const p0 = pointAt(0);
@@ -882,72 +886,181 @@ const visited = new Set();
 let activeRoom = null, busy = false;
 
 /* ----------------------------------------------------- street network
-   Nodes sit on real streets and at each building's entrance (the blue
-   circles). Edges follow the roads, so Dijkstra finds the shortest legal
-   walk between ANY two places — never through a wall. */
-const NET = {
-  // entrances (one per building)
-  E_film:[45.0,62.0], E_work:[53.0,48.8], E_writing:[40.0,51.8],
-  E_coffee:[74.6,66.5], E_life:[51.5,81.0], E_people:[56.5,70.5],
-  // street junctions / corners (percent of the plan)
-  J1:[45.45,65.4], J2:[45.0,70.0], J3:[44.0,77.0], J4:[37.0,75.5], J5:[33.91,76.94],
-  J6:[51.0,81.0], J7:[57.5,81.5], J8:[70.0,80.0], J9:[74.5,74.0],
-  J10:[56.5,70.5], J11:[57.0,57.5], J12:[50.5,52.6], J13:[42.0,52.0],
-  J14:[34.5,46.0]
+   She walks on a grid laid over the plan. Buildings are solid obstacles —
+   she never walks through a wall. A* finds the shortest route that stays
+   on the real streets and lanes between any two places, always picking a
+   side door that faces the way she came from. While she is behind a
+   building (or hidden inside its footprint on the short hop to its door)
+   she is occluded, i.e. out of sight — so a building-back segment fades
+   her out and back in. */
+const ENTRANCE = {
+  work:    [55.0, 55.0],
+  writing: [41.8, 52.4],
+  film:    [48.4, 60.8],
+  coffee:  [79.6, 60.0],
+  life:    [49.0, 78.2],
+  people:  [56.2, 70.4]
 };
-const NET_EDGES = [
-  ['E_film','J1'],['J1','J2'],['J2','J3'],['J3','J4'],['J4','J5'],
-  ['J2','E_life'],['E_life','J6'],['J6','J7'],['J7','J8'],['J8','J9'],
-  ['J9','E_coffee'],['J2','J10'],['J10','E_people'],['J10','J7'],
-  ['J10','J11'],['J11','E_people'],['J11','J12'],['J12','E_work'],
-  ['J12','J13'],['J13','E_writing'],['J13','J14']
-];
-const ENTRANCE_NODE = {
-  work:'E_work', coffee:'E_coffee', film:'E_film',
-  life:'E_life', people:'E_people', writing:'E_writing'
-};
+const GRID = 100;                 // 100x100 cells over the plan (1% each)
 
-function buildNet(){
-  const adj = {};
-  Object.keys(NET).forEach(k => { adj[k] = []; });
-  NET_EDGES.forEach(([a,b]) => {
-    const d = Math.hypot(NET[b][0]-NET[a][0], NET[b][1]-NET[a][1]);
-    adj[a].push({ n:b, d }); adj[b].push({ n:a, d });
-  });
-  return adj;
+let WALK = null;                  // { blocked, doors }
+function buildingPolys(){
+  return hotspotEls.map(el =>
+    (el.getAttribute('points') || '').trim().split(/\s+/).map(p => p.split(',').map(Number)));
 }
-let NET_ADJ = null;
-function nearestNet(x, y){
-  let best = null, bd = Infinity;
-  for (const k in NET){
-    const d = Math.hypot(NET[k][0]-x, NET[k][1]-y);
-    if (d < bd){ bd = d; best = k; }
+function inPoly(x, y, pts){
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++){
+    const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
   }
-  return best;
+  return inside;
 }
-/* Shortest street walk from her current spot to a building's entrance.
-   Both ends are tied into the network via their nearest street node. */
-function planRoute(id){
-  const sx = gx / stageW * 100, sy = gy / stageH * 100;
-  const ex = NET[ENTRANCE_NODE[id]];
-  const start = nearestNet(sx, sy), end = nearestNet(ex[0], ex[1]);
-  if (start === end) return [ex];
-  const dist = { [start]:0 }, prev = {}, Q = new Set(Object.keys(NET));
-  while (Q.size){
-    let u = null, ud = Infinity;
-    for (const k of Q) if (dist[k] !== undefined && dist[k] < ud){ ud = dist[k]; u = k; }
-    if (u === null || u === end) break;
-    Q.delete(u);
-    for (const { n, d } of NET_ADJ[u]){
-      const nd = ud + d;
-      if (dist[n] === undefined || nd < dist[n]){ dist[n] = nd; prev[n] = u; }
+function buildWalkGrid(){
+  const polys = buildingPolys();
+  const blocked = new Uint8Array(GRID * GRID);
+  for (let gy = 0; gy < GRID; gy++){
+    for (let gx = 0; gx < GRID; gx++){
+      const x = (gx + .5) / GRID * 100, y = (gy + .5) / GRID * 100;
+      for (const pts of polys){ if (inPoly(x, y, pts)){ blocked[gy * GRID + gx] = 1; break; } }
     }
   }
-  if (dist[end] === undefined) return null;
+  // door cells: open cells 8-adjacent to a building's footprint
+  const doors = {};
+  polys.forEach((pts, k) => {
+    const id = hotspotEls[k].dataset.id;
+    const set = new Set();
+    for (let gy = 0; gy < GRID; gy++){
+      for (let gx = 0; gx < GRID; gx++){
+        const i = gy * GRID + gx;
+        if (blocked[i]) continue;
+        for (let dy = -1; dy <= 1 && !set.has(i); dy++){
+          for (let dx = -1; dx <= 1; dx++){
+            if (dx === 0 && dy === 0) continue;
+            const nx = gx + dx, ny = gy + dy;
+            if (nx < 0 || ny < 0 || nx >= GRID || ny >= GRID) continue;
+            const ni = ny * GRID + nx;
+            if (blocked[ni] && inPoly((nx + .5) / GRID * 100, (ny + .5) / GRID * 100, pts)){ set.add(i); break; }
+          }
+        }
+      }
+    }
+    doors[id] = set;
+  });
+  return { blocked, doors };
+}
+function cellAt(x, y){
+  const gx = Math.max(0, Math.min(GRID - 1, Math.round(x / 100 * GRID)));
+  const gy = Math.max(0, Math.min(GRID - 1, Math.round(y / 100 * GRID)));
+  return gy * GRID + gx;
+}
+/* If she's standing on a blocked cell, step out to the nearest walkable cell. */
+function nearestWalkable(c){
+  if (!WALK.blocked[c]) return c;
+  const cx = c % GRID, cy = (c - cx) / GRID;
+  for (let r = 1; r < GRID; r++){
+    for (let dy = -r; dy <= r; dy++){
+      for (let dx = -r; dx <= r; dx++){
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 0 || ny < 0 || nx >= GRID || ny >= GRID) continue;
+        const i = ny * GRID + nx;
+        if (!WALK.blocked[i]) return i;
+      }
+    }
+  }
+  return c;
+}
+/* A* over the grid (8-dir). Buildings are blocked, so she never crosses a
+   wall. `goals` is a Set of reachable door cells — the walk ends at whichever
+   door is closest to the start, which is always the one facing her. */
+function aStar(s, goals){
+  if (s === undefined) return null;
+  if (goals.has(s)) return [s];
+  const blocked = WALK.blocked, N = GRID;
+  const g  = new Float32Array(N * N).fill(Infinity);
+  const pr = new Int32Array(N * N).fill(-1);
+  const closed = new Uint8Array(N * N);
+  const open = new Set([s]);
+  g[s] = 0;
+  const h = i => {
+    const cx = i % N, cy = (i - cx) / N;
+    let bd = Infinity;
+    for (const t of goals){
+      const tx = t % N, ty = (t - tx) / N;
+      const d = Math.hypot(tx - cx, ty - cy);
+      if (d < bd) bd = d;
+    }
+    return bd;
+  };
+  while (open.size){
+    let best = -1, bf = Infinity;
+    for (const i of open){ if (g[i] + h(i) < bf){ bf = g[i] + h(i); best = i; } }
+    if (goals.has(best)) break;
+    open.delete(best); closed[best] = 1;
+    const cx = best % N, cy = (best - cx) / N;
+    for (let dy = -1; dy <= 1; dy++){
+      for (let dx = -1; dx <= 1; dx++){
+        if (dx === 0 && dy === 0) continue;
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
+        const ni = ny * N + nx;
+        if (closed[ni] || blocked[ni]) continue;
+        const step = (dx !== 0 && dy !== 0) ? 1.414 : 1;
+        const nc = g[best] + step;
+        if (nc < g[ni]){ g[ni] = nc; pr[ni] = best; open.add(ni); }
+      }
+    }
+  }
+  // find the goal actually reached
+  let goal = -1, gf = Infinity;
+  for (const t of goals){ if (g[t] < gf){ gf = g[t]; goal = t; } }
+  if (goal === -1 || pr[goal] === -1) return null;
   const path = [];
-  for (let c = end; c; c = prev[c]) path.unshift(NET[c]);
-  path.push(ex);
+  for (let c = goal; c !== -1; c = pr[c]) path.unshift(c);
   return path;
+}
+/* cells -> plan-percent points, smoothed with a line-of-sight pass so the
+   route reads as clean street segments instead of a staircase */
+function pathToPts(cells){
+  const pts = cells.map(i => [((i % GRID) + .5) / GRID * 100, (Math.floor(i / GRID) + .5) / GRID * 100]);
+  const polys = buildingPolys();
+  const lineClear = (a, b) => {
+    for (let s = 1; s < 24; s++){
+      const t = s / 24;
+      const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+      for (const p of polys){ if (inPoly(x, y, p)) return false; }
+    }
+    return true;
+  };
+  const out = [pts[0]];
+  let i = 0;
+  while (i < pts.length - 1){
+    let far = i + 1;
+    for (let k = pts.length - 1; k > i; k--){
+      if (lineClear(pts[i], pts[k])){ far = k; break; }
+    }
+    out.push(pts[far]);
+    i = far;
+  }
+  return out;
+}
+/* Shortest walk from her current spot to a side door of a building. The
+   door is chosen automatically: whichever side door the route reaches first
+   — always the one facing the way she came from, so she never circles behind
+   a building to enter from the far side. */
+function planRoute(id){
+  const sx = gx / stageW * 100, sy = gy / stageH * 100;
+  const start = nearestWalkable(cellAt(sx, sy));
+  const goals = WALK.doors[id];
+  if (!goals || !goals.size) return null;
+  const cells = aStar(start, goals);
+  if (!cells || !cells.length) return null;
+  const end = cells[cells.length - 1];
+  const pts = pathToPts(cells);
+  const ex = [((end % GRID) + .5) / GRID * 100, (Math.floor(end / GRID) + .5) / GRID * 100];
+  pts[pts.length - 1] = ex;          // finish exactly on the door
+  return pts;
 }
 
 /* Occlusion: she's hidden while standing behind any building (its silhouette
@@ -1128,17 +1241,50 @@ function renderRoom(el, d){
       </div>`;
 }
 
-const contentReady = Promise.all(
-  PLACE_IDS.map(id =>
-    fetch(`content/rooms/${id}.json`)
-      .then(r => r.json())
-      .then(d => {
-        const el = document.querySelector(`.room[data-id="${id}"]`);
-        if (el && d) renderRoom(el, d);
-      })
-      .catch(err => console.error('Failed to load room content:', id, err))
+/* Labels (numbers + words) are editable through Decap CMS — one JSON file
+   per building. Apply each to the in-plan plate and the side index. The
+   hard-coded defaults stay if a file is missing. */
+function applyLabel(lb){
+  if (!lb) return;
+  const id = lb.id;
+  const plate = plateEls.find(el => el.dataset.id === id);
+  if (plate){
+    const b = plate.querySelector('b');
+    if (b && lb.number) b.textContent = lb.number;
+    const span = plate.querySelector('span');
+    if (span && lb.label) span.textContent = lb.label;
+    if (lb.label) plate.setAttribute('aria-label', (lb.number ? lb.number + ' ' : '') + lb.label);
+  }
+  const nav = navEls.find(el => el.dataset.id === id);
+  if (nav){
+    const b = nav.querySelector('b');
+    if (b && lb.number) b.textContent = lb.number;
+    const span = nav.querySelector('span');
+    if (span && lb.label) span.textContent = lb.label;
+  }
+}
+
+const contentReady = Promise.all([
+  Promise.all(
+    PLACE_IDS.map(id =>
+      fetch(`content/rooms/${id}.json`)
+        .then(r => r.json())
+        .then(d => {
+          const el = document.querySelector(`.room[data-id="${id}"]`);
+          if (el && d) renderRoom(el, d);
+        })
+        .catch(err => console.error('Failed to load room content:', id, err))
+    )
+  ),
+  Promise.all(
+    PLACE_IDS.map(id =>
+      fetch(`content/labels/${id}.json`)
+        .then(r => r.json())
+        .then(applyLabel)
+        .catch(err => console.error('Failed to load label:', id, err))
+    )
   )
-);
+]);
 
 let started = false;
 const start = () => {

@@ -1,0 +1,30 @@
+{
+  "heading": "CURATED WALKS",
+  "heading_cn": "策展路线",
+  "routes": [
+    {
+      "name": "MEET THE PERSON",
+      "name_cn": "认识这个人",
+      "tag": "FIRST VISIT · 5–7 MIN",
+      "tag_cn": "初次参观 · 5–7 分钟",
+      "steps": "STORIES → WORK → CITY → PLACES → ARCHIVE",
+      "steps_cn": "思想与创作 → 实践与作品 → 城市观察 → 值得发现的地方 → 个人收藏"
+    },
+    {
+      "name": "WORK & COLLABORATION",
+      "name_cn": "工作与协作",
+      "tag": "PROFESSIONAL · 3–5 MIN",
+      "tag_cn": "职业视角 · 3–5 分钟",
+      "steps": "WORK → STORIES → PROFILE",
+      "steps_cn": "实践与作品 → 思想与创作 → 策展人档案"
+    },
+    {
+      "name": "A WALK THROUGH THE CITY",
+      "name_cn": "穿行城市",
+      "tag": "CITY & CULTURE · 3–5 MIN",
+      "tag_cn": "城市与文化 · 3–5 分钟",
+      "steps": "CITY → PLACES → ARCHIVE",
+      "steps_cn": "城市观察 → 值得发现的地方 → 个人收藏"
+    }
+  ]
+}

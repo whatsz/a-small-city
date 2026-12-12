@@ -113,13 +113,13 @@
   .hud--tr{top:clamp(16px,3.2vw,38px);right:clamp(18px,3.4vw,44px);text-align:right;color:var(--ink-soft)}
   .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:.18em;margin:0 .55em;opacity:.5}
   .hud-cn{font-style:normal;font-size:.72em;color:var(--muted);letter-spacing:.16em;margin-left:.6em;text-transform:none}
-  #hud-title,#hud-subtitle{text-transform:none;letter-spacing:.18em}
+  #hud-subtitle{text-transform:none;letter-spacing:.18em}
 
   /* take a walk */
   #walk{
     position:fixed;z-index:22;left:clamp(18px,3.4vw,44px);bottom:clamp(58px,8vw,88px);
     display:flex;align-items:center;gap:12px;
-    font-size:var(--hud);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+    font-size:var(--hud);letter-spacing:.22em;text-transform:none;color:var(--ink-soft);
     opacity:0;transform:translateY(4px);
     transition:opacity 1s var(--ease),transform 1s var(--ease),color .4s var(--ease);
   }
@@ -144,6 +144,7 @@
     display:flex;align-items:center;justify-content:space-between;
     margin-bottom:20px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
   }
+  .walk-head-cn{text-transform:none;font-size:.82em;letter-spacing:.16em;color:var(--muted);opacity:.7}
   #walk-panel .walk-close{
     font-size:20px;line-height:1;color:var(--muted);background:none;border:0;cursor:pointer;
   }
@@ -157,8 +158,11 @@
   .walk-route:last-child{border-bottom:0}
   .walk-route:hover{padding-left:8px;color:var(--accent)}
   .walk-route b{display:block;font-family:"Iowan Old Style","Baskerville",Georgia,serif;font-size:17px;font-weight:400;color:var(--ink);margin-bottom:4px}
-  .walk-route span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .walk-route .rt-cn{display:block;font-style:normal;font-family:"Iowan Old Style","Baskerville",Georgia,serif;font-size:13px;color:var(--muted);margin:-2px 0 8px}
+  .walk-route .rt-tag{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .walk-route .rt-tag-cn{display:block;font-style:normal;text-transform:none;font-size:9px;letter-spacing:.12em;color:var(--muted);opacity:.75;margin:-2px 0 6px}
   .walk-route p{font-size:12px;color:var(--muted);margin:6px 0 0;font-family:"Iowan Old Style",Georgia,serif}
+  .walk-route .rt-steps-cn{display:block;font-style:normal;font-size:11px;color:var(--muted);opacity:.7;margin:4px 0 0;font-family:"Iowan Old Style",Georgia,serif}
 
   /* ----------------------------------------------------------------- index */
   #index{
@@ -424,23 +428,23 @@
 <div id="walk-panel" aria-hidden="true">
   <div class="walk-inner">
     <div class="walk-head">
-      <span>CURATED WALKS</span>
+      <span id="walk-heading">CURATED WALKS</span><span class="walk-head-cn" id="walk-heading-cn">策展路线</span>
       <button class="walk-close" aria-label="关闭">×</button>
     </div>
     <button class="walk-route" data-route="0">
-      <b>MEET THE PERSON</b>
-      <span>FIRST VISIT · 5–7 MIN</span>
-      <p>STORIES → WORK → CITY → PLACES → ARCHIVE</p>
+      <b>MEET THE PERSON</b><span class="rt-cn">认识这个人</span>
+      <span class="rt-tag">FIRST VISIT · 5–7 MIN</span><span class="rt-tag-cn">初次参观 · 5–7 分钟</span>
+      <p>STORIES → WORK → CITY → PLACES → ARCHIVE</p><span class="rt-steps-cn">思想与创作 → 实践与作品 → 城市观察 → 值得发现的地方 → 个人收藏</span>
     </button>
     <button class="walk-route" data-route="1">
-      <b>WORK & COLLABORATION</b>
-      <span>PROFESSIONAL · 3–5 MIN</span>
-      <p>WORK → STORIES → PROFILE</p>
+      <b>WORK & COLLABORATION</b><span class="rt-cn">工作与协作</span>
+      <span class="rt-tag">PROFESSIONAL · 3–5 MIN</span><span class="rt-tag-cn">职业视角 · 3–5 分钟</span>
+      <p>WORK → STORIES → PROFILE</p><span class="rt-steps-cn">实践与作品 → 思想与创作 → 策展人档案</span>
     </button>
     <button class="walk-route" data-route="2">
-      <b>A WALK THROUGH THE CITY</b>
-      <span>CITY & CULTURE · 3–5 MIN</span>
-      <p>CITY → PLACES → ARCHIVE</p>
+      <b>A WALK THROUGH THE CITY</b><span class="rt-cn">穿行城市</span>
+      <span class="rt-tag">CITY & CULTURE · 3–5 MIN</span><span class="rt-tag-cn">城市与文化 · 3–5 分钟</span>
+      <p>CITY → PLACES → ARCHIVE</p><span class="rt-steps-cn">城市观察 → 值得发现的地方 → 个人收藏</span>
     </button>
   </div>
 </div>
@@ -1206,6 +1210,28 @@ function applyHud(d){
   }
 }
 
+/* Curated-walk copy (titles, tags, stop sequences in English + Chinese)
+   is editable through Decap CMS via content/walks.json. */
+function applyWalks(d){
+  if (!d) return;
+  const h = document.getElementById('walk-heading');
+  if (h && d.heading) h.textContent = d.heading;
+  const hc = document.getElementById('walk-heading-cn');
+  if (hc && d.heading_cn) hc.textContent = d.heading_cn;
+  const btns = document.querySelectorAll('.walk-route');
+  if (d.routes) d.routes.forEach((r, i) => {
+    const btn = btns[i];
+    if (!btn) return;
+    const set = (cls, val) => { const el = btn.querySelector(cls); if (el && val) el.textContent = val; };
+    set('b', r.name);
+    set('.rt-cn', r.name_cn);
+    set('.rt-tag', r.tag);
+    set('.rt-tag-cn', r.tag_cn);
+    set('p', r.steps);
+    set('.rt-steps-cn', r.steps_cn);
+  });
+}
+
 const contentReady = Promise.all([
   Promise.all(
     PLACE_IDS.map(id =>
@@ -1229,7 +1255,11 @@ const contentReady = Promise.all([
   fetch(`content/hud.json`)
     .then(r => r.json())
     .then(applyHud)
-    .catch(err => console.error('Failed to load HUD content:', err))
+    .catch(err => console.error('Failed to load HUD content:', err)),
+  fetch(`content/walks.json`)
+    .then(r => r.json())
+    .then(applyWalks)
+    .catch(err => console.error('Failed to load walks content:', err))
 ]);
 
 let started = false;

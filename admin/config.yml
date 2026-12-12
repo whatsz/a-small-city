@@ -82,3 +82,26 @@ collections:
       - { label: "主标题 (中文)", name: "title_cn", widget: "string", required: false, hint: "左上角主标题中文，留空则不显示" }
       - { label: "副标题 (英文)", name: "subtitle", widget: "string", hint: "左上角副标题，如 an ongoing exhibition of a person" }
       - { label: "副标题 (中文)", name: "subtitle_cn", widget: "string", required: false, hint: "左上角副标题中文，留空则不显示" }
+
+  # ============ 策展路线（中英文可编辑） ============
+  - name: "walks"
+    label: "🚶 策展路线"
+    label_singular: "策展路线"
+    folder: "content"
+    format: "json"
+    create: false
+    extension: "json"
+    slug: "walks"
+    fields:
+      - { label: "面板标题 (英文)", name: "heading", widget: "string", default: "CURATED WALKS" }
+      - { label: "面板标题 (中文)", name: "heading_cn", widget: "string", required: false, default: "策展路线" }
+      - label: "路线列表"
+        name: "routes"
+        widget: "list"
+        fields:
+          - { label: "名称 (英文)", name: "name", widget: "string" }
+          - { label: "名称 (中文)", name: "name_cn", widget: "string", required: false }
+          - { label: "标签 (英文)", name: "tag", widget: "string" }
+          - { label: "标签 (中文)", name: "tag_cn", widget: "string", required: false }
+          - { label: "站点顺序 (英文)", name: "steps", widget: "string" }
+          - { label: "站点顺序 (中文)", name: "steps_cn", widget: "string", required: false }

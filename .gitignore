@@ -7,5 +7,8 @@ generated-images/
 node_modules/
 package-lock.json
 
+# workflow 文件需 workflow scope 的 PAT 才能推送，改用分支发布模式，本地保留不入库
+.github/workflows/
+
 # brief 内嵌参考图（1.9MB，站点不引用，保持仓库精简）
 media/brief/

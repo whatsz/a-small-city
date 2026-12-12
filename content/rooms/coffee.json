@@ -1,19 +1,78 @@
 {
   "id": "coffee",
-  "label": "PLACES",
   "number": "04",
+  "label": "PLACES",
+  "label_cn": "值得发现的地方",
   "title_pre": "The cheapest ",
   "title_em": "third place",
   "title_post": ".",
+  "title_cn": "最便宜的「第三场所」。",
+  "intro": "Places worth knowing: cafés, food, bookshops and rooms I have been to and would send you to.",
+  "intro_cn": "值得发现的地方：我去过、并愿意推荐给你的咖啡馆、美食、书店与空间。",
   "paragraphs": [
     "A café is a room you can rent with the price of a cup. I go for the window, the noise, and the fact that nobody asks me what I am doing there.",
     "Half of this city was probably drawn on the back of a receipt in one."
   ],
-  "list": [
-    { "label": "espresso", "num": "01" },
-    { "label": "window seats", "num": "02" },
-    { "label": "strangers", "num": "03" },
-    { "label": "long conversation", "num": "04" }
+  "paragraphs_cn": [
+    "咖啡馆是一杯咖啡的价钱就能租下的房间。我去，是为了窗边的位置、嘈杂的空气，以及没有人问我在那儿做什么。",
+    "这座城市的一半，可能都是在这样的地方、在收据背面画出来的。"
   ],
-  "media": []
+  "list": [
+    { "label": "coffee", "num": "01" },
+    { "label": "food", "num": "02" },
+    { "label": "books", "num": "03" },
+    { "label": "rooms", "num": "04" }
+  ],
+  "blocks": [
+    {
+      "type": "place",
+      "title": "Place one · to be filled",
+      "title_cn": "地点一 · 待补充",
+      "place_meta": "PLACEHOLDER · city & address",
+      "place_meta_cn": "占位 · 城市与地址",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: the name of a real place, its city, one line on why it is worth knowing, and a short personal note.",
+        "Per the exhibition standard: one main photo, the name, the city, a recommendation reason and a brief personal experience. No ratings, no review-site style."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：一个真实地点的名称、城市、一句推荐理由和简短个人体验。",
+        "按展览规范：地点主图、名称、城市、一句推荐理由与简短个人体验。不做评分，不做点评网站式呈现。"
+      ],
+      "media": [
+        { "src": "/media/places-1.webp", "alt": "Place placeholder", "credit": "PLACEHOLDER · replace with a real photo" }
+      ]
+    },
+    {
+      "type": "place",
+      "title": "Place two · to be filled",
+      "title_cn": "地点二 · 待补充",
+      "place_meta": "PLACEHOLDER · city & address",
+      "place_meta_cn": "占位 · 城市与地址",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: the second real place, with the same fields as above."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：第二个真实地点，字段与上一处一致。"
+      ],
+      "media": [
+        { "src": "/media/places-2.webp", "alt": "Place placeholder", "credit": "PLACEHOLDER · replace with a real photo" }
+      ]
+    },
+    {
+      "type": "place",
+      "title": "Place three · to be filled",
+      "title_cn": "地点三 · 待补充",
+      "place_meta": "PLACEHOLDER · city & address",
+      "place_meta_cn": "占位 · 城市与地址",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: the third real place. Two more slots are ready for a total of five."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：第三个真实地点。另有两个空位，共可容纳五个。"
+      ],
+      "media": [
+        { "src": "/media/places-3.webp", "alt": "Place placeholder", "credit": "PLACEHOLDER · replace with a real photo" }
+      ]
+    }
+  ]
 }

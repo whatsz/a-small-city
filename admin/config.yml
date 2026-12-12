@@ -1,8 +1,9 @@
 backend:
-  # 用 Netlify 托管 + Netlify Identity 免费登录（git-gateway）
-  # 部署到 Netlify 后，在 Netlify 后台开启 Identity 即可邮箱验证码登录
-  name: git-gateway
-  branch: main
+  # GitHub Pages 无后端，用 GitHub 授权登录（OAuth App）
+  # 在 GitHub 创建一个 OAuth App（Homepage 填站点地址，回调填站点/auth 路径），
+  # 在 Decap 登录页选择 GitHub 授权即可，无需邮箱验证码。
+  name: github
+  auth_endpoint: /auth
 
 # 图片/视频上传后存放的目录（网站可直接引用）
 # 用绝对路径 /media 确保上传落到仓库根目录的 media/，网站以 /media/... 引用
@@ -10,7 +11,7 @@ media_folder: "/media"
 public_folder: "/media"
 
 # 后台界面语言与站点信息
-site_url: https://个人网站.netlify.app
+site_url: https://whatsz.github.io/a-small-city
 locale: "zh_Hans"
 
 collections:
@@ -29,8 +30,9 @@ collections:
       - { label: "标识 (id)", name: "id", widget: "string", hint: "建筑英文标识，勿改（work/coffee/film/life/people/writing）", pattern: ["^[a-z]+$", "只允许小写字母"] }
       - { label: "编号", name: "number", widget: "string", required: false, hint: "如 01、02，显示在标题上方" }
       - { label: "展馆名称", name: "label", widget: "string", default: "WORK", hint: "展馆内眉标题显示的名称（WORK / STORIES / CITY / PLACES / ARCHIVE / PROFILE）" }
+      - { label: "展馆名称 (中文)", name: "label_cn", widget: "string", required: false }
 
-      - label: "标题"
+      - label: "大标题"
         name: "标题"
         widget: "object"
         collapsed: false
@@ -38,12 +40,22 @@ collections:
           - { label: "斜体词前的文字", name: "title_pre", widget: "string" }
           - { label: "斜体强调词", name: "title_em", widget: "string", hint: "显示为斜体/强调色的那个词" }
           - { label: "斜体词后的文字", name: "title_post", widget: "string", required: false }
+          - { label: "标题 (中文)", name: "title_cn", widget: "string", required: false }
+
+      - { label: "导语 (英文)", name: "intro", widget: "text", required: false, hint: "标题下、正文上方的一句话简介" }
+      - { label: "导语 (中文)", name: "intro_cn", widget: "text", required: false }
 
       - label: "正文段落"
         name: "paragraphs"
         widget: "list"
         field: { label: "一段文字", name: "text", widget: "text" }
         hint: "每条一段；可增删、拖动排序"
+
+      - label: "正文段落 (中文)"
+        name: "paragraphs_cn"
+        widget: "list"
+        field: { label: "一段文字", name: "text", widget: "text" }
+        hint: "与上方英文段落一一对应；留空则不显示中文"
 
       - label: "列表项"
         name: "list"
@@ -52,6 +64,45 @@ collections:
           - { label: "文字", name: "label", widget: "string" }
           - { label: "编号", name: "num", widget: "string", default: "01" }
         hint: "右侧列表，如 contracts / tenders …"
+
+      - label: "展览内容块"
+        name: "blocks"
+        widget: "list"
+        collapsed: false
+        fields:
+          - { label: "类型", name: "type", widget: "select", options: ["case", "feature", "place", "work", "video", "text", "profile"], default: "case", hint: "case=项目案例 feature=专题 place=地点 work=收藏作品 video=视频 text=图文 profile=档案" }
+          - { label: "标题 (英文)", name: "title", widget: "string" }
+          - { label: "标题 (中文)", name: "title_cn", widget: "string", required: false }
+          - { label: "角色/角色说明 (英文)", name: "role", widget: "string", required: false }
+          - { label: "角色/角色说明 (中文)", name: "role_cn", widget: "string", required: false }
+          - { label: "地点信息 (英文)", name: "place_meta", widget: "string", required: false, hint: "如城市、地址；仅 place 类型使用" }
+          - { label: "地点信息 (中文)", name: "place_meta_cn", widget: "string", required: false }
+          - { label: "作品信息 (英文)", name: "work_meta", widget: "string", required: false, hint: "如地点、时间；仅 work 类型使用" }
+          - { label: "作品信息 (中文)", name: "work_meta_cn", widget: "string", required: false }
+          - label: "说明段落"
+            name: "paragraphs"
+            widget: "list"
+            field: { label: "一段文字", name: "text", widget: "text" }
+          - label: "说明段落 (中文)"
+            name: "paragraphs_cn"
+            widget: "list"
+            field: { label: "一段文字", name: "text", widget: "text" }
+          - label: "视频"
+            name: "video"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "平台", name: "platform", widget: "select", options: ["bilibili"], default: "bilibili" }
+              - { label: "哔哩哔哩 BV 号", name: "bvid", widget: "string", hint: "留空则显示占位海报；填入 BV 号后自动嵌入播放器" }
+              - { label: "封面图", name: "poster", widget: "image", required: false }
+          - label: "配图"
+            name: "media"
+            widget: "list"
+            field: { label: "图片", name: "src", widget: "image" }
+            # 如需给图片加说明，可加 credit 字段：
+            # fields:
+            #   - { label: "图片", name: "src", widget: "image" }
+            #   - { label: "图注", name: "credit", widget: "string" }
 
   # ============ 首页建筑标签（文字可编辑） ============
   - name: "labels"

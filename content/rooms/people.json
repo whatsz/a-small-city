@@ -1,19 +1,78 @@
 {
   "id": "people",
-  "label": "ARCHIVE",
   "number": "05",
+  "label": "ARCHIVE",
+  "label_cn": "个人收藏",
   "title_pre": "The street is the ",
   "title_em": "city",
   "title_post": ".",
+  "title_cn": "街道，才是城市。",
+  "intro": "Things worth keeping: selected photos, drawings, objects and old writings — kept here, not in a feed.",
+  "intro_cn": "值得留下的：精选的摄影、手绘、手工与旧文章——存在这里，而非信息流里。",
   "paragraphs": [
     "Everything interesting happens in the space between two buildings: the crossing, the wait, the accidental conversation. I would rather design that space than the buildings.",
     "A city is not its roofs. It is the people who are slightly late."
   ],
-  "list": [
-    { "label": "conversations", "num": "01" },
-    { "label": "crossings", "num": "02" },
-    { "label": "waiting", "num": "03" },
-    { "label": "neighbours", "num": "04" }
+  "paragraphs_cn": [
+    "所有有趣的事都发生在两栋建筑之间：过街、等待、偶然的交谈。比起建筑，我更愿意设计那个空间。",
+    "城市不是它的屋顶。城市是那些略微迟到的人。"
   ],
-  "media": []
+  "list": [
+    { "label": "photography", "num": "01" },
+    { "label": "objects", "num": "02" },
+    { "label": "drawings", "num": "03" },
+    { "label": "notes", "num": "04" }
+  ],
+  "blocks": [
+    {
+      "type": "work",
+      "title": "Work one · to be filled",
+      "title_cn": "作品一 · 待补充",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: a selected piece with a short note (place, time, one line on why it is kept).",
+        "Per the exhibition standard: a piece may take a full screen with a short note; text is optional."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：一件精选作品，附简短说明（地点、时间、留下的一句理由）。",
+        "按展览规范：单件作品可以占据整个画面，文字说明可选。"
+      ],
+      "media": [
+        { "src": "/media/archive-1.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Work two · to be filled",
+      "title_cn": "作品二 · 待补充",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: the second selected piece."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：第二件精选作品。"
+      ],
+      "media": [
+        { "src": "/media/archive-2.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Work three · to be filled",
+      "title_cn": "作品三 · 待补充",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: the third selected piece. The room is ready for six to twelve works."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：第三件精选作品。本馆可容纳六至十二件作品。"
+      ],
+      "media": [
+        { "src": "/media/archive-3.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
+      ]
+    }
+  ]
 }

@@ -1,19 +1,62 @@
 {
   "id": "film",
-  "label": "STORIES",
   "number": "02",
+  "label": "STORIES",
+  "label_cn": "思想与创作",
   "title_pre": "One film, ",
   "title_em": "slowly",
   "title_post": ".",
+  "title_cn": "一部电影，慢慢做。",
+  "intro": "The inner world: film, images and the thinking behind them. The work comes before the explanation.",
+  "intro_cn": "内在世界：影像、创作与背后的想法。作品先于说明出现。",
   "paragraphs": [
     "I am trying to make a film about the distance between what a city looks like and what it feels like to live in one. It is going badly, and I keep going.",
     "The dark room is here because a cinema is the only building in the city where sitting still is the point."
   ],
+  "paragraphs_cn": [
+    "我正在做一部电影，关于一座城市看起来的样子，与生活在其中的感觉之间的距离。做得不顺，但我一直在做。",
+    "这个黑色房间之所以在这里，是因为电影院是整座城市里唯一一个「坐着不动」就是目的的建筑。"
+  ],
   "list": [
     { "label": "a film in progress", "num": "01" },
-    { "label": "notes", "num": "02" },
+    { "label": "production notes", "num": "02" },
     { "label": "light tests", "num": "03" },
     { "label": "night shooting", "num": "04" }
   ],
-  "media": []
+  "blocks": [
+    {
+      "type": "video",
+      "title": "Living Here · 《在这里生活》",
+      "title_cn": "《在这里生活》",
+      "paragraphs": [
+        "The first and central work of this room — a film about living in a city, made slowly and on purpose.",
+        "PLACEHOLDER — to be filled: the Bilibili video link (BV number). The 1.38 GB master is stored locally and is not uploaded to the repository; once the BV number is available, paste it into this field in the CMS and the player will embed automatically."
+      ],
+      "paragraphs_cn": [
+        "这个展馆的第一件、也是核心作品——一部关于在城市里生活的电影，慢慢做，有意为之。",
+        "占位说明——待补充：哔哩哔哩视频链接（BV 号）。1.38GB 原片不上传仓库；拿到 BV 号后在后台填入此字段，播放器会自动嵌入。"
+      ],
+      "video": {
+        "platform": "bilibili",
+        "bvid": "",
+        "poster": "/media/work-video-poster.webp"
+      }
+    },
+    {
+      "type": "text",
+      "title": "Production notes",
+      "title_cn": "创作手记",
+      "paragraphs": [
+        "Notes on how the film is being made: what the camera is looking for, what the light tests taught me, what the night shoots feel like.",
+        "PLACEHOLDER — to be filled: production notes in your own words. Replace with real notes in the CMS."
+      ],
+      "paragraphs_cn": [
+        "关于这部电影如何被制作下来的记录：镜头在寻找什么、试光教会了我什么、夜拍是什么感觉。",
+        "占位说明——待补充：你的创作手记。请在后台替换为真实内容。"
+      ],
+      "media": [
+        { "src": "/media/film-1.webp", "alt": "Still placeholder image", "credit": "PLACEHOLDER · replace with a real film still" }
+      ]
+    }
+  ]
 }

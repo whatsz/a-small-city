@@ -1,21 +1,81 @@
 {
   "id": "work",
-  "label": "WORK",
   "number": "01",
+  "label": "WORK",
+  "label_cn": "实践与作品",
   "title_pre": "A structure for ",
   "title_em": "messy",
   "title_post": " things.",
+  "title_cn": "为繁杂之事建立结构。",
+  "intro": "Real projects, coordination and deliverables — for employers, clients and collaborators.",
+  "intro_cn": "真实的项目、协作方式与可交付能力——面向雇主、客户与合作伙伴。",
   "paragraphs": [
     "Most of my days are spent turning something shapeless into something other people can stand inside: an agreement, a system, a plan that survives contact with a Tuesday.",
     "I like the moment it stops being a conversation and starts having edges. That moment is the whole job."
   ],
-  "list": [
-    { "label": "contracts", "num": "01" },
-    { "label": "tenders", "num": "02" },
-    { "label": "projects", "num": "03" },
-    { "label": "negotiation", "num": "04" },
-    { "label": "systems", "num": "05" },
-    { "label": "AI", "num": "06" }
+  "paragraphs_cn": [
+    "我的大部分日常，是把无形的东西整理成他人可以立足的结构：一份协议、一套流程、一个能扛住普通周二的计划。",
+    "我喜欢它从交谈变成有轮廓的瞬间。那个瞬间，就是这份工作的全部意义。"
   ],
-  "media": []
+  "list": [
+    { "label": "business development", "num": "01" },
+    { "label": "project coordination", "num": "02" },
+    { "label": "contracts", "num": "03" },
+    { "label": "content organisation", "num": "04" },
+    { "label": "process", "num": "05" }
+  ],
+  "blocks": [
+    {
+      "type": "case",
+      "title": "MixC Sungang · 万象食家",
+      "title_cn": "万象食家（MixC Sungang）",
+      "role": "BD & project coordination",
+      "role_cn": "商务拓展与项目协调",
+      "paragraphs": [
+        "A commercial project in Shenzhen — a large-scale retail and lifestyle destination. My part was coordination: keeping the many threads of a big project moving, from communication to documentation.",
+        "PLACEHOLDER — to be filled: project timeline, specific responsibilities, outcomes and figures. Replace with real project details in the CMS."
+      ],
+      "paragraphs_cn": [
+        "深圳的一个商业项目——大型零售与生活目的地。我承担的是协调工作：让一个大项目中的众多线索持续推进，从沟通到文档。",
+        "占位说明——待补充：项目周期、具体职责、成果数据。请在后台替换为真实项目信息。"
+      ],
+      "media": [
+        { "src": "/media/work-1.webp", "alt": "Project placeholder image", "credit": "PLACEHOLDER · replace with a real photo" }
+      ]
+    },
+    {
+      "type": "case",
+      "title": "Architecture studio support",
+      "title_cn": "建筑事务所支持",
+      "role": "operations & coordination",
+      "role_cn": "运营与协调",
+      "paragraphs": [
+        "Several years inside architecture studios: operations, full-cycle HR, project records, client communication and the quiet plumbing that keeps a studio running.",
+        "PLACEHOLDER — to be filled: studio name, years, representative work. Replace with real details in the CMS."
+      ],
+      "paragraphs_cn": [
+        "在建筑事务所多年的工作：运营、全周期人事、项目档案、客户沟通，以及让事务所运转起来的那些安静的管道。",
+        "占位说明——待补充：事务所名称、年份、代表性工作。请在后台替换为真实信息。"
+      ],
+      "media": [
+        { "src": "/media/work-2.webp", "alt": "Project placeholder image", "credit": "PLACEHOLDER · replace with a real photo" }
+      ]
+    },
+    {
+      "type": "case",
+      "title": "To be added",
+      "title_cn": "待新增案例",
+      "role": "placeholder",
+      "role_cn": "占位",
+      "paragraphs": [
+        "PLACEHOLDER — a third case slot. Add a new project here once material is ready: the brief, your role, the process, the outcome.",
+        "Per the exhibition standard, each case follows: The Brief → The Challenge → My Role → The Process → The Outcome."
+      ],
+      "paragraphs_cn": [
+        "占位说明——第三个案例位。待有新的项目素材后在此补充：项目背景、你的角色、过程与成果。",
+        "按展览规范，每个案例包含：任务 → 挑战 → 我的角色 → 过程 → 成果。"
+      ],
+      "media": []
+    }
+  ]
 }

@@ -283,6 +283,53 @@
   .room .rv{opacity:0;transform:translateY(20px)}
   .room.active .rv{opacity:1;transform:none;transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:calc(var(--d,0)*85ms + 140ms)}
 
+  /* --------------------------------------------------- exhibition blocks */
+  .room .eyebrow-cn{font-size:.78em;letter-spacing:.18em;text-transform:none;color:var(--rmute);margin-left:.7em}
+  .room h1 .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.5em;text-transform:none;font-style:normal}
+  .room .intro{
+    font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;
+    font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:var(--rbody);
+    max-width:52ch;margin:-.6em 0 clamp(20px,4vh,34px);
+  }
+  .room .cn{display:block;font-size:.86em;color:var(--rmute);line-height:1.62;margin-top:.5em;letter-spacing:0;text-transform:none}
+  .room .block{
+    margin-top:clamp(34px,7vh,72px);
+    display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.78fr);
+    gap:clamp(22px,5vw,64px);align-items:start;
+  }
+  .room .block.wide{grid-template-columns:1fr}
+  .room .block .b-eyebrow{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--rmute);margin-bottom:12px}
+  .room .block h2{
+    font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;
+    font-weight:400;font-size:clamp(21px,2.5vw,32px);line-height:1.15;letter-spacing:-.015em;
+    margin:0 0 clamp(10px,2vh,16px);max-width:24ch;
+  }
+  .room .block h2 .cn{font-size:.55em;margin-top:.4em}
+  .room .block .role,.room .block .meta{
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute);margin-bottom:14px;
+  }
+  .room .block p{
+    font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;
+    font-size:clamp(14px,1.12vw,17px);line-height:1.68;color:var(--rbody);margin:0;max-width:46ch;
+  }
+  .room .block p + p{margin-top:1em}
+  .room .block .b-media{min-width:0}
+  .room .block .media{margin:0;display:flex;flex-direction:column;gap:10px}
+  .room .block .media figure.media-item{margin:0}
+  .room .block .media img{
+    width:100%;display:block;border:1px solid var(--rline);background:rgba(56,53,45,.04);
+  }
+  .room .block .media figcaption.credit{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--rmute);margin-top:6px}
+  /* bilibili video */
+  .room .video{position:relative;width:100%;aspect-ratio:16/9;border:1px solid var(--rline);background:#000;overflow:hidden}
+  .room .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .room .video .video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.7)}
+  .room .video .video-tip{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#e4dfd2;
+  }
+  .room .video .video-tip span{padding:10px 16px;border:1px solid rgba(239,233,218,.35);background:rgba(0,0,0,.5);display:inline-block}
+
   body.inside .hud,body.inside #index,body.inside #walk,body.inside #plates{opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
   #esc{
     position:fixed;right:clamp(18px,3.4vw,44px);bottom:clamp(20px,3.6vw,40px);z-index:40;
@@ -1168,20 +1215,89 @@ window.addEventListener('resize', () => {
    that Decap CMS edits (content/rooms/*.json). Media insertion is not part
    of the default room layout; it can be added later as an optional plugin. */
 function renderRoom(el, d){
-  const number = d.number ? `<span>${d.number}</span>` : '<span></span>';
-  const em = d.title_em ? `<em>${d.title_em}</em>` : '';
-  const paras = (d.paragraphs || []).map((t,i) =>
-    `<p class="rv" style="--d:${i+2}">${t}</p>`).join('');
+  /* exhibition blocks: case / feature / place / work / video / text / profile */
+  const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const txt = v => {
+    if (v == null) return '';
+    if (Array.isArray(v)) return v.length ? txt(v[0]) : '';
+    if (typeof v === 'object') return String(v.text || '');
+    return String(v);
+  };
+  const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
+
+  const number = d.number ? `<span>${esc(d.number)}</span>` : '<span></span>';
+  const em = d.title_em ? `<em>${esc(d.title_em)}</em>` : '';
+  const title_cn = d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : '';
+  const intro = (d.intro || d.intro_cn) ? `<p class="intro rv" style="--d:2">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>` : '';
+  const paras = arr(d.paragraphs).map((t,i) =>
+    `<p class="rv" style="--d:${i+2}">${esc(txt(t))}${d.paragraphs_cn && d.paragraphs_cn[i] ? `<span class="cn">${esc(txt(d.paragraphs_cn[i]))}</span>` : ''}</p>`).join('');
   const list = (d.list || []).map(it =>
-    `<li><span>${it.label}</span><b>${it.num || ''}</b></li>`).join('');
+    `<li><span>${esc(it.label || it.text)}</span><b>${esc(it.num || '')}</b></li>`).join('');
+
+  const paraPairs = (paras, paras_cn) => arr(paras).map((t,j) =>
+    `<p>${esc(txt(t))}${arr(paras_cn)[j] ? `<span class="cn">${esc(txt(arr(paras_cn)[j]))}</span>` : ''}</p>`).join('');
+
+  const renderMedia = (m, dnum) => {
+    if (!m || !m.length) return '';
+    // Decap may store a media item as a bare path string or as {path,...}
+    const srcOf = (it) => {
+      const s = (it && it.src != null) ? it.src : it;
+      if (typeof s === 'string') return s;
+      if (s && typeof s === 'object') return s.path || s.src || s.url || '';
+      return '';
+    };
+    const items = m.map(it => {
+      const src = srcOf(it);
+      const alt = (it && it.alt) || '';
+      const credit = (it && it.credit) || '';
+      return `<figure class="media-item"><img src="${esc(src)}" alt="${esc(alt)}">${credit ? `<figcaption class="credit">${esc(credit)}</figcaption>` : ''}</figure>`;
+    }).join('');
+    return `<div class="b-media rv" style="--d:${dnum}"><div class="media">${items}</div></div>`;
+  };
+  const renderBlock = (b, i) => {
+    const dnum = i * 2 + 4;
+    const isVideo = b.type === 'video';
+    const isWide = isVideo || b.type === 'feature' || b.type === 'place' || b.type === 'work';
+    let media = '';
+    let head = `<div class="b-eyebrow">${esc((b.type || 'block').toUpperCase())}</div>
+      <h2>${esc(txt(b.title))}${b.title_cn ? `<span class="cn">${esc(txt(b.title_cn))}</span>` : ''}</h2>`;
+    if (isVideo) {
+      const v = b.video || {};
+      let player;
+      if (v.platform === 'bilibili' && v.bvid && v.bvid.trim()){
+        const bv = v.bvid.trim();
+        player = `<iframe src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bv)}&high_quality=1&as_wide=1&danmaku=0" title="${esc(txt(b.title) || 'video')}" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      } else {
+        player = `<img class="video-poster" src="${esc(v.poster || '/media/work-video-poster.webp')}" alt="${esc(txt(b.title))}">
+          <div class="video-tip"><span>VIDEO PLACEHOLDER · 视频待嵌入<br><span style="letter-spacing:.14em;text-transform:none">哔哩哔哩 BV 号待填入后台</span></span></div>`;
+      }
+      media = `<div class="b-media rv" style="--d:${dnum}"><div class="video">${player}</div></div>`;
+      return `<section class="block wide">
+        <div class="rv" style="--d:${dnum}">${head}${paraPairs(b.paragraphs, b.paragraphs_cn)}</div>
+        ${media}
+      </section>`;
+    }
+    const meta = [];
+    if (b.role) meta.push(`<div class="role">${esc(txt(b.role))}${b.role_cn ? ` · ${esc(txt(b.role_cn))}` : ''}</div>`);
+    if (b.place_meta) meta.push(`<div class="meta">${esc(txt(b.place_meta))}${b.place_meta_cn ? ` · ${esc(txt(b.place_meta_cn))}` : ''}</div>`);
+    if (b.work_meta) meta.push(`<div class="meta">${esc(txt(b.work_meta))}${b.work_meta_cn ? ` · ${esc(txt(b.work_meta_cn))}` : ''}</div>`);
+    return `<section class="block ${isWide ? 'wide' : ''}">
+      <div class="rv" style="--d:${dnum}">${head}${meta.join('')}${paraPairs(b.paragraphs, b.paragraphs_cn)}</div>
+      ${renderMedia(b.media, dnum + 1)}
+    </section>`;
+  };
+  const blocks = (d.blocks || []).map(renderBlock).join('');
+
   el.querySelector('.inner').innerHTML = `
-      <div class="eyebrow rv" style="--d:0">${number}<i></i><span>${d.label || d.id}</span></div>
-      <h1 class="rv" style="--d:1">${d.title_pre || ''}${em}${d.title_post || ''}</h1>
+      <div class="eyebrow rv" style="--d:0">${number}<i></i><span>${d.label || d.id}</span>${d.label_cn ? `<span class="eyebrow-cn">${d.label_cn}</span>` : ''}</div>
+      <h1 class="rv" style="--d:1">${d.title_pre || ''}${em}${d.title_post || ''}${title_cn}</h1>
+      ${intro}
       <div class="cols">
         <div>${paras}</div>
         <ul class="list rv" style="--d:4">${list}</ul>
       </div>
-      <div class="foot rv" style="--d:5">
+      ${blocks}
+      <div class="foot rv" style="--d:${6 + (d.blocks || []).length * 2}">
         <button class="back" data-back><span class="arw">←</span> back to the city</button>
         <span class="idx">${d.number || ''} / 06</span>
       </div>`;

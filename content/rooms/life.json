@@ -1,19 +1,60 @@
 {
   "id": "life",
-  "label": "CITY",
   "number": "03",
+  "label": "CITY",
+  "label_cn": "城市观察",
   "title_pre": "The unglamorous ",
   "title_em": "middle",
   "title_post": ".",
+  "title_cn": "不华丽的中段。",
+  "intro": "The city as I see it: buildings, neighbourhoods, routes and stories — with an observer's eye, not a guidebook's.",
+  "intro_cn": "我眼中的城市：建筑、街区、路线与故事——用观察者的眼睛，而非旅游指南。",
   "paragraphs": [
     "Bills, sleep, the walk to the supermarket, the plant that survives despite me. The part that isn't a story, and holds up all the other parts.",
     "I am trying to give it the same care I give the work. It is harder than it sounds."
   ],
-  "list": [
-    { "label": "home", "num": "01" },
-    { "label": "walking", "num": "02" },
-    { "label": "cooking", "num": "03" },
-    { "label": "sleep", "num": "04" }
+  "paragraphs_cn": [
+    "账单、睡眠、去超市的路、那盆勉强活下来的植物。这些不是故事的部分，却支撑着所有其他部分。",
+    "我在尝试把给工作的那份用心，也给到这里。听起来简单，做起来难得多。"
   ],
-  "media": []
+  "list": [
+    { "label": "buildings", "num": "01" },
+    { "label": "neighbourhoods", "num": "02" },
+    { "label": "routes", "num": "03" },
+    { "label": "night walks", "num": "04" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "title": "Shenzhen, by foot",
+      "title_cn": "步行深圳",
+      "paragraphs": [
+        "A series of city observations from Shenzhen: the buildings that catch the light, the blocks that hold their own quiet, and the routes that connect them.",
+        "PLACEHOLDER — to be filled: a city essay with real photos and a route map. Replace with a real city feature in the CMS."
+      ],
+      "paragraphs_cn": [
+        "一组来自深圳的城市观察：接住光线的建筑、保有自己安静的街区，以及把它们串起来的路线。",
+        "占位说明——待补充：一篇带真实照片和路线图的城市专题。请在后台替换为真实内容。"
+      ],
+      "media": [
+        { "src": "/media/city-1.webp", "alt": "City observation placeholder", "credit": "PLACEHOLDER · replace with a real street photo" }
+      ]
+    },
+    {
+      "type": "feature",
+      "title": "Neighbourhood notes",
+      "title_cn": "街区笔记",
+      "paragraphs": [
+        "Notes on the neighbourhoods I know best: what each one is actually good for, what changes at night, what I keep returning to.",
+        "PLACEHOLDER — to be filled: neighbourhood notes with real photos. Replace with a real city feature in the CMS."
+      ],
+      "paragraphs_cn": [
+        "关于我最熟悉的街区的记录：每个地方真正适合做什么、夜里发生什么变化、我反复回去的理由。",
+        "占位说明——待补充：带真实照片的街区笔记。请在后台替换为真实内容。"
+      ],
+      "media": [
+        { "src": "/media/city-2.webp", "alt": "Neighbourhood placeholder", "credit": "PLACEHOLDER · replace with a real street photo" }
+      ]
+    }
+  ]
 }

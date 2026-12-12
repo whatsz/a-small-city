@@ -1,19 +1,70 @@
 {
   "id": "writing",
-  "label": "PROFILE",
   "number": "06",
+  "label": "PROFILE",
+  "label_cn": "策展人档案",
   "title_pre": "Notes that don't ",
   "title_em": "know yet",
   "title_post": ".",
+  "title_cn": "尚未想清楚的笔记。",
+  "intro": "The curator's file: a short introduction, the path so far, open directions, and how to reach me.",
+  "intro_cn": "策展人档案：简短的介绍、走过的路、开放的方向，以及如何找到我。",
   "paragraphs": [
     "Half of what I make starts as a sentence I don't understand. The library is where I let it stay unfinished until it tells me what it is.",
     "It is also the quietest room in the city. That is not a small thing."
   ],
-  "list": [
-    { "label": "notes", "num": "01" },
-    { "label": "reading", "num": "02" },
-    { "label": "ideas", "num": "03" },
-    { "label": "drafts", "num": "04" }
+  "paragraphs_cn": [
+    "我做出的大部分东西，都始于一句我还没理解的句子。这间资料室，是我让它保持未完成、直到它告诉我自己是什么的地方。",
+    "它也是整座城市里最安静的房间。这不是小事。"
   ],
-  "media": []
+  "list": [
+    { "label": "introduction", "num": "01" },
+    { "label": "experience", "num": "02" },
+    { "label": "collaboration", "num": "03" },
+    { "label": "contact", "num": "04" }
+  ],
+  "blocks": [
+    {
+      "type": "profile",
+      "title": "Introduction",
+      "title_cn": "简介",
+      "paragraphs": [
+        "A person working between business development, coordination and content — who keeps a city of her own in this exhibition.",
+        "PLACEHOLDER — to be filled: a two-to-three line introduction in your own words. Replace with the real introduction in the CMS."
+      ],
+      "paragraphs_cn": [
+        "一个在商务拓展、协调与内容之间工作的人——并在这场展览里，保留着属于自己的一座小城。",
+        "占位说明——待补充：两三行用你自己的话写的简介。请在后台替换为真实内容。"
+      ],
+      "media": []
+    },
+    {
+      "type": "profile",
+      "title": "Experience",
+      "title_cn": "经历",
+      "paragraphs": [
+        "A short list of what comes before this exhibition: cross-border enterprise and architecture-studio business development, tendering and contract management, full-cycle recruitment and studio operations.",
+        "PLACEHOLDER — to be filled: the real chronology with years and roles. Replace with a real experience list in the CMS."
+      ],
+      "paragraphs_cn": [
+        "这场展览之前的一段路：跨国企业与建筑事务所的商务拓展、招投标与合同管理、全周期招聘与事务所运营。",
+        "占位说明——待补充：真实年份与职位的时间线。请在后台替换为真实经历。"
+      ],
+      "media": []
+    },
+    {
+      "type": "profile",
+      "title": "Collaboration & contact",
+      "title_cn": "合作与联系",
+      "paragraphs": [
+        "Open to collaboration in business development, project coordination, content and city-related work.",
+        "PLACEHOLDER — to be filled: the real contact channel (email or other). Replace with the real contact in the CMS."
+      ],
+      "paragraphs_cn": [
+        "欢迎商务拓展、项目协调、内容与城市方向的合作。",
+        "占位说明——待补充：真实的联系方式。请在后台替换为真实信息。"
+      ],
+      "media": []
+    }
+  ]
 }

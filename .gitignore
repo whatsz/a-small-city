@@ -6,3 +6,6 @@ generated-images/
 
 node_modules/
 package-lock.json
+
+# brief 内嵌参考图（1.9MB，站点不引用，保持仓库精简）
+media/brief/

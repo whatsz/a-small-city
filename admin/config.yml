@@ -28,6 +28,7 @@ collections:
     fields:
       - { label: "标识 (id)", name: "id", widget: "string", hint: "建筑英文标识，勿改（work/coffee/film/life/people/writing）", pattern: ["^[a-z]+$", "只允许小写字母"] }
       - { label: "编号", name: "number", widget: "string", required: false, hint: "如 01、02，显示在标题上方" }
+      - { label: "展馆名称", name: "label", widget: "string", default: "WORK", hint: "展馆内眉标题显示的名称（WORK / STORIES / CITY / PLACES / ARCHIVE / PROFILE）" }
 
       - label: "标题"
         name: "标题"

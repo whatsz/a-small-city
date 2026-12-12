@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F3EDE2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe6d9'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%232c2520'/%3E%3Cpath d='M10 27c0-5 2.7-8 6-8s6 3 6 8z' fill='%23a84f38'/%3E%3C/svg%3E">
 <title>A Small City — Tang Ming</title>
-<meta name="description" content="A plan view of a small city. Six places: work, coffee, film, life, people, writing.">
+<meta name="description" content="A small city — a digital exhibition. Six spaces: WORK, STORIES, CITY, PLACES, ARCHIVE, PROFILE.">
 <style>
   :root{
     --paper:#F3EDE2;
@@ -126,6 +126,50 @@
   #enter .rule{display:block;width:clamp(38px,5vw,62px);height:1px;background:currentColor;opacity:.32;transition:opacity .4s var(--ease),width .5s var(--ease)}
   #enter:hover .rule{opacity:.7;width:clamp(52px,7vw,80px)}
 
+  /* take a walk */
+  #walk{
+    position:fixed;z-index:22;left:clamp(18px,3.4vw,44px);bottom:clamp(58px,8vw,88px);
+    display:flex;align-items:center;gap:12px;
+    font-size:var(--hud);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+    opacity:0;transform:translateY(4px);
+    transition:opacity 1s var(--ease),transform 1s var(--ease),color .4s var(--ease);
+  }
+  #walk.on{opacity:1;transform:none}
+  #walk:hover{color:var(--ink)}
+  #walk .rule{display:block;width:clamp(30px,4vw,48px);height:1px;background:currentColor;opacity:.32}
+
+  /* walk panel */
+  #walk-panel{
+    position:fixed;inset:0;z-index:35;pointer-events:none;visibility:hidden;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(243,237,226,.55);backdrop-filter:blur(6px);
+    opacity:0;transition:opacity .35s var(--ease),visibility 0s linear .35s;
+  }
+  #walk-panel.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .35s var(--ease),visibility 0s}
+  #walk-panel .walk-inner{
+    width:min(500px,100%);padding:clamp(24px,5vw,40px);
+    background:var(--paper);border:1px solid var(--line);border-radius:4px;
+  }
+  #walk-panel .walk-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:20px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+  }
+  #walk-panel .walk-close{
+    font-size:20px;line-height:1;color:var(--muted);background:none;border:0;cursor:pointer;
+  }
+  #walk-panel .walk-close:hover{color:var(--ink)}
+  .walk-route{
+    display:block;width:100%;text-align:left;
+    padding:16px 0;border-bottom:1px solid var(--line);
+    background:none;border:0;cursor:pointer;
+    transition:padding-left .3s var(--ease),color .3s var(--ease);
+  }
+  .walk-route:last-child{border-bottom:0}
+  .walk-route:hover{padding-left:8px;color:var(--accent)}
+  .walk-route b{display:block;font-family:"Iowan Old Style","Baskerville",Georgia,serif;font-size:17px;font-weight:400;color:var(--ink);margin-bottom:4px}
+  .walk-route span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .walk-route p{font-size:12px;color:var(--muted);margin:6px 0 0;font-family:"Iowan Old Style",Georgia,serif}
+
   /* ----------------------------------------------------------------- index */
   #index{
     position:fixed;z-index:20;right:clamp(18px,3.4vw,44px);top:54%;transform:translateY(-50%);
@@ -166,6 +210,7 @@
     #index .ix b{color:rgba(56,53,45,.55)}
     #index .ix i{display:none}
     #enter{bottom:64px}
+    #walk{bottom:104px}
   }
 
   /* --------------------------------------------------------------- rooms */
@@ -225,7 +270,7 @@
   .room .rv{opacity:0;transform:translateY(20px)}
   .room.active .rv{opacity:1;transform:none;transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:calc(var(--d,0)*85ms + 140ms)}
 
-  body.inside .hud,body.inside #index,body.inside #enter,body.inside #plates{opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+  body.inside .hud,body.inside #index,body.inside #enter,body.inside #walk,body.inside #plates{opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
   #esc{
     position:fixed;right:clamp(18px,3.4vw,44px);bottom:clamp(20px,3.6vw,40px);z-index:40;
     font-size:var(--hud);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
@@ -283,12 +328,12 @@
     <polygon data-id="people" points="51.6,60.0 59.9,64.4 62.2,65.7 62.3,71.1 60.6,73.2 51.6,69.4 51.6,62.2" />
   </svg>
   <div id="plates">
-    <button class="plate" data-id="work"    style="left:55.5%;top:17.0%" aria-label="01 work"><b>01</b><span>work</span><span class="tick"></span></button>
-    <button class="plate" data-id="coffee"  style="left:74.0%;top:49.5%" aria-label="02 coffee"><b>02</b><span>coffee</span><span class="tick"></span></button>
-    <button class="plate" data-id="film"    style="left:44.5%;top:46.0%" aria-label="03 film"><b>03</b><span>film</span><span class="tick"></span></button>
-    <button class="plate" data-id="life"    style="left:53.4%;top:66.0%" aria-label="04 life"><b>04</b><span>life</span><span class="tick"></span></button>
-    <button class="plate" data-id="people"  style="left:57.3%;top:56.0%" aria-label="05 people"><b>05</b><span>people</span><span class="tick"></span></button>
-    <button class="plate" data-id="writing" style="left:37.4%;top:40.4%" aria-label="06 writing"><b>06</b><span>writing</span><span class="tick"></span></button>
+    <button class="plate" data-id="work"    style="left:55.5%;top:17.0%" aria-label="01 WORK"><b>01</b><span>WORK</span><span class="tick"></span></button>
+    <button class="plate" data-id="film"    style="left:44.5%;top:46.0%" aria-label="02 STORIES"><b>02</b><span>STORIES</span><span class="tick"></span></button>
+    <button class="plate" data-id="life"    style="left:53.4%;top:66.0%" aria-label="03 CITY"><b>03</b><span>CITY</span><span class="tick"></span></button>
+    <button class="plate" data-id="coffee"  style="left:74.0%;top:49.5%" aria-label="04 PLACES"><b>04</b><span>PLACES</span><span class="tick"></span></button>
+    <button class="plate" data-id="people"  style="left:57.3%;top:56.0%" aria-label="05 ARCHIVE"><b>05</b><span>ARCHIVE</span><span class="tick"></span></button>
+    <button class="plate" data-id="writing" style="left:37.4%;top:40.4%" aria-label="06 PROFILE"><b>06</b><span>PROFILE</span><span class="tick"></span></button>
   </div>
 </div>
 
@@ -303,15 +348,16 @@
 </div>
 
 <nav id="index" aria-label="places in the city">
-  <button class="ix" data-id="work"><b>01</b><span>work</span><i></i></button>
-  <button class="ix" data-id="coffee"><b>02</b><span>coffee</span><i></i></button>
-  <button class="ix" data-id="film"><b>03</b><span>film</span><i></i></button>
-  <button class="ix" data-id="life"><b>04</b><span>life</span><i></i></button>
-  <button class="ix" data-id="people"><b>05</b><span>people</span><i></i></button>
-  <button class="ix" data-id="writing"><b>06</b><span>writing</span><i></i></button>
+  <button class="ix" data-id="work"><b>01</b><span>WORK</span><i></i></button>
+  <button class="ix" data-id="film"><b>02</b><span>STORIES</span><i></i></button>
+  <button class="ix" data-id="life"><b>03</b><span>CITY</span><i></i></button>
+  <button class="ix" data-id="coffee"><b>04</b><span>PLACES</span><i></i></button>
+  <button class="ix" data-id="people"><b>05</b><span>ARCHIVE</span><i></i></button>
+  <button class="ix" data-id="writing"><b>06</b><span>PROFILE</span><i></i></button>
 </nav>
 
 <button id="enter"><span>enter</span><span class="rule"></span></button>
+<button id="walk"><span>take a walk</span><span class="rule"></span></button>
 <button id="esc">esc <span style="opacity:.5">to leave a room</span></button>
 
 <div id="rooms">
@@ -385,6 +431,30 @@
   </article>
 </div>
 
+<div id="walk-panel" aria-hidden="true">
+  <div class="walk-inner">
+    <div class="walk-head">
+      <span>CURATED WALKS</span>
+      <button class="walk-close" aria-label="关闭">×</button>
+    </div>
+    <button class="walk-route" data-route="0">
+      <b>MEET THE PERSON</b>
+      <span>FIRST VISIT · 5–7 MIN</span>
+      <p>STORIES → WORK → CITY → PLACES → ARCHIVE</p>
+    </button>
+    <button class="walk-route" data-route="1">
+      <b>WORK & COLLABORATION</b>
+      <span>PROFESSIONAL · 3–5 MIN</span>
+      <p>WORK → STORIES → PROFILE</p>
+    </button>
+    <button class="walk-route" data-route="2">
+      <b>A WALK THROUGH THE CITY</b>
+      <span>CITY & CULTURE · 3–5 MIN</span>
+      <p>CITY → PLACES → ARCHIVE</p>
+    </button>
+  </div>
+</div>
+
 <div id="grain" aria-hidden="true"></div>
 
 <script>
@@ -407,13 +477,17 @@ const plateEls= [...document.querySelectorAll('.plate')];
 const navEls  = [...document.querySelectorAll('#index .ix')];
 const visEl   = document.getElementById('visited');
 const enterEl = document.getElementById('enter');
+const walkEl  = document.getElementById('walk');
+const walkPanelEl = document.getElementById('walk-panel');
+const walkCloseEl = document.querySelector('#walk-panel .walk-close');
+const walkRouteEls = [...document.querySelectorAll('.walk-route')];
 const escEl   = document.getElementById('esc');
 const tlEl    = document.getElementById('tl');
 const trEl    = document.getElementById('tr');
 const navEl   = document.getElementById('index');
 const rooms   = [...document.querySelectorAll('.room')];
 
-const PLACE_IDS = ['work','coffee','film','life','people','writing'];
+const PLACE_IDS = ['work','film','life','coffee','people','writing'];
 
 /* --------------------------------------------------------------- the route
    percentages of the plan; a slow walk from the open road, across the
@@ -786,6 +860,7 @@ function boot(){
     navEls.forEach((el, i) => setTimeout(() => el.classList.add('on'), i * 70));
   }, 1500);
   setTimeout(() => enterEl.classList.add('on'), 1200);
+  setTimeout(() => walkEl.classList.add('on'), 2000);
 
   // FILM is the piece in progress: it carries the accent until you hover
   navEls.find(el => el.dataset.id === 'film')?.classList.add('now');
@@ -948,6 +1023,7 @@ function open(id, from){
   room.classList.add('active');
   room.setAttribute('aria-hidden', 'false');
   activeRoom = room;
+  injectRouteNav(room);
 
   if (!visited.has(id)){
     visited.add(id);
@@ -985,29 +1061,85 @@ function animateClip(el, from, to, dur, done){
     else done && done();
   })(performance.now());
 }
-rooms.forEach(r => {
-  const back = r.querySelector('[data-back]');
-  back && back.addEventListener('click', e => { e.stopPropagation(); close(); });
+/* back-to-city inside a room: delegated, so it works for buttons rendered
+   later by renderRoom (the listener must not bind before content loads). */
+document.getElementById('rooms').addEventListener('click', e => {
+  const back = e.target.closest('[data-back]');
+  if (back){ e.stopPropagation(); close(); }
 });
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') close();
 });
 escEl.addEventListener('click', close);
 
-/* ENTER: accelerate her walk (double speed each tap) instead of teleporting */
+/* ENTER: the intro can be skipped — one tap fast-forwards her to the square. */
 enterEl.addEventListener('click', () => {
   if (!done && !REDUCED){
-    const now = performance.now();
-    const el = now - startTime;
-    const oldMs = walkMs;
-    walkMs = Math.max(1800, walkMs * 0.5);
-    fastMode = true;
-    // rescale elapsed so current progress stays continuous
-    startTime = now - (el * walkMs / oldMs);
+    done = true; arrivedAt = performance.now();
+    const p = pointAt(1); gx = p.x; gy = p.y;
+    lastX = gx; lastY = gy;
+    clearGirl(); drawGirl(gx, gy, gsize, 0, false, 0);
     return;
   }
   open('film', enterEl);
 });
+
+/* TAKE A WALK: curated routes through the city. */
+const WALKS = [
+  { name:'meet', ids:['film','work','life','coffee','people'] },
+  { name:'work', ids:['work','film','writing'] },
+  { name:'city', ids:['life','coffee','people'] }
+];
+let walkRoute = null, walkIdx = -1;
+
+walkEl.addEventListener('click', () => walkPanelEl.classList.add('open'));
+walkCloseEl.addEventListener('click', () => closeWalk());
+walkPanelEl.addEventListener('click', e => { if (e.target === walkPanelEl) closeWalk(); });
+
+function closeWalk(){
+  walkRoute = null; walkIdx = -1;
+  walkPanelEl.classList.remove('open');
+  walkPanelEl.setAttribute('aria-hidden','true');
+}
+
+walkRouteEls.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const r = +btn.dataset.route;
+    walkRoute = WALKS[r];
+    walkIdx = 0;
+    closeWalk();
+    walkTo(walkRoute.ids[walkIdx], null);
+  });
+});
+
+/* When a room opens mid-route, offer NEXT / previous stops. */
+function injectRouteNav(room){
+  if (!walkRoute) return;
+  const foot = room.querySelector('.foot');
+  if (!foot) return;
+  // remove any prior injection
+  foot.querySelectorAll('.walk-nav').forEach(n => n.remove());
+  if (walkIdx <= 0 && walkIdx >= walkRoute.ids.length - 1) return;
+  const nav = document.createElement('div');
+  nav.className = 'walk-nav';
+  nav.style.cssText = 'display:flex;gap:14px;align-items:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;';
+  if (walkIdx > 0){
+    const prev = document.createElement('button');
+    prev.className = 'walk-prev';
+    prev.style.cssText = 'background:none;border:0;color:var(--rmute);cursor:pointer;';
+    prev.textContent = '← prev';
+    prev.addEventListener('click', () => { walkIdx--; close(); setTimeout(() => walkTo(walkRoute.ids[walkIdx], null), 350); });
+    nav.appendChild(prev);
+  }
+  if (walkIdx < walkRoute.ids.length - 1){
+    const next = document.createElement('button');
+    next.style.cssText = 'background:none;border:0;color:var(--accent);cursor:pointer;';
+    next.textContent = 'next →';
+    next.addEventListener('click', () => { walkIdx++; close(); setTimeout(() => walkTo(walkRoute.ids[walkIdx], null), 350); });
+    nav.appendChild(next);
+  }
+  foot.appendChild(nav);
+}
 
 /* ----------------------------------------------------------------- resize */
 let rT = 0;
@@ -1048,7 +1180,7 @@ function renderRoom(el, d){
   const list = (d.list || []).map(it =>
     `<li><span>${it.label}</span><b>${it.num || ''}</b></li>`).join('');
   el.querySelector('.inner').innerHTML = `
-      <div class="eyebrow rv" style="--d:0">${number}<i></i><span>${d.id}</span></div>
+      <div class="eyebrow rv" style="--d:0">${number}<i></i><span>${d.label || d.id}</span></div>
       <h1 class="rv" style="--d:1">${d.title_pre || ''}${em}${d.title_post || ''}</h1>
       <div class="cols">
         <div>${paras}</div>

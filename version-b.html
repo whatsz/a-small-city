@@ -106,27 +106,33 @@
     opacity:0;
   }
   .hud.on{opacity:1}
-  .hud b{font-weight:600;color:var(--ink);letter-spacing:.22em}
+  .hud b{font-weight:600;color:rgba(56,53,45,.72);letter-spacing:.22em}
   .hud--tl{top:clamp(16px,3.2vw,38px);left:clamp(18px,3.4vw,44px)}
   .hud--tl .l2{color:var(--ink-soft)}
   .hud--tl .l3{color:var(--muted);letter-spacing:.22em}
   .hud--tr{top:clamp(16px,3.2vw,38px);right:clamp(18px,3.4vw,44px);text-align:right;color:var(--ink-soft)}
   .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:.18em;margin:0 .55em;opacity:.5}
-  .hud-cn{font-style:normal;font-size:.72em;color:var(--muted);letter-spacing:.16em;margin-left:.6em;text-transform:none}
+  .hud-cn{font-style:normal;font-size:.82em;color:var(--muted);letter-spacing:.18em;margin-left:.6em;text-transform:none}
   #hud-subtitle{text-transform:none;letter-spacing:.18em}
 
   /* take a walk */
   #walk{
     position:fixed;z-index:22;left:clamp(18px,3.4vw,44px);bottom:clamp(58px,8vw,88px);
-    display:flex;align-items:center;gap:12px;
+    display:flex;align-items:center;gap:10px;
     font-size:var(--hud);letter-spacing:.22em;text-transform:none;color:var(--ink-soft);
     opacity:0;transform:translateY(4px);
     transition:opacity 1s var(--ease),transform 1s var(--ease),color .4s var(--ease);
   }
   #walk.on{opacity:1;transform:none}
   #walk:hover{color:var(--ink)}
-  #walk .rule{display:block;width:clamp(30px,4vw,48px);height:1px;background:currentColor;opacity:.32}
-  #walk i{font-style:normal;font-size:.78em;color:var(--muted);letter-spacing:.18em;margin-left:.5em;text-transform:none}
+  /* subtle pulse that invites a click */
+  #walk.on span{animation:walk-pulse 2.8s ease-in-out infinite}
+  @keyframes walk-pulse{
+    0%,100%{opacity:.72}
+    50%{opacity:1}
+  }
+  #walk:hover span{animation:none;opacity:1}
+  #walk i{font-style:normal;font-size:.82em;color:var(--muted);letter-spacing:.18em;margin-left:.5em;text-transform:none}
 
   /* walk panel */
   #walk-panel{
@@ -351,7 +357,7 @@
   <button class="ix" data-id="writing"><b>06</b><span class="en">PROFILE</span><span class="cn">策展人档案</span><i></i></button>
 </nav>
 
-<button id="walk"><span>take a walk <i>漫步</i></span><span class="rule"></span></button>
+<button id="walk"><span>take a walk <i>漫步</i></span></button>
 <button id="esc">esc <span style="opacity:.5">to leave a room</span></button>
 
 <div id="rooms">

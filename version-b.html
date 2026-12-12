@@ -125,6 +125,7 @@
   #enter:hover{color:var(--ink)}
   #enter .rule{display:block;width:clamp(38px,5vw,62px);height:1px;background:currentColor;opacity:.32;transition:opacity .4s var(--ease),width .5s var(--ease)}
   #enter:hover .rule{opacity:.7;width:clamp(52px,7vw,80px)}
+  #enter i{font-style:normal;font-size:.78em;color:var(--muted);letter-spacing:.18em;margin-left:.5em}
 
   /* take a walk */
   #walk{
@@ -137,6 +138,7 @@
   #walk.on{opacity:1;transform:none}
   #walk:hover{color:var(--ink)}
   #walk .rule{display:block;width:clamp(30px,4vw,48px);height:1px;background:currentColor;opacity:.32}
+  #walk i{font-style:normal;font-size:.78em;color:var(--muted);letter-spacing:.18em;margin-left:.5em;text-transform:none}
 
   /* walk panel */
   #walk-panel{
@@ -358,8 +360,8 @@
   <button class="ix" data-id="writing"><b>06</b><span class="en">PROFILE</span><span class="cn">策展人档案</span><i></i></button>
 </nav>
 
-<button id="enter"><span>skip</span><span class="rule"></span></button>
-<button id="walk"><span>take a walk</span><span class="rule"></span></button>
+<button id="enter"><span>skip <i>跳过</i></span><span class="rule"></span></button>
+<button id="walk"><span>take a walk <i>漫步</i></span><span class="rule"></span></button>
 <button id="esc">esc <span style="opacity:.5">to leave a room</span></button>
 
 <div id="rooms">

@@ -67,3 +67,18 @@ collections:
       - { label: "编号", name: "number", widget: "string", required: false, hint: "如 01、02，显示在标签前" }
       - { label: "显示文字 (英文)", name: "label", widget: "string", hint: "建筑英文名，首页标签与右侧列表都会用这个" }
       - { label: "显示文字 (中文)", name: "label_cn", widget: "string", required: false, hint: "右侧列表显示的中文名，留空则不显示" }
+
+  # ============ 首页标题与副标题（中英文可编辑） ============
+  - name: "hud"
+    label: "🏷️ 首页标题与副标题"
+    label_singular: "首页标题"
+    folder: "content"
+    format: "json"
+    create: false
+    extension: "json"
+    slug: "hud"
+    fields:
+      - { label: "主标题 (英文)", name: "title", widget: "string", hint: "左上角主标题，如 a small city" }
+      - { label: "主标题 (中文)", name: "title_cn", widget: "string", required: false, hint: "左上角主标题中文，留空则不显示" }
+      - { label: "副标题 (英文)", name: "subtitle", widget: "string", hint: "左上角副标题，如 an ongoing exhibition of a person" }
+      - { label: "副标题 (中文)", name: "subtitle_cn", widget: "string", required: false, hint: "左上角副标题中文，留空则不显示" }

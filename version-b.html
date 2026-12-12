@@ -108,24 +108,12 @@
   .hud.on{opacity:1}
   .hud b{font-weight:600;color:var(--ink);letter-spacing:.22em}
   .hud--tl{top:clamp(16px,3.2vw,38px);left:clamp(18px,3.4vw,44px)}
-  .hud--tl .l2{padding-left:1.3em;color:var(--ink-soft)}
+  .hud--tl .l2{color:var(--ink-soft)}
   .hud--tl .l3{color:var(--muted);letter-spacing:.22em}
   .hud--tr{top:clamp(16px,3.2vw,38px);right:clamp(18px,3.4vw,44px);text-align:right;color:var(--ink-soft)}
   .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:.18em;margin:0 .55em;opacity:.5}
-
-  /* enter */
-  #enter{
-    position:fixed;z-index:22;left:clamp(18px,3.4vw,44px);bottom:clamp(20px,3.6vw,40px);
-    display:flex;align-items:center;gap:14px;
-    font-size:var(--hud);letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);
-    opacity:0;transform:translateY(4px);
-    transition:opacity 1s var(--ease),transform 1s var(--ease),color .4s var(--ease);
-  }
-  #enter.on{opacity:1;transform:none}
-  #enter:hover{color:var(--ink)}
-  #enter .rule{display:block;width:clamp(38px,5vw,62px);height:1px;background:currentColor;opacity:.32;transition:opacity .4s var(--ease),width .5s var(--ease)}
-  #enter:hover .rule{opacity:.7;width:clamp(52px,7vw,80px)}
-  #enter i{font-style:normal;font-size:.78em;color:var(--muted);letter-spacing:.18em;margin-left:.5em}
+  .hud-cn{font-style:normal;font-size:.72em;color:var(--muted);letter-spacing:.16em;margin-left:.6em;text-transform:none}
+  #hud-title,#hud-subtitle{text-transform:none;letter-spacing:.18em}
 
   /* take a walk */
   #walk{
@@ -214,8 +202,7 @@
     #index .ix .en{display:none}
     #index .ix b{color:rgba(56,53,45,.55)}
     #index .ix i{display:none}
-    #enter{bottom:64px}
-    #walk{bottom:104px}
+    #walk{bottom:84px}
   }
 
   /* --------------------------------------------------------------- rooms */
@@ -275,7 +262,7 @@
   .room .rv{opacity:0;transform:translateY(20px)}
   .room.active .rv{opacity:1;transform:none;transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:calc(var(--d,0)*85ms + 140ms)}
 
-  body.inside .hud,body.inside #index,body.inside #enter,body.inside #walk,body.inside #plates{opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+  body.inside .hud,body.inside #index,body.inside #walk,body.inside #plates{opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
   #esc{
     position:fixed;right:clamp(18px,3.4vw,44px);bottom:clamp(20px,3.6vw,40px);z-index:40;
     font-size:var(--hud);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
@@ -343,8 +330,8 @@
 </div>
 
 <header class="hud hud--tl" id="tl">
-  <b>A SMALL CITY</b><br>
-  <span class="l2">An ongoing exhibition of a person</span>
+  <b id="hud-title">A SMALL CITY</b><span class="hud-cn" id="hud-title-cn">一座小城</span><br>
+  <span class="l2" id="hud-subtitle">an ongoing exhibition of a person</span><span class="hud-cn" id="hud-subtitle-cn">一场持续生长的个人展览</span>
 </header>
 <div class="hud hud--tr" id="tr">
   TANG MING<br>
@@ -360,7 +347,6 @@
   <button class="ix" data-id="writing"><b>06</b><span class="en">PROFILE</span><span class="cn">策展人档案</span><i></i></button>
 </nav>
 
-<button id="enter"><span>skip <i>跳过</i></span><span class="rule"></span></button>
 <button id="walk"><span>take a walk <i>漫步</i></span><span class="rule"></span></button>
 <button id="esc">esc <span style="opacity:.5">to leave a room</span></button>
 
@@ -479,7 +465,6 @@ const lightCtx= lightEl.getContext('2d');
 const hotspotEls = [...document.querySelectorAll('#hotspots polygon')];
 const plateEls= [...document.querySelectorAll('.plate')];
 const navEls  = [...document.querySelectorAll('#index .ix')];
-const enterEl = document.getElementById('enter');
 const walkEl  = document.getElementById('walk');
 const walkPanelEl = document.getElementById('walk-panel');
 const walkCloseEl = document.querySelector('#walk-panel .walk-close');
@@ -862,7 +847,6 @@ function boot(){
   setTimeout(() => {
     navEls.forEach((el, i) => setTimeout(() => el.classList.add('on'), i * 70));
   }, 1500);
-  setTimeout(() => enterEl.classList.add('on'), 1200);
   setTimeout(() => walkEl.classList.add('on'), 2000);
 
   // FILM is the piece in progress: it carries the accent until you hover
@@ -1074,23 +1058,6 @@ window.addEventListener('keydown', e => {
 });
 escEl.addEventListener('click', close);
 
-/* ENTER: skip the intro — one tap fast-forwards her to the square.
-   After the intro is done the button fades out; exploration happens
-   through the building plates and the side index. */
-enterEl.addEventListener('click', () => {
-  if (!done && !REDUCED){
-    done = true; arrivedAt = performance.now();
-    const p = pointAt(1); gx = p.x; gy = p.y;
-    lastX = gx; lastY = gy;
-    clearGirl(); drawGirl(gx, gy, gsize, 0, false, 0);
-    enterEl.style.opacity = '0';
-    enterEl.style.pointerEvents = 'none';
-    return;
-  }
-  enterEl.style.opacity = '0';
-  enterEl.style.pointerEvents = 'none';
-});
-
 /* TAKE A WALK: curated routes through the city. */
 const WALKS = [
   { name:'meet', ids:['film','work','life','coffee','people'] },
@@ -1224,6 +1191,21 @@ function applyLabel(lb){
   }
 }
 
+/* HUD title & subtitle (English + Chinese) are editable through Decap CMS
+   via content/hud.json. The hard-coded defaults stay if the file is missing. */
+function applyHud(d){
+  if (!d) return;
+  const map = {
+    title: document.getElementById('hud-title'),
+    title_cn: document.getElementById('hud-title-cn'),
+    subtitle: document.getElementById('hud-subtitle'),
+    subtitle_cn: document.getElementById('hud-subtitle-cn')
+  };
+  for (const k in map){
+    if (d[k] && map[k]) map[k].textContent = d[k];
+  }
+}
+
 const contentReady = Promise.all([
   Promise.all(
     PLACE_IDS.map(id =>
@@ -1243,7 +1225,11 @@ const contentReady = Promise.all([
         .then(applyLabel)
         .catch(err => console.error('Failed to load label:', id, err))
     )
-  )
+  ),
+  fetch(`content/hud.json`)
+    .then(r => r.json())
+    .then(applyHud)
+    .catch(err => console.error('Failed to load HUD content:', err))
 ]);
 
 let started = false;

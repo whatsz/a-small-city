@@ -65,4 +65,5 @@ collections:
     fields:
       - { label: "标识 (id)", name: "id", widget: "string", hint: "建筑英文标识，勿改（work/coffee/film/life/people/writing）", pattern: ["^[a-z]+$", "只允许小写字母"] }
       - { label: "编号", name: "number", widget: "string", required: false, hint: "如 01、02，显示在标签前" }
-      - { label: "显示文字", name: "label", widget: "string", hint: "建筑名或自定义文字，首页标签与右侧列表都会用这个" }
+      - { label: "显示文字 (英文)", name: "label", widget: "string", hint: "建筑英文名，首页标签与右侧列表都会用这个" }
+      - { label: "显示文字 (中文)", name: "label_cn", widget: "string", required: false, hint: "右侧列表显示的中文名，留空则不显示" }

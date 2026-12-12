@@ -190,8 +190,10 @@
     border:1px solid rgba(56,53,45,.26);
     transition:background .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);
   }
-  #index .ix span{order:2}
+  #index .ix .en{order:2}
+  #index .ix .cn{order:3;font-size:.82em;color:var(--muted);letter-spacing:.18em}
   #index .ix b{order:1}
+  #index .ix i{order:4}
   #index .ix:hover,#index .ix.hov{color:var(--ink)}
   #index .ix:hover b,#index .ix.hov b{color:var(--accent)}
   #index .ix:hover i,#index .ix.hov i{border-color:var(--accent);background:var(--accent);transform:scale(1.1)}
@@ -206,7 +208,8 @@
     #index{top:auto;bottom:18px;right:50%;transform:translateX(50%);flex-direction:row;gap:14px;
       padding:8px 12px;border-radius:2px;background:linear-gradient(rgba(240,233,221,.0),rgba(240,233,221,.75) 40%)}
     #index .ix{font-size:9px;letter-spacing:.12em;gap:5px}
-    #index .ix span{display:none}
+    #index .ix .cn{display:none}
+    #index .ix .en{display:none}
     #index .ix b{color:rgba(56,53,45,.55)}
     #index .ix i{display:none}
     #enter{bottom:64px}
@@ -339,8 +342,7 @@
 
 <header class="hud hud--tl" id="tl">
   <b>A SMALL CITY</b><br>
-  <span class="l2">a plan view <span class="dot"></span> one person</span><br>
-  <span class="l3"><span id="visited">00</span> / 06 places</span>
+  <span class="l2">An ongoing exhibition of a person</span>
 </header>
 <div class="hud hud--tr" id="tr">
   TANG MING<br>
@@ -348,15 +350,15 @@
 </div>
 
 <nav id="index" aria-label="places in the city">
-  <button class="ix" data-id="work"><b>01</b><span>WORK</span><i></i></button>
-  <button class="ix" data-id="film"><b>02</b><span>STORIES</span><i></i></button>
-  <button class="ix" data-id="life"><b>03</b><span>CITY</span><i></i></button>
-  <button class="ix" data-id="coffee"><b>04</b><span>PLACES</span><i></i></button>
-  <button class="ix" data-id="people"><b>05</b><span>ARCHIVE</span><i></i></button>
-  <button class="ix" data-id="writing"><b>06</b><span>PROFILE</span><i></i></button>
+  <button class="ix" data-id="work"><b>01</b><span class="en">WORK</span><span class="cn">实践与作品</span><i></i></button>
+  <button class="ix" data-id="film"><b>02</b><span class="en">STORIES</span><span class="cn">思想与创作</span><i></i></button>
+  <button class="ix" data-id="life"><b>03</b><span class="en">CITY</span><span class="cn">城市观察</span><i></i></button>
+  <button class="ix" data-id="coffee"><b>04</b><span class="en">PLACES</span><span class="cn">值得发现的地方</span><i></i></button>
+  <button class="ix" data-id="people"><b>05</b><span class="en">ARCHIVE</span><span class="cn">个人收藏</span><i></i></button>
+  <button class="ix" data-id="writing"><b>06</b><span class="en">PROFILE</span><span class="cn">策展人档案</span><i></i></button>
 </nav>
 
-<button id="enter"><span>enter</span><span class="rule"></span></button>
+<button id="enter"><span>skip</span><span class="rule"></span></button>
 <button id="walk"><span>take a walk</span><span class="rule"></span></button>
 <button id="esc">esc <span style="opacity:.5">to leave a room</span></button>
 
@@ -475,7 +477,6 @@ const lightCtx= lightEl.getContext('2d');
 const hotspotEls = [...document.querySelectorAll('#hotspots polygon')];
 const plateEls= [...document.querySelectorAll('.plate')];
 const navEls  = [...document.querySelectorAll('#index .ix')];
-const visEl   = document.getElementById('visited');
 const enterEl = document.getElementById('enter');
 const walkEl  = document.getElementById('walk');
 const walkPanelEl = document.getElementById('walk-panel');
@@ -1027,7 +1028,6 @@ function open(id, from){
 
   if (!visited.has(id)){
     visited.add(id);
-    visEl.textContent = String(visited.size).padStart(2, '0');
     navEls.forEach(el => { if (el.dataset.id === id) el.classList.add('seen'); });
   }
 
@@ -1072,16 +1072,21 @@ window.addEventListener('keydown', e => {
 });
 escEl.addEventListener('click', close);
 
-/* ENTER: the intro can be skipped — one tap fast-forwards her to the square. */
+/* ENTER: skip the intro — one tap fast-forwards her to the square.
+   After the intro is done the button fades out; exploration happens
+   through the building plates and the side index. */
 enterEl.addEventListener('click', () => {
   if (!done && !REDUCED){
     done = true; arrivedAt = performance.now();
     const p = pointAt(1); gx = p.x; gy = p.y;
     lastX = gx; lastY = gy;
     clearGirl(); drawGirl(gx, gy, gsize, 0, false, 0);
+    enterEl.style.opacity = '0';
+    enterEl.style.pointerEvents = 'none';
     return;
   }
-  open('film', enterEl);
+  enterEl.style.opacity = '0';
+  enterEl.style.pointerEvents = 'none';
 });
 
 /* TAKE A WALK: curated routes through the city. */
@@ -1210,8 +1215,10 @@ function applyLabel(lb){
   if (nav){
     const b = nav.querySelector('b');
     if (b && lb.number) b.textContent = lb.number;
-    const span = nav.querySelector('span');
-    if (span && lb.label) span.textContent = lb.label;
+    const en = nav.querySelector('.en');
+    if (en && lb.label) en.textContent = lb.label;
+    const cn = nav.querySelector('.cn');
+    if (cn && lb.label_cn) cn.textContent = lb.label_cn;
   }
 }
 

@@ -52,28 +52,6 @@ collections:
           - { label: "编号", name: "num", widget: "string", default: "01" }
         hint: "右侧列表，如 contracts / tenders …"
 
-      - label: "图片 / 视频"
-        name: "media"
-        widget: "list"
-        label_singular: "媒体"
-        collapsed: true
-        types:
-          - label: "图片"
-            name: "image"
-            widget: "object"
-            fields:
-              - { label: "图片", name: "src", widget: "image", hint: "上传或选择 media 里的图" }
-              - { label: "说明文字", name: "caption", widget: "string", required: false }
-              - { label: "替代文字(alt)", name: "alt", widget: "string", required: false, default: "" }
-          - label: "视频"
-            name: "video"
-            widget: "object"
-            fields:
-              - { label: "视频文件或外链", name: "src", widget: "string", hint: "上传文件会自动填路径；也可贴 mp4 直链" }
-              - { label: "封面图", name: "poster", widget: "image", required: false }
-              - { label: "说明文字", name: "caption", widget: "string", required: false }
-        hint: "点「添加 图片 / 视频」即可往这栋楼加内容"
-
   # ============ 首页建筑标签（文字可编辑） ============
   - name: "labels"
     label: "🏷️ 首页建筑标签"

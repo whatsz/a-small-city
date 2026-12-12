@@ -16,24 +16,5 @@
     { "label": "systems", "num": "05" },
     { "label": "AI", "num": "06" }
   ],
-  "media": [
-    {
-      "type": "image",
-      "src": "/media/work-photo-1.webp",
-      "caption": "photo · 这里放图片，说明文字写在这行",
-      "alt": "work 项目配图"
-    },
-    {
-      "type": "image",
-      "src": "/media/work-photo-1.webp",
-      "caption": "photo · 可并排放两张",
-      "alt": "work 第二张配图"
-    },
-    {
-      "type": "video",
-      "src": "",
-      "poster": "/media/work-video-poster.webp",
-      "caption": "video · 这里放视频，可本地上传或贴外链"
-    }
-  ]
+  "media": []
 }

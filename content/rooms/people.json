@@ -39,7 +39,7 @@
         "按展览规范：单件作品可以占据整个画面，文字说明可选。"
       ],
       "media": [
-        { "src": "/media/archive-1.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
+        { "src": "./media/archive-1.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
       ]
     },
     {
@@ -55,7 +55,7 @@
         "占位说明——待补充：第二件精选作品。"
       ],
       "media": [
-        { "src": "/media/archive-2.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
+        { "src": "./media/archive-2.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
       ]
     },
     {
@@ -71,7 +71,7 @@
         "占位说明——待补充：第三件精选作品。本馆可容纳六至十二件作品。"
       ],
       "media": [
-        { "src": "/media/archive-3.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
+        { "src": "./media/archive-3.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
       ]
     }
   ]

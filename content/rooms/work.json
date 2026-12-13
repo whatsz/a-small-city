@@ -27,24 +27,6 @@
   "blocks": [
     {
       "type": "case",
-      "title": "MixC Sungang · 万象食家",
-      "title_cn": "万象食家（MixC Sungang）",
-      "role": "BD & project coordination",
-      "role_cn": "商务拓展与项目协调",
-      "paragraphs": [
-        "A commercial project in Shenzhen — a large-scale retail and lifestyle destination. My part was coordination: keeping the many threads of a big project moving, from communication to documentation.",
-        "PLACEHOLDER — to be filled: project timeline, specific responsibilities, outcomes and figures. Replace with real project details in the CMS."
-      ],
-      "paragraphs_cn": [
-        "深圳的一个商业项目——大型零售与生活目的地。我承担的是协调工作：让一个大项目中的众多线索持续推进，从沟通到文档。",
-        "占位说明——待补充：项目周期、具体职责、成果数据。请在后台替换为真实项目信息。"
-      ],
-      "media": [
-        { "src": "/media/work-1.webp", "alt": "Project placeholder image", "credit": "PLACEHOLDER · replace with a real photo" }
-      ]
-    },
-    {
-      "type": "case",
       "title": "Architecture studio support",
       "title_cn": "建筑事务所支持",
       "role": "operations & coordination",
@@ -58,7 +40,7 @@
         "占位说明——待补充：事务所名称、年份、代表性工作。请在后台替换为真实信息。"
       ],
       "media": [
-        { "src": "/media/work-2.webp", "alt": "Project placeholder image", "credit": "PLACEHOLDER · replace with a real photo" }
+        { "src": "./media/work-2.webp", "alt": "Project placeholder image", "credit": "PLACEHOLDER · replace with a real photo" }
       ]
     },
     {

@@ -39,7 +39,7 @@
         "按展览规范：地点主图、名称、城市、一句推荐理由与简短个人体验。不做评分，不做点评网站式呈现。"
       ],
       "media": [
-        { "src": "/media/places-1.webp", "alt": "Place placeholder", "credit": "PLACEHOLDER · replace with a real photo" }
+        { "src": "./media/places-1.webp", "alt": "Place placeholder", "credit": "PLACEHOLDER · replace with a real photo" }
       ]
     },
     {
@@ -55,7 +55,7 @@
         "占位说明——待补充：第二个真实地点，字段与上一处一致。"
       ],
       "media": [
-        { "src": "/media/places-2.webp", "alt": "Place placeholder", "credit": "PLACEHOLDER · replace with a real photo" }
+        { "src": "./media/places-2.webp", "alt": "Place placeholder", "credit": "PLACEHOLDER · replace with a real photo" }
       ]
     },
     {
@@ -71,7 +71,7 @@
         "占位说明——待补充：第三个真实地点。另有两个空位，共可容纳五个。"
       ],
       "media": [
-        { "src": "/media/places-3.webp", "alt": "Place placeholder", "credit": "PLACEHOLDER · replace with a real photo" }
+        { "src": "./media/places-3.webp", "alt": "Place placeholder", "credit": "PLACEHOLDER · replace with a real photo" }
       ]
     }
   ]

@@ -6,9 +6,11 @@ backend:
   auth_endpoint: /auth
 
 # 图片/视频上传后存放的目录（网站可直接引用）
-# 用绝对路径 /media 确保上传落到仓库根目录的 media/，网站以 /media/... 引用
-media_folder: "/media"
-public_folder: "/media"
+# media_folder 是仓库内的实际目录（相对仓库根）；public_folder 用相对路径 ./media，
+# 与前台内容 JSON 的 ./media/... 写法一致——站点根部署与子目录部署（GitHub Pages
+# 项目页 /repo/ 前缀）都能正常加载，file:// 双击预览也不受影响。
+media_folder: "media"
+public_folder: "./media"
 
 # 后台界面语言与站点信息
 site_url: https://whatsz.github.io/a-small-city

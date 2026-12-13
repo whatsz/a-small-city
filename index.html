@@ -125,24 +125,57 @@
   }
   #walk.on{opacity:1;transform:none}
   #walk:hover{color:var(--ink)}
-  /* footsteps that invite a click */
+  /* footsteps that invite a click — a walking trail, all toes pointing RIGHT,
+     left/right feet alternating slightly above/below the centerline,
+     appearing one by one from left to right, looping (loading feel).
+     Shape per ref2: small heel oval (left) + large sole (right), diagonal gap.
+     Color per ref4: uniform #C07256, older steps only differ in opacity. */
   #walk .track{
     display:flex;align-items:center;gap:5px;
-    margin-left:.4em;pointer-events:none;
+    margin-left:.6em;pointer-events:none;
   }
   #walk .track .fp{
-    width:15px;height:11px;color:var(--accent);opacity:0;
-    animation:footstep 2.6s ease-out infinite;
+    width:19px;height:auto;display:block;opacity:0;
   }
-  #walk .track .fp:nth-child(2){animation-delay:.62s}
-  #walk .track .fp:nth-child(3){animation-delay:1.24s}
-  @keyframes footstep{
-    0%{opacity:0;transform:translateX(-7px) scale(.85)}
-    16%{opacity:.8;transform:translateX(0) scale(1)}
-    52%{opacity:.65;transform:translateX(9px) scale(1)}
-    100%{opacity:0;transform:translateX(18px) scale(.95)}
+  #walk .track .fp ellipse,#walk .track .fp path{fill:#C07256}
+  /* 左右脚沿中线微微上下错开交替（偏差 ±3px，远小于 20px） */
+  #walk .track .fp:nth-child(odd){margin-top:-3px}
+  #walk .track .fp:nth-child(even){margin-top:3px}
+  /* 旧脚印更透明（色相不变，仅透明度不同） */
+  #walk .track .fp:nth-child(1){--o:.30}
+  #walk .track .fp:nth-child(2){--o:.54}
+  #walk .track .fp:nth-child(3){--o:.78}
+  #walk .track .fp:nth-child(4){--o:1}
+  /* 从左到右一个接一个出现，循环播放（周期 4.6s：0–2.0s 逐个踩出 →
+     保持 → 86%–92% 一起淡出 → 短暂停顿 → 重新开始） */
+  #walk .track .fp:nth-child(1){animation:fpw1 4.6s var(--ease) infinite}
+  #walk .track .fp:nth-child(2){animation:fpw2 4.6s var(--ease) infinite}
+  #walk .track .fp:nth-child(3){animation:fpw3 4.6s var(--ease) infinite}
+  #walk .track .fp:nth-child(4){animation:fpw4 4.6s var(--ease) infinite}
+  @keyframes fpw1{
+    0%{opacity:0;transform:translateY(2px) scale(.88)}
+    10%{opacity:var(--o);transform:none}
+    86%{opacity:var(--o)}
+    92%,100%{opacity:0}
   }
-  #walk:hover .track .fp{animation-play-state:paused;opacity:.8}
+  @keyframes fpw2{
+    10%{opacity:0;transform:translateY(2px) scale(.88)}
+    20%{opacity:var(--o);transform:none}
+    86%{opacity:var(--o)}
+    92%,100%{opacity:0}
+  }
+  @keyframes fpw3{
+    20%{opacity:0;transform:translateY(2px) scale(.88)}
+    30%{opacity:var(--o);transform:none}
+    86%{opacity:var(--o)}
+    92%,100%{opacity:0}
+  }
+  @keyframes fpw4{
+    30%{opacity:0;transform:translateY(2px) scale(.88)}
+    40%{opacity:var(--o);transform:none}
+    86%{opacity:var(--o)}
+    92%,100%{opacity:0}
+  }
   #walk i{font-style:normal;font-size:.82em;color:var(--muted);letter-spacing:.18em;margin-left:.5em;text-transform:none}
 
   /* walk panel */
@@ -232,95 +265,233 @@
     position:absolute;inset:0;pointer-events:none;
     background:var(--rbg);color:var(--rink);
     clip-path:circle(0px at 50% 50%);
-    display:flex;flex-direction:column;justify-content:center;
-    padding:clamp(28px,7vw,96px);
+    display:flex;flex-direction:column;justify-content:flex-start;
+    padding:clamp(26px,4.6vw,58px);
     overflow:hidden;
   }
   .room.active{pointer-events:auto}
-  .room .inner{width:min(1060px,100%);margin:0 auto;position:relative;z-index:2}
-  .room .eyebrow{color:var(--rmute);display:flex;align-items:center;gap:14px;margin-bottom:clamp(18px,3vh,34px);
-    font-size:10px;letter-spacing:.26em;text-transform:uppercase}
-  .room .eyebrow i{display:block;width:44px;height:1px;background:var(--rline);flex:0 0 auto}
-  .room h1{
-    font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;
-    font-weight:400;font-size:clamp(40px,6.2vw,92px);line-height:1.0;letter-spacing:-.024em;
-    margin:0 0 clamp(22px,4vh,38px);max-width:15ch;
+  /* 展馆内容区：内容超过一屏时允许上下滚动（首页地图仍保持一屏不滚动）；滚动条隐藏 */
+  .room .inner{
+    width:min(1060px,100%);margin:auto;position:relative;z-index:2;
+    max-height:100%;overflow-y:auto;overflow-x:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
   }
-  .room h1 em{font-style:italic;color:var(--raccent)}
-  .room .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.62fr);gap:clamp(24px,5vw,72px);align-items:start}
-  .room p{
-    font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;
-    font-size:clamp(15px,1.22vw,18px);line-height:1.72;color:var(--rbody);margin:0;max-width:44ch;
-  }
-  .room p + p{margin-top:1.1em}
-  .room .list{border-top:1px solid var(--rline);padding-top:14px;list-style:none;margin:0}
-  .room .list li{
-    display:flex;justify-content:space-between;gap:16px;
-    padding:7px 0;border-bottom:1px solid var(--rline);
-    font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rbody);
-  }
-  .room .list li b{font-weight:400;color:var(--rmute)}
+  .room .inner::-webkit-scrollbar{width:0;height:0;display:none}
   .room .foot{
-    margin-top:clamp(26px,6vh,60px);display:flex;align-items:center;justify-content:space-between;
-    gap:16px;border-top:1px solid var(--rline);padding-top:16px;
+    position:sticky;bottom:0;margin-top:clamp(40px,8vh,80px);display:flex;align-items:center;justify-content:flex-end;
+    gap:14px;padding:10px 0;
+    transition:opacity .45s var(--ease),transform .45s var(--ease);
   }
-  .room .back{display:inline-flex;align-items:center;gap:12px;letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:var(--rink)}
+  /* 智能显示：滚动中隐藏，停顿后淡入出现（提权压过 .room.active .rv 的 opacity:1；
+     隐藏时重置过渡延迟为 0，避免继承进场 reveal 的 ~990ms 延迟导致隐藏迟钝） */
+  .room.active.scrolling .foot{opacity:0;transform:translateY(10px);pointer-events:none;transition-delay:0s}
+  .room.active.scrolling .foot .walk-nav{opacity:0;pointer-events:none}
+  .room .back{display:inline-flex;align-items:center;gap:9px;letter-spacing:.2em;text-transform:uppercase;font-size:9px;color:var(--rmute)}
   .room .back .arw{transition:transform .4s var(--ease)}
+  .room .back:hover{color:var(--rink)}
   .room .back:hover .arw{transform:translateX(-5px)}
-  .room .idx{color:var(--rmute);font-size:10px;letter-spacing:.24em}
-  .room .mark{position:absolute;right:clamp(24px,7vw,96px);top:50%;transform:translateY(-50%);
-    width:min(30vw,380px);opacity:.09;pointer-events:none}
-  .room .mark svg{width:100%;height:auto;display:block}
-  .room.dark .mark{opacity:.15}
+  .room .idx{color:var(--rmute);font-size:9px;letter-spacing:.22em}
 
-  .room[data-id="work"]{--rbg:#eceae2;--rink:#1a1c18;--rbody:rgba(26,28,24,.72);--rmute:rgba(26,28,24,.44);--rline:rgba(26,28,24,.14);--raccent:#61725a}
-  .room[data-id="coffee"]{--rbg:#f0e6d4;--rink:#241d12;--rbody:rgba(36,29,18,.70);--rmute:rgba(36,29,18,.44);--rline:rgba(36,29,18,.15);--raccent:#a9743a}
+  /* 各馆配色对齐 07A 参考图客观特征（明暗/色温），拉开六馆色温区分 */
+  .room[data-id="work"]{--rbg:#d6d2ca;--rink:#181a17;--rbody:rgba(24,26,23,.72);--rmute:rgba(24,26,23,.44);--rline:rgba(24,26,23,.14);--raccent:#61725a}
+  .room[data-id="coffee"]{--rbg:#e9d9bc;--rink:#241d12;--rbody:rgba(36,29,18,.70);--rmute:rgba(36,29,18,.44);--rline:rgba(36,29,18,.15);--raccent:#a9743a}
   .room[data-id="film"]{--rbg:#161613;--rink:#efe9da;--rbody:rgba(239,233,218,.68);--rmute:rgba(239,233,218,.40);--rline:rgba(239,233,218,.15);--raccent:#d5a35e}
-  .room[data-id="life"]{--rbg:#e9ece2;--rink:#1d211a;--rbody:rgba(29,33,26,.70);--rmute:rgba(29,33,26,.44);--rline:rgba(29,33,26,.14);--raccent:#6d7d55}
-  .room[data-id="people"]{--rbg:#f1ece1;--rink:#1d1b16;--rbody:rgba(29,27,22,.72);--rmute:rgba(29,27,22,.44);--rline:rgba(29,27,22,.14);--raccent:#a8703c}
-  .room[data-id="writing"]{--rbg:#eae5d8;--rink:#1e1b14;--rbody:rgba(30,27,20,.72);--rmute:rgba(30,27,20,.44);--rline:rgba(30,27,20,.15);--raccent:#8a6f3f}
+  .room[data-id="life"]{--rbg:#e6dfca;--rink:#1d211a;--rbody:rgba(29,33,26,.70);--rmute:rgba(29,33,26,.44);--rline:rgba(29,33,26,.14);--raccent:#6d7d55}
+  .room[data-id="people"]{--rbg:#d4d2ce;--rink:#1d1b16;--rbody:rgba(29,27,22,.72);--rmute:rgba(29,27,22,.44);--rline:rgba(29,27,22,.14);--raccent:#7a7468}
+  .room[data-id="writing"]{--rbg:#eeece8;--rink:#1e1b14;--rbody:rgba(30,27,20,.72);--rmute:rgba(30,27,20,.44);--rline:rgba(30,27,20,.15);--raccent:#8a6f3f}
 
+
+  /* ================================================================
+     六馆独立版式（清零重写 v3）——每馆独立命名空间，互不共享基类。
+     共用的只有外壳：配色变量 / .inner 滚动 / .foot / .rv / .video。
+     媒介与节奏严格对照 07A 六张参考图。
+  ================================================================ */
+
+  /* ---------- 01 WORK（W&M 编辑部长页）---------- */
+  .room[data-id="work"] .inner{width:min(1120px,100%)}
+  .work-hero{max-width:62ch;padding-top:clamp(4px,2vh,20px)}
+  .work-hero-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(20px,3.4vh,36px)}
+  .work-hero-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
+  .work-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(38px,5.6vw,84px);line-height:1.02;letter-spacing:-.024em;margin:0 0 clamp(16px,3vh,28px);max-width:16ch}
+  .work-title em{font-style:italic;color:var(--raccent)}
+  .work-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em;text-transform:none;font-style:normal}
+  .work-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:var(--rbody);max-width:52ch;margin:0 0 clamp(16px,3vh,28px)}
+  .work-lede .cn{display:block;font-size:.86em;color:var(--rmute);line-height:1.62;margin-top:.5em}
+  .tagrow{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:14px}
+  .work-hero .tagrow span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
+  .work-hero .tagrow span::after{content:"·";margin:0 12px;color:var(--rline)}
+  .work-hero .tagrow span:last-child::after{content:""}
+  .work-story{margin-top:clamp(56px,9vh,96px)}
+  .work-story-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--rline);padding-top:14px}
+  .work-story-head h2{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(24px,3vw,40px);line-height:1.1;letter-spacing:-.015em;max-width:26ch;margin:0}
+  .work-story-head h2 .cn{display:block;font-size:.42em;letter-spacing:.1em;color:var(--rmute);margin-top:.5em}
+  .work-story-meta{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
+  .work-story-media{margin-top:clamp(18px,3vh,30px);display:grid;gap:clamp(14px,2.4vw,28px);grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .work-img img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+  .work-img figcaption{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--rmute);margin-top:6px}
+  .work-story-body{max-width:58ch;margin-top:clamp(16px,2.6vh,26px)}
+  .work-story-body p{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.12vw,16px);line-height:1.72;color:var(--rbody);margin:0}
+  .work-story-body p + p{margin-top:1em}
+  .work-story-body .cn{display:block;font-size:.86em;color:var(--rmute);line-height:1.6;margin-top:.4em}
+
+  /* ---------- 02 STORIES（Khondji 影院）---------- */
+  .room[data-id="film"]{padding:0;background:radial-gradient(130% 100% at 50% 0%,#1d1d18 0%,#161613 52%,#0f0f0a 100%)}
+  .room[data-id="film"] .inner{width:min(1200px,100%);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+  .cinema-stub{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:14px;padding:20px 0 16px;color:var(--rmute);font-size:9px;letter-spacing:.3em;text-transform:uppercase;background:linear-gradient(180deg,#161613 55%,rgba(22,22,19,0))}
+  .cinema-stub i{display:block;width:44px;height:1px;background:var(--rline)}
+  .w-cn{font-size:.9em;letter-spacing:.2em;text-transform:none;color:var(--rmute);margin-left:.5em}
+  .cinema-screen{min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center}
+  .screen-block{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.6vh,28px)}
+  .screen-block .screen-video{width:100%}
+  .screen-video .video{width:min(100%,1100px);margin:0 auto;aspect-ratio:16/9;max-height:76vh;border:none;background:#000;box-shadow:0 0 0 1px rgba(239,233,218,.09),0 30px 80px rgba(0,0,0,.55)}
+  .screen-video .video .video-poster{filter:brightness(.82) saturate(.9)}
+  .screen-caption{width:min(100%,640px);text-align:center}
+  .film-name{font-size:clamp(20px,2.2vw,28px);font-weight:400;letter-spacing:.03em;line-height:1.2;margin:0}
+  .film-name .cn{display:block;font-size:.45em;letter-spacing:.14em;color:var(--rmute);margin-top:.5em}
+  .screen-caption p{font-size:13px;line-height:1.8;max-width:44ch;margin:1em auto 0;color:var(--rbody);font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif}
+  .cinema-credits{max-width:58ch;margin:0 auto;padding:clamp(56px,12vh,120px) 0 clamp(40px,8vh,80px);text-align:center}
+  .cinema-credits h1{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(26px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:none;margin:0 0 .7em}
+  .cinema-credits h1 em{font-style:italic;color:var(--raccent)}
+  .cinema-credits h1 .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
+  .cine-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:15px;line-height:1.7;color:var(--rbody);max-width:46ch;margin:0 auto 2.8em}
+  .cine-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
+  .credits-roll p{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:13px;line-height:2.05;letter-spacing:.05em;color:var(--rbody);max-width:none;margin:0}
+  .credits-roll p + p{margin-top:1.5em}
+  .credits-roll .cn{display:block;font-size:.88em;color:var(--rmute);margin-top:.4em}
+  .cine-crew{list-style:none;margin:3.2em auto 0;max-width:42ch;border-top:1px solid var(--rline);padding:18px 0 0}
+  .cine-crew li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed rgba(239,233,218,.16);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rbody)}
+  .cine-crew li b{font-weight:400;color:var(--rmute)}
+  .cinema-wall{padding:clamp(24px,5vh,48px) 0 clamp(30px,6vh,60px)}
+  .cine-frame{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,18px);padding:clamp(28px,5vh,56px) 0}
+  .cine-still img{width:100%;display:block;aspect-ratio:21/9;object-fit:cover;opacity:.95;filter:saturate(.82) contrast(1.02)}
+  .cine-frame-note h2{font-size:clamp(17px,1.8vw,22px);font-weight:400;margin:0 0 .6em;letter-spacing:.02em}
+  .cine-frame-note h2 .cn{display:block;font-size:.5em;color:var(--rmute);letter-spacing:.14em;margin-top:.4em}
+  .cine-paras{max-width:52ch}
+  .cine-paras p{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:13px;line-height:1.75;color:var(--rbody);margin:0}
+  .cine-paras .cn{display:block;font-size:.9em;color:var(--rmute);margin-top:.4em}
+
+  /* ---------- 03 CITY（Trip Tips 地图指南）---------- */
+  .room[data-id="life"] .inner{width:min(1160px,100%)}
+  .city-head{max-width:60ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(24px,4vh,44px)}
+  .city-head-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(18px,3vh,32px)}
+  .city-head-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
+  .city-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:18ch}
+  .city-title em{font-style:italic;color:var(--raccent)}
+  .city-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
+  .city-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.14vw,16px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
+  .city-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
+  .city-head .tagrow span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--raccent)}
+  .city-head .tagrow span::after{content:"·";margin:0 12px;color:var(--rline)}
+  .city-head .tagrow span:last-child::after{content:""}
+  .city-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(24px,4vw,56px);align-items:start}
+  .city-map-panel{position:sticky;top:0}
+  .city-map-frame{border:1px solid var(--rline);padding:10px;background:rgba(255,255,255,.4);position:relative}
+  .city-mapimg img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.72)}
+  .city-map-tag{position:absolute;left:10px;top:10px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;background:var(--rbg);color:var(--rmute);padding:4px 8px;border:1px solid var(--rline)}
+  .city-stops{display:flex;flex-direction:column;gap:clamp(40px,7vh,72px)}
+  .city-stop{display:flex;gap:clamp(14px,2vw,24px)}
+  .city-pin{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--raccent);color:#fff;font-family:"SF Mono","Menlo",monospace;font-size:13px}
+  .city-stop-body{min-width:0}
+  .city-stop-body h2{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(21px,2.6vw,32px);line-height:1.12;letter-spacing:-.015em;max-width:20ch;margin:0 0 10px}
+  .city-stop-body h2 .cn{display:block;font-size:.42em;letter-spacing:.12em;color:var(--rmute);margin-top:.5em}
+  .city-where{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--raccent);margin-bottom:14px}
+  .city-stop-paras p{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.1vw,16px);line-height:1.7;color:var(--rbody);margin:0;max-width:48ch}
+  .city-stop-paras .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.4em}
+  .city-stop-media{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px}
+  .city-img img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+
+  /* ---------- 04 PLACES（La Paloma 刊物单页）---------- */
+  .room[data-id="coffee"] .inner{width:min(1240px,100%)}
+  .place-open{max-width:66ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(28px,5vh,52px)}
+  .place-open-masthead{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;border-bottom:1px solid var(--rline);padding-bottom:10px;margin-bottom:clamp(20px,3.4vh,36px)}
+  .place-open-masthead span:first-of-type{color:var(--raccent)}
+  .place-open-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:16ch}
+  .place-open-title em{font-style:italic;color:var(--raccent)}
+  .place-open-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
+  .place-open-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.14vw,16px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
+  .place-open-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
+  .place-open .tagrow span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
+  .place-open .tagrow span::after{content:"·";margin:0 12px;color:var(--rline)}
+  .place-open .tagrow span:last-child::after{content:""}
+  .place-open .tagrow{overflow-wrap:anywhere}
+  .place-spread{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,60px);align-items:stretch;padding-bottom:clamp(48px,8vh,80px)}
+  .place-left{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .place-left > *{min-width:0}
+  .place-left .place-insets{align-self:flex-start}
+  .place-issue{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--raccent)}
+  .place-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,52px);line-height:1.04;letter-spacing:-.02em;max-width:12ch;margin:0}
+  .place-title .cn{display:block;font-size:.38em;letter-spacing:.16em;color:var(--rmute);margin-top:.7em}
+  .place-insets{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:6px;max-width:100%}
+  .place-inset{flex:0 0 auto;max-width:100%;margin:0}
+  .place-inset img{width:clamp(88px,9vw,132px);aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block;max-width:100%}
+  .place-paras p{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.1vw,16px);line-height:1.7;color:var(--rbody);margin:0;max-width:44ch}
+  .place-paras .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.4em}
+  .place-hero{position:relative;min-height:340px}
+  .place-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ---------- 05 ARCHIVE（Munari 画廊）---------- */
+  .room[data-id="people"] .inner{width:min(1120px,100%)}
+  .arch-wall{max-width:60ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(32px,5vh,56px)}
+  .arch-wall-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(18px,3vh,32px)}
+  .arch-wall-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
+  .arch-wall-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:18ch}
+  .arch-wall-title em{font-style:italic;color:var(--raccent)}
+  .arch-wall-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
+  .arch-wall-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.14vw,16px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
+  .arch-wall-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
+  .arch-series{margin-top:clamp(44px,8vh,84px)}
+  .arch-index{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--rline);padding-top:14px}
+  .arch-no{font-family:"SF Mono","Menlo",monospace;font-size:11px;color:var(--rmute);letter-spacing:.2em}
+  .arch-index h2{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(16px,1.9vw,22px);max-width:26ch;margin:0}
+  .arch-index h2 .cn{display:block;font-size:.6em;letter-spacing:.12em;color:var(--rmute);margin-top:.3em}
+  .arch-count{margin-left:auto;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
+  .arch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:clamp(10px,1.6vw,18px);margin-top:clamp(16px,2.6vh,26px)}
+  .arch-img img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;filter:grayscale(1) contrast(1.04)}
+  .arch-img figcaption{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--rmute);margin-top:6px}
+  .arch-note{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:13px;line-height:1.7;color:var(--rbody);max-width:44ch;margin:14px 0 0}
+
+  /* ---------- 06 PROFILE（Satz 档案室）---------- */
+  .room[data-id="writing"] .inner{width:min(1120px,100%)}
+  .prof-hero{max-width:60ch;padding-top:clamp(4px,2vh,20px)}
+  .prof-hero-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(18px,3vh,32px)}
+  .prof-hero-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
+  .prof-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:18ch}
+  .prof-title em{font-style:italic;color:var(--raccent)}
+  .prof-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
+  .prof-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.14vw,16px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
+  .prof-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
+  .prof-hero .tagrow span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
+  .prof-hero .tagrow span::after{content:"·";margin:0 12px;color:var(--rline)}
+  .prof-hero .tagrow span:last-child::after{content:""}
+  .prof-rule{border:none;border-top:1px solid var(--rline);margin:clamp(24px,4vh,40px) 0 0}
+  .prof-entry{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(28px,4.6vh,48px) 0;border-top:1px solid var(--rline)}
+  .prof-entry:first-of-type{border-top:none}
+  .prof-no{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--raccent);display:block;margin-bottom:12px}
+  .prof-statement{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:500;font-size:clamp(22px,2.8vw,36px);line-height:1.1;letter-spacing:-.015em;max-width:16ch;margin:0}
+  .prof-statement .cn{display:block;font-size:.42em;letter-spacing:.14em;color:var(--rmute);margin-top:.6em;font-weight:400}
+  .prof-img img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;margin-top:16px}
+  .prof-role{font-size:11px;letter-spacing:.14em;color:var(--rmute);margin-bottom:14px}
+  .prof-paras p{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.1vw,16px);line-height:1.72;color:var(--rbody);margin:0;max-width:50ch}
+  .prof-paras .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.4em}
+
+  /* ---------- 六馆移动端回退（单列） ---------- */
+  @media (max-width:860px){
+    .room[data-id="coffee"] .inner{padding:0 clamp(16px,4vw,32px)}
+    .place-insets{flex-wrap:wrap}
+    .place-inset img{width:clamp(76px,21vw,110px)}
+    .city-layout{grid-template-columns:1fr}
+    .city-map-panel{position:static}
+    .place-spread{grid-template-columns:1fr}
+    .place-hero{min-height:240px}
+    .prof-entry{grid-template-columns:1fr}
+    .work-story-media{grid-template-columns:1fr}
+    .work-story-head{flex-direction:column;align-items:flex-start;gap:8px}
+  }
   .room .rv{opacity:0;transform:translateY(20px)}
   .room.active .rv{opacity:1;transform:none;transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:calc(var(--d,0)*85ms + 140ms)}
 
-  /* --------------------------------------------------- exhibition blocks */
-  .room .eyebrow-cn{font-size:.78em;letter-spacing:.18em;text-transform:none;color:var(--rmute);margin-left:.7em}
-  .room h1 .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.5em;text-transform:none;font-style:normal}
-  .room .intro{
-    font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;
-    font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:var(--rbody);
-    max-width:52ch;margin:-.6em 0 clamp(20px,4vh,34px);
-  }
-  .room .cn{display:block;font-size:.86em;color:var(--rmute);line-height:1.62;margin-top:.5em;letter-spacing:0;text-transform:none}
-  .room .block{
-    margin-top:clamp(34px,7vh,72px);
-    display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.78fr);
-    gap:clamp(22px,5vw,64px);align-items:start;
-  }
-  .room .block.wide{grid-template-columns:1fr}
-  .room .block .b-eyebrow{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--rmute);margin-bottom:12px}
-  .room .block h2{
-    font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;
-    font-weight:400;font-size:clamp(21px,2.5vw,32px);line-height:1.15;letter-spacing:-.015em;
-    margin:0 0 clamp(10px,2vh,16px);max-width:24ch;
-  }
-  .room .block h2 .cn{font-size:.55em;margin-top:.4em}
-  .room .block .role,.room .block .meta{
-    font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute);margin-bottom:14px;
-  }
-  .room .block p{
-    font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;
-    font-size:clamp(14px,1.12vw,17px);line-height:1.68;color:var(--rbody);margin:0;max-width:46ch;
-  }
-  .room .block p + p{margin-top:1em}
-  .room .block .b-media{min-width:0}
-  .room .block .media{margin:0;display:flex;flex-direction:column;gap:10px}
-  .room .block .media figure.media-item{margin:0}
-  .room .block .media img{
-    width:100%;display:block;border:1px solid var(--rline);background:rgba(56,53,45,.04);
-  }
-  .room .block .media figcaption.credit{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--rmute);margin-top:6px}
-  /* bilibili video */
+  /* 以下为六馆共用「外壳层」：视频播放器基础（各馆自行布局） */
   .room .video{position:relative;width:100%;aspect-ratio:16/9;border:1px solid var(--rline);background:#000;overflow:hidden}
   .room .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
   .room .video .video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.7)}
@@ -330,16 +501,39 @@
   }
   .room .video .video-tip span{padding:10px 16px;border:1px solid rgba(239,233,218,.35);background:rgba(0,0,0,.5);display:inline-block}
 
-  body.inside .hud,body.inside #index,body.inside #walk,body.inside #plates{opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
-  #esc{
-    position:fixed;right:clamp(18px,3.4vw,44px);bottom:clamp(20px,3.6vw,40px);z-index:40;
-    font-size:var(--hud);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
-    opacity:0;pointer-events:none;transition:opacity .5s var(--ease);
+  /* ---------- 六馆独立骨架（进馆动势与头部结构各不相同） ---------- */
+  /* STORIES：独立影院结构——票根角标 / 银幕厅 / 映后字幕 / 挂墙帧格，
+     完全脱离「眉标+标题+分栏」的展馆页框架 */
+  .room[data-id="film"]{padding:0;background:radial-gradient(130% 100% at 50% 0%,#1d1d18 0%,#161613 52%,#0f0f0a 100%)}
+  .room[data-id="film"] .inner{width:min(1200px,100%);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+  /* 票根角标：sticky 极小字，如影院出口灯牌常驻 */
+  .room[data-id="film"] .cinema-stub{
+    position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:14px;
+    padding:20px 0 16px;color:var(--rmute);
+    font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+    background:linear-gradient(180deg,#161613 55%,rgba(22,22,19,0));
   }
-  body.inside #esc{opacity:1;pointer-events:auto;color:#e4dfd2}
-  body.inside:has(.room[data-id="film"].active) #esc{color:#f0e8d9}
-  #esc:hover{color:var(--ink)}
-  body.inside:has(.room[data-id="film"].active) #esc:hover{color:#fff}
+  .room[data-id="film"] .cinema-stub i{display:block;width:44px;height:1px;background:var(--rline)}
+  .room[data-id="film"] .cinema-stub .eyebrow-cn{font-size:.9em;letter-spacing:.2em}
+  /* 银幕厅：首屏只做一件事——放映 */
+  .room[data-id="film"] .cinema-screen{
+    min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center;
+  }
+  /* 映后字幕：居中滚动名单，非编辑部版式 */
+  .room[data-id="film"] .cinema-credits{
+    max-width:58ch;margin:0 auto;padding:clamp(56px,12vh,120px) 0 clamp(40px,8vh,80px);text-align:center;
+  }
+  .room[data-id="film"] .cinema-credits h1{font-size:clamp(26px,3.4vw,46px);max-width:none;margin-bottom:.7em}
+  .room[data-id="film"] .cinema-credits .intro{margin:0 auto 2.8em;max-width:46ch}
+  .room[data-id="film"] .cinema-credits .credits-roll p{max-width:none;font-size:13px;line-height:2.05;letter-spacing:.05em}
+  .room[data-id="film"] .cinema-credits .credits-roll p + p{margin-top:1.5em}
+  .room[data-id="film"] .cinema-credits .crew{margin:3.2em auto 0;max-width:42ch;border-top:1px solid var(--rline);padding-top:18px}
+  .room[data-id="film"] .cinema-credits .crew li{border-bottom:1px dashed rgba(239,233,218,.16)}
+  /* 挂墙帧格：剧照交替悬挂 */
+  .room[data-id="film"] .cinema-wall{padding:clamp(24px,5vh,48px) 0 clamp(30px,6vh,60px)}
+
+  body.inside .hud,body.inside #index,body.inside #walk,body.inside #plates{opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+  body.inside #stage,body.inside #girl{visibility:hidden}
 
   /* ---------------------------------------------------------------- grain */
   #grain{
@@ -353,11 +547,13 @@
     60%{transform:translate(-2px,-2px)}80%{transform:translate(2px,1px)}100%{transform:translate(0,0)}
   }
 
+  /* inside a room: freeze the grain layer so scrolling stays cheap */
+  body.inside #grain{animation-play-state:paused;mix-blend-mode:normal;opacity:.06}
+
   @media (max-width:900px){
     .room{padding:26px 22px;justify-content:flex-start;padding-top:68px}
     .room .cols{grid-template-columns:1fr;gap:26px}
     .room h1{font-size:clamp(36px,10.5vw,58px)}
-    .room .mark{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     #grain{animation:none}
@@ -415,76 +611,29 @@
   <button class="ix" data-id="writing"><b>06</b><span class="en">PROFILE</span><span class="cn">策展人档案</span><i></i></button>
 </nav>
 
-<button id="walk"><span>take a walk <i>漫步</i></span><span class="track" aria-hidden="true"><svg class="fp" viewBox="0 0 30 22"><path d="M 4 13 C 4 8, 7 5.5, 11.5 5.5 C 13.5 5.5, 14.5 6.3, 14.5 7.5 C 16.5 7, 18.5 7, 20.5 8.3 C 22.5 9.3, 24 10, 24.5 11 C 25 11.8, 24.5 12.4, 23.5 12.6 C 21.5 13.3, 19.5 13.6, 17.5 14.3 C 15.5 15.3, 14.5 16.8, 11.5 16.8 C 7 16.8, 4 15.5, 4 13 Z" fill="currentColor"/><rect x="21.5" y="12" width="8.5" height="4.8" rx="2.4" fill="currentColor"/><rect x="22" y="8.8" width="7.8" height="3.4" rx="1.7" fill="currentColor"/><rect x="22.2" y="6.2" width="7" height="2.8" rx="1.4" fill="currentColor"/><rect x="22.5" y="3.9" width="6" height="2.3" rx="1.15" fill="currentColor"/><rect x="22.8" y="1.8" width="5" height="1.9" rx="0.95" fill="currentColor"/></svg><svg class="fp" viewBox="0 0 30 22"><g transform="scale(1,-1) translate(0,-22)"><path d="M 4 13 C 4 8, 7 5.5, 11.5 5.5 C 13.5 5.5, 14.5 6.3, 14.5 7.5 C 16.5 7, 18.5 7, 20.5 8.3 C 22.5 9.3, 24 10, 24.5 11 C 25 11.8, 24.5 12.4, 23.5 12.6 C 21.5 13.3, 19.5 13.6, 17.5 14.3 C 15.5 15.3, 14.5 16.8, 11.5 16.8 C 7 16.8, 4 15.5, 4 13 Z" fill="currentColor"/><rect x="21.5" y="12" width="8.5" height="4.8" rx="2.4" fill="currentColor"/><rect x="22" y="8.8" width="7.8" height="3.4" rx="1.7" fill="currentColor"/><rect x="22.2" y="6.2" width="7" height="2.8" rx="1.4" fill="currentColor"/><rect x="22.5" y="3.9" width="6" height="2.3" rx="1.15" fill="currentColor"/><rect x="22.8" y="1.8" width="5" height="1.9" rx="0.95" fill="currentColor"/></g></svg><svg class="fp" viewBox="0 0 30 22"><path d="M 4 13 C 4 8, 7 5.5, 11.5 5.5 C 13.5 5.5, 14.5 6.3, 14.5 7.5 C 16.5 7, 18.5 7, 20.5 8.3 C 22.5 9.3, 24 10, 24.5 11 C 25 11.8, 24.5 12.4, 23.5 12.6 C 21.5 13.3, 19.5 13.6, 17.5 14.3 C 15.5 15.3, 14.5 16.8, 11.5 16.8 C 7 16.8, 4 15.5, 4 13 Z" fill="currentColor"/><rect x="21.5" y="12" width="8.5" height="4.8" rx="2.4" fill="currentColor"/><rect x="22" y="8.8" width="7.8" height="3.4" rx="1.7" fill="currentColor"/><rect x="22.2" y="6.2" width="7" height="2.8" rx="1.4" fill="currentColor"/><rect x="22.5" y="3.9" width="6" height="2.3" rx="1.15" fill="currentColor"/><rect x="22.8" y="1.8" width="5" height="1.9" rx="0.95" fill="currentColor"/></svg></span></button>
-<button id="esc">esc <span style="opacity:.5">to leave a room</span></button>
-
+<button id="walk"><span>take a walk <i>漫步</i></span><span class="track" aria-hidden="true"><svg class="fp" viewBox="0 0 34 20"><ellipse cx="7" cy="10" rx="5" ry="4" fill="#C07256"/><path d="M 15.5 3.6 C 22 1.6, 28 3.4, 30.6 6.8 C 32.4 9.2, 31.6 12.2, 28.6 14.2 C 25 16.6, 19 17, 15.6 15 C 12.6 13.2, 12.2 10.6, 13.6 8.2 C 14 7.2, 14.7 5.9, 15.5 3.6 Z" fill="#C07256"/></svg><svg class="fp" viewBox="0 0 34 20"><ellipse cx="7" cy="10" rx="5" ry="4" fill="#C07256"/><path d="M 15.5 3.6 C 22 1.6, 28 3.4, 30.6 6.8 C 32.4 9.2, 31.6 12.2, 28.6 14.2 C 25 16.6, 19 17, 15.6 15 C 12.6 13.2, 12.2 10.6, 13.6 8.2 C 14 7.2, 14.7 5.9, 15.5 3.6 Z" fill="#C07256"/></svg><svg class="fp" viewBox="0 0 34 20"><ellipse cx="7" cy="10" rx="5" ry="4" fill="#C07256"/><path d="M 15.5 3.6 C 22 1.6, 28 3.4, 30.6 6.8 C 32.4 9.2, 31.6 12.2, 28.6 14.2 C 25 16.6, 19 17, 15.6 15 C 12.6 13.2, 12.2 10.6, 13.6 8.2 C 14 7.2, 14.7 5.9, 15.5 3.6 Z" fill="#C07256"/></svg><svg class="fp" viewBox="0 0 34 20"><ellipse cx="7" cy="10" rx="5" ry="4" fill="#C07256"/><path d="M 15.5 3.6 C 22 1.6, 28 3.4, 30.6 6.8 C 32.4 9.2, 31.6 12.2, 28.6 14.2 C 25 16.6, 19 17, 15.6 15 C 12.6 13.2, 12.2 10.6, 13.6 8.2 C 14 7.2, 14.7 5.9, 15.5 3.6 Z" fill="#C07256"/></svg></span></button>
 <div id="rooms">
   <article class="room" data-id="work" aria-hidden="true">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1">
-        <path d="M20 236h160M40 236V86l60-44 60 44v150" stroke-linejoin="round"/>
-        <path d="M40 86h120M70 236V140h40v96M40 120h120M40 156h120M40 192h120M100 42v194" opacity=".6"/>
-      </svg>
-    </div>
     <div class="inner"><!-- content injected from content/rooms/*.json --></div>
   </article>
 
   <article class="room" data-id="coffee" aria-hidden="true">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1">
-        <ellipse cx="100" cy="66" rx="56" ry="18"/>
-        <path d="M44 66v86c0 14 25 24 56 24s56-10 56-24V66"/>
-        <path d="M156 86c18 2 26 12 26 24s-10 22-28 22"/>
-        <path d="M78 108c-8 8 8 14 0 22M100 104c-8 10 8 16 0 26M122 108c-8 8 8 14 0 22" opacity=".55"/>
-        <path d="M30 214h140" opacity=".3"/>
-      </svg>
-    </div>
     <div class="inner"><!-- content injected from content/rooms/*.json --></div>
   </article>
 
   <article class="room dark" data-id="film" aria-hidden="true">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1">
-        <rect x="16" y="96" width="168" height="92"/>
-        <path d="M16 96l22-32h124l22 32M40 188v34M160 188v34"/>
-        <path d="M60 128h80M60 148h80M60 128v20M100 128v20M140 128v20" opacity=".5"/>
-        <path d="M84 64l16-22 16 22" opacity=".7"/>
-      </svg>
-    </div>
     <div class="inner"><!-- content injected from content/rooms/*.json --></div>
   </article>
 
   <article class="room" data-id="life" aria-hidden="true">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1">
-        <path d="M22 232V132l78-62 78 62v100" stroke-linejoin="round"/>
-        <path d="M100 70v162M22 132h156M76 232v-56h48v56M44 148h18v18H44zM138 148h18v18h-18z" opacity=".7"/>
-        <path d="M0 244h200" opacity=".3"/>
-      </svg>
-    </div>
     <div class="inner"><!-- content injected from content/rooms/*.json --></div>
   </article>
 
   <article class="room" data-id="people" aria-hidden="true">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1">
-        <path d="M14 232l44-96 34 26 24-72 30 48 40-22"/>
-        <circle cx="58" cy="136" r="6"/><circle cx="116" cy="90" r="6"/><circle cx="170" cy="116" r="6"/>
-        <path d="M0 244h200M34 196h132" opacity=".3"/>
-      </svg>
-    </div>
     <div class="inner"><!-- content injected from content/rooms/*.json --></div>
   </article>
 
   <article class="room" data-id="writing" aria-hidden="true">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1">
-        <rect x="24" y="70" width="152" height="150"/>
-        <path d="M40 70V52h18v18M74 70V52h18v18M108 70V52h18v18M142 70V52h18v18"/>
-        <path d="M46 220v-36h108v36M24 184h152M52 98h96M52 116h96M52 134h64" opacity=".6"/>
-        <path d="M0 244h200" opacity=".3"/>
-      </svg>
-    </div>
     <div class="inner"><!-- content injected from content/rooms/*.json --></div>
   </article>
 </div>
@@ -537,7 +686,6 @@ const walkEl  = document.getElementById('walk');
 const walkPanelEl = document.getElementById('walk-panel');
 const walkCloseEl = document.querySelector('#walk-panel .walk-close');
 const walkRouteEls = [...document.querySelectorAll('.walk-route')];
-const escEl   = document.getElementById('esc');
 const tlEl    = document.getElementById('tl');
 const trEl    = document.getElementById('tr');
 const navEl   = document.getElementById('index');
@@ -876,8 +1024,17 @@ function frame(now){
 
   if (REDUCED) return;
   tickLights(now);
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 }
+let rafId = 0;
+function resumeLoop(){
+  if (!rafId){ rafId = requestAnimationFrame(frame); }
+}
+function pauseLoop(){
+  if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+}
+function grainPause(){ const g = document.getElementById('grain'); if (g) g.style.animationPlayState = 'paused'; }
+function grainResume(){ const g = document.getElementById('grain'); if (g) g.style.animationPlayState = ''; }
 function clearGirl(){
   if (lastX < -100) return;
   const pad = gsize * 2.8;
@@ -1074,6 +1231,8 @@ function open(id, from){
 
   busy = true;
   document.body.classList.add('inside');
+  pauseLoop();               /* stop city canvas rAF while inside a room */
+  grainPause();
   room.style.clipPath = 'circle(0px at ' + sx + 'px ' + sy + 'px)';
   room.classList.add('active');
   room.setAttribute('aria-hidden', 'false');
@@ -1086,7 +1245,7 @@ function open(id, from){
   }
 
   const far = Math.hypot(Math.max(sx, innerWidth - sx), Math.max(sy, innerHeight - sy)) * 1.25;
-  animateClip(room, 0, far, 820, () => { busy = false; });
+  animateClip(room, 0, far, 820, () => { room.style.clipPath = 'none'; busy = false; });
 }
 function close(){
   if (!activeRoom) return;
@@ -1100,6 +1259,8 @@ function close(){
     room.setAttribute('aria-hidden','true');
     activeRoom = null;
     document.body.classList.remove('inside');
+    resumeLoop();
+    grainResume();
     busy = false;
   });
 }
@@ -1121,10 +1282,20 @@ document.getElementById('rooms').addEventListener('click', e => {
   const back = e.target.closest('[data-back]');
   if (back){ e.stopPropagation(); close(); }
 });
+/* 展馆内滚动监听：滚动时隐藏底部 back 条，停顿后淡入出现（智能显示）。
+   用捕获阶段委托，内容由 renderRoom 稍后渲染也能生效。 */
+document.getElementById('rooms').addEventListener('scroll', e => {
+  const inner = e.target;
+  if (!inner || !inner.classList || !inner.classList.contains('inner')) return;
+  const room = inner.closest('.room');
+  if (!room) return;
+  room.classList.add('scrolling');
+  clearTimeout(room.__scrollT);
+  room.__scrollT = setTimeout(() => room.classList.remove('scrolling'), 450);
+}, true);
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape') close();
 });
-escEl.addEventListener('click', close);
 
 /* TAKE A WALK: curated routes through the city. */
 const WALKS = [
@@ -1215,7 +1386,7 @@ window.addEventListener('resize', () => {
    that Decap CMS edits (content/rooms/*.json). Media insertion is not part
    of the default room layout; it can be added later as an optional plugin. */
 function renderRoom(el, d){
-  /* exhibition blocks: case / feature / place / work / video / text / profile */
+  /* ================= 共享工具（仅工具函数，无版式逻辑） ================= */
   const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const txt = v => {
     if (v == null) return '';
@@ -1224,83 +1395,220 @@ function renderRoom(el, d){
     return String(v);
   };
   const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
-
-  const number = d.number ? `<span>${esc(d.number)}</span>` : '<span></span>';
-  const em = d.title_em ? `<em>${esc(d.title_em)}</em>` : '';
-  const title_cn = d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : '';
-  const intro = (d.intro || d.intro_cn) ? `<p class="intro rv" style="--d:2">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>` : '';
-  const paras = arr(d.paragraphs).map((t,i) =>
-    `<p class="rv" style="--d:${i+2}">${esc(txt(t))}${d.paragraphs_cn && d.paragraphs_cn[i] ? `<span class="cn">${esc(txt(d.paragraphs_cn[i]))}</span>` : ''}</p>`).join('');
-  const list = (d.list || []).map(it =>
-    `<li><span>${esc(it.label || it.text)}</span><b>${esc(it.num || '')}</b></li>`).join('');
-
-  const paraPairs = (paras, paras_cn) => arr(paras).map((t,j) =>
-    `<p>${esc(txt(t))}${arr(paras_cn)[j] ? `<span class="cn">${esc(txt(arr(paras_cn)[j]))}</span>` : ''}</p>`).join('');
-
-  const renderMedia = (m, dnum) => {
-    if (!m || !m.length) return '';
-    // Decap may store a media item as a bare path string or as {path,...}
-    const srcOf = (it) => {
-      const s = (it && it.src != null) ? it.src : it;
-      if (typeof s === 'string') return s;
-      if (s && typeof s === 'object') return s.path || s.src || s.url || '';
-      return '';
-    };
-    const items = m.map(it => {
-      const src = srcOf(it);
-      const alt = (it && it.alt) || '';
-      const credit = (it && it.credit) || '';
-      return `<figure class="media-item"><img src="${esc(src)}" alt="${esc(alt)}">${credit ? `<figcaption class="credit">${esc(credit)}</figcaption>` : ''}</figure>`;
-    }).join('');
-    return `<div class="b-media rv" style="--d:${dnum}"><div class="media">${items}</div></div>`;
+  const mediaSrc = it => {
+    let s = (it && it.src != null) ? it.src : it;
+    if (s && typeof s === 'object') s = s.path || s.src || s.url || '';
+    if (typeof s !== 'string') return '';
+    /* 阶段01：媒体路径归一化。CMS/JSON 里若写成 "/media/x.webp"（以 / 开头的站点根绝对路径），
+       直接双击打开 index.html 时会解析成 file:///media/... 导致图片全部加载失败。
+       统一改写成相对入口的 "./media/..."，HTTP 部署与 file:// 本地预览都能正常工作。 */
+    if (/^\/media\//.test(s)) s = '.' + s;
+    return s;
   };
-  const renderBlock = (b, i) => {
-    const dnum = i * 2 + 4;
-    const isVideo = b.type === 'video';
-    const isWide = isVideo || b.type === 'feature' || b.type === 'place' || b.type === 'work';
-    let media = '';
-    let head = `<div class="b-eyebrow">${esc((b.type || 'block').toUpperCase())}</div>
-      <h2>${esc(txt(b.title))}${b.title_cn ? `<span class="cn">${esc(txt(b.title_cn))}</span>` : ''}</h2>`;
-    if (isVideo) {
-      const v = b.video || {};
-      let player;
-      if (v.platform === 'bilibili' && v.bvid && v.bvid.trim()){
-        const bv = v.bvid.trim();
-        player = `<iframe src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bv)}&high_quality=1&as_wide=1&danmaku=0" title="${esc(txt(b.title) || 'video')}" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
-      } else {
-        player = `<img class="video-poster" src="${esc(v.poster || '/media/work-video-poster.webp')}" alt="${esc(txt(b.title))}">
-          <div class="video-tip"><span>VIDEO PLACEHOLDER · 视频待嵌入<br><span style="letter-spacing:.14em;text-transform:none">哔哩哔哩 BV 号待填入后台</span></span></div>`;
-      }
-      media = `<div class="b-media rv" style="--d:${dnum}"><div class="video">${player}</div></div>`;
-      return `<section class="block wide">
-        <div class="rv" style="--d:${dnum}">${head}${paraPairs(b.paragraphs, b.paragraphs_cn)}</div>
-        ${media}
-      </section>`;
-    }
-    const meta = [];
-    if (b.role) meta.push(`<div class="role">${esc(txt(b.role))}${b.role_cn ? ` · ${esc(txt(b.role_cn))}` : ''}</div>`);
-    if (b.place_meta) meta.push(`<div class="meta">${esc(txt(b.place_meta))}${b.place_meta_cn ? ` · ${esc(txt(b.place_meta_cn))}` : ''}</div>`);
-    if (b.work_meta) meta.push(`<div class="meta">${esc(txt(b.work_meta))}${b.work_meta_cn ? ` · ${esc(txt(b.work_meta_cn))}` : ''}</div>`);
-    return `<section class="block ${isWide ? 'wide' : ''}">
-      <div class="rv" style="--d:${dnum}">${head}${meta.join('')}${paraPairs(b.paragraphs, b.paragraphs_cn)}</div>
-      ${renderMedia(b.media, dnum + 1)}
-    </section>`;
-  };
-  const blocks = (d.blocks || []).map(renderBlock).join('');
-
-  el.querySelector('.inner').innerHTML = `
-      <div class="eyebrow rv" style="--d:0">${number}<i></i><span>${d.label || d.id}</span>${d.label_cn ? `<span class="eyebrow-cn">${d.label_cn}</span>` : ''}</div>
-      <h1 class="rv" style="--d:1">${d.title_pre || ''}${em}${d.title_post || ''}${title_cn}</h1>
-      ${intro}
-      <div class="cols">
-        <div>${paras}</div>
-        <ul class="list rv" style="--d:4">${list}</ul>
-      </div>
-      ${blocks}
+  /* 通用媒体（供各馆独立调用，输出不带版式类） */
+  const mediaImgs = (m, cls) => (m || []).map(it => {
+    const src = mediaSrc(it);
+    if (!src) return '';
+    return `<figure class="${cls}"><img src="${esc(src)}" alt="${esc((it && it.alt) || '')}">${(it && it.credit) ? `<figcaption>${esc(it.credit)}</figcaption>` : ''}</figure>`;
+  }).join('');
+  const paraPairs = (ps, pcs) => arr(ps).map((t,j) =>
+    `<p>${esc(txt(t))}${arr(pcs)[j] ? `<span class="cn">${esc(txt(arr(pcs)[j]))}</span>` : ''}</p>`).join('');
+  const foot = `
       <div class="foot rv" style="--d:${6 + (d.blocks || []).length * 2}">
         <button class="back" data-back><span class="arw">←</span> back to the city</button>
         <span class="idx">${d.number || ''} / 06</span>
       </div>`;
+  const tagRow = (items) => `<div class="tagrow">${arr(items).map(it =>
+    `<span>${esc(it.label || it.text)}</span>`).join('')}</div>`;
+
+  /* ================= 六馆独立渲染器（互不引用，各自命名空间） ================= */
+
+  /* 01 WORK（W&M 编辑部长页）：宣言标题开场 → 元数据标签行 → 案例长条（大图+文字交替） */
+  function renderWorkRoom(){
+    const cases = arr(d.blocks).map((b, i) => {
+      const imgs = mediaImgs(b.media, 'work-img');
+      return `<article class="work-story rv" style="--d:${i * 2 + 3}">
+        <header class="work-story-head">
+          <h2>${esc(txt(b.title))}${b.title_cn ? `<span class="cn">${esc(txt(b.title_cn))}</span>` : ''}</h2>
+          <div class="work-story-meta">${b.role ? `<span>${esc(txt(b.role))}${b.role_cn ? ` · ${esc(txt(b.role_cn))}` : ''}</span>` : ''}</div>
+        </header>
+        <div class="work-story-media">${imgs}</div>
+        <div class="work-story-body">${paraPairs(b.paragraphs, b.paragraphs_cn)}</div>
+      </article>`;
+    }).join('');
+    return `
+      <header class="work-hero rv" style="--d:0">
+        <div class="work-hero-eyebrow">${esc(d.number || '01')}<i></i><span>${esc(d.label || 'WORK')}</span><span class="w-cn">${esc(d.label_cn || '')}</span></div>
+        <h1 class="work-title">${d.title_pre || ''}${d.title_em ? `<em>${esc(d.title_em)}</em>` : ''}${d.title_post || ''}${d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : ''}</h1>
+        <p class="work-lede">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>
+        ${tagRow(d.list)}
+      </header>
+      ${cases}
+      ${foot}`;
+  }
+
+  /* 03 CITY（Trip Tips 地图指南）：左 sticky 地图 + 右编号条目流 */
+  function renderLifeRoom(){
+    const stops = arr(d.blocks).map((b, i) => {
+      const imgs = mediaImgs(b.media, 'city-img');
+      return `<article class="city-stop rv" style="--d:${i * 2 + 2}">
+        <span class="city-pin">${String(i + 1).padStart(2, '0')}</span>
+        <div class="city-stop-body">
+          <h2>${esc(txt(b.title))}${b.title_cn ? `<span class="cn">${esc(txt(b.title_cn))}</span>` : ''}</h2>
+          ${b.place_meta ? `<div class="city-where">${esc(txt(b.place_meta))}${b.place_meta_cn ? ` · ${esc(txt(b.place_meta_cn))}` : ''}</div>` : ''}
+          <div class="city-stop-paras">${paraPairs(b.paragraphs, b.paragraphs_cn)}</div>
+          ${imgs ? `<div class="city-stop-media">${imgs}</div>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+    return `
+      <header class="city-head rv" style="--d:0">
+        <div class="city-head-eyebrow">${esc(d.number || '03')}<i></i><span>${esc(d.label || 'CITY')}</span><span class="w-cn">${esc(d.label_cn || '')}</span></div>
+        <h1 class="city-title">${d.title_pre || ''}${d.title_em ? `<em>${esc(d.title_em)}</em>` : ''}${d.title_post || ''}${d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : ''}</h1>
+        <p class="city-lede">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>
+        ${tagRow(d.list)}
+      </header>
+      <div class="city-layout">
+        <aside class="city-map-panel rv" style="--d:2">
+          <div class="city-map-frame">${mediaImgs([arr(d.blocks).map(b => arr(b.media)[0]).find(Boolean)], 'city-mapimg')}</div>
+          <span class="city-map-tag">CITY MAP</span>
+        </aside>
+        <div class="city-stops">${stops}</div>
+      </div>
+      ${foot}`;
+  }
+
+  /* 04 PLACES（La Paloma 刊物单页）：刊眉 + 大标题 + 嵌图 + 右通栏满高照片 */
+  function renderCoffeeRoom(){
+    const spreads = arr(d.blocks).map((b, i) => {
+      const imgs = mediaImgs(b.media, 'place-inset');
+      const hero = mediaSrc(arr(b.media)[0]);
+      return `<article class="place-spread rv" style="--d:${i * 2 + 2}">
+        <div class="place-left">
+          <div class="place-issue">${b.place_meta ? esc(txt(b.place_meta)) : ''}</div>
+          <h2 class="place-title">${esc(txt(b.title))}${b.title_cn ? `<span class="cn">${esc(txt(b.title_cn))}</span>` : ''}</h2>
+          <div class="place-insets">${imgs}</div>
+          <div class="place-paras">${paraPairs(b.paragraphs, b.paragraphs_cn)}</div>
+        </div>
+        ${hero ? `<div class="place-hero"><img src="${esc(hero)}" alt="${esc(txt(b.title))}"></div>` : ''}
+      </article>`;
+    }).join('');
+    return `
+      <header class="place-open rv" style="--d:0">
+        <div class="place-open-masthead">${esc(d.number || '04')}<span>${esc(d.label || 'PLACES')}</span><span class="w-cn">${esc(d.label_cn || '')}</span></div>
+        <h1 class="place-open-title">${d.title_pre || ''}${d.title_em ? `<em>${esc(d.title_em)}</em>` : ''}${d.title_post || ''}${d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : ''}</h1>
+        <p class="place-open-lede">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>
+        ${tagRow(d.list)}
+      </header>
+      ${spreads}
+      ${foot}`;
+  }
+
+  /* 05 ARCHIVE（Munari 画廊）：黑白方形网格 + 系列索引行 */
+  function renderPeopleRoom(){
+    const series = arr(d.blocks).map((b, i) => {
+      const imgs = mediaImgs(b.media, 'arch-img');
+      return `<article class="arch-series rv" style="--d:${i * 2 + 2}">
+        <div class="arch-index">
+          <span class="arch-no">${String(i + 1).padStart(2, '0')}</span>
+          <h2>${esc(txt(b.title))}${b.title_cn ? `<span class="cn">${esc(txt(b.title_cn))}</span>` : ''}</h2>
+          <span class="arch-count">${arr(b.media).length} pc</span>
+        </div>
+        <div class="arch-grid">${imgs}</div>
+        ${arr(b.paragraphs).length ? `<p class="arch-note">${esc(txt(arr(b.paragraphs)[0]))}</p>` : ''}
+      </article>`;
+    }).join('');
+    return `
+      <header class="arch-wall rv" style="--d:0">
+        <div class="arch-wall-eyebrow">${esc(d.number || '05')}<i></i><span>${esc(d.label || 'ARCHIVE')}</span><span class="w-cn">${esc(d.label_cn || '')}</span></div>
+        <h1 class="arch-wall-title">${d.title_pre || ''}${d.title_em ? `<em>${esc(d.title_em)}</em>` : ''}${d.title_post || ''}${d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : ''}</h1>
+        <p class="arch-wall-lede">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>
+      </header>
+      ${series}
+      ${foot}`;
+  }
+
+  /* 06 PROFILE（Satz 档案室）：宣言标题 + 细线 + 左标签右正文档案条目 */
+  function renderWritingRoom(){
+    const files = arr(d.blocks).map((b, i) => {
+      const imgs = mediaImgs(b.media, 'prof-img');
+      return `<article class="prof-entry rv" style="--d:${i * 2 + 2}">
+        <div class="prof-left">
+          <span class="prof-no">${String(i + 1).padStart(2, '0')} · ${esc((b.type || 'file').toUpperCase())}</span>
+          <h2 class="prof-statement">${esc(txt(b.title))}${b.title_cn ? `<span class="cn">${esc(txt(b.title_cn))}</span>` : ''}</h2>
+          ${imgs}
+        </div>
+        <div class="prof-right">
+          ${b.role ? `<div class="prof-role">${esc(txt(b.role))}${b.role_cn ? ` · ${esc(txt(b.role_cn))}` : ''}</div>` : ''}
+          <div class="prof-paras">${paraPairs(b.paragraphs, b.paragraphs_cn)}</div>
+        </div>
+      </article>`;
+    }).join('');
+    return `
+      <header class="prof-hero rv" style="--d:0">
+        <div class="prof-hero-eyebrow">${esc(d.number || '06')}<i></i><span>${esc(d.label || 'PROFILE')}</span><span class="w-cn">${esc(d.label_cn || '')}</span></div>
+        <h1 class="prof-title">${d.title_pre || ''}${d.title_em ? `<em>${esc(d.title_em)}</em>` : ''}${d.title_post || ''}${d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : ''}</h1>
+        <p class="prof-lede">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>
+        ${tagRow(d.list)}
+      </header>
+      <hr class="prof-rule rv" style="--d:1">
+      ${files}
+      ${foot}`;
+  }
+
+  /* 02 STORIES（Khondji 影院）：票根 → 银幕厅 → 映后字幕 → 挂墙帧格 */
+  function renderFilmRoom(){
+    const blocksArr = arr(d.blocks);
+    const video = blocksArr.find(b => b.type === 'video') || blocksArr[0];
+    const others = blocksArr.filter(b => b !== video);
+    let player = '';
+    if (video){
+      const v = video.video || {};
+      if (v.platform === 'bilibili' && v.bvid && String(v.bvid).trim()){
+        player = `<iframe src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(String(v.bvid).trim())}&high_quality=1&as_wide=1&danmaku=0" title="${esc(txt(video.title) || 'video')}" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      } else {
+        player = `<img class="video-poster" src="${esc(v.poster ? (/^\/media\//.test(v.poster) ? '.' + v.poster : v.poster) : './media/work-video-poster.webp')}" alt="${esc(txt(video.title))}">
+          <div class="video-tip"><span>VIDEO PLACEHOLDER · 视频待嵌入<br><span style="letter-spacing:.14em;text-transform:none">哔哩哔哩 BV 号待填入后台</span></span></div>`;
+      }
+    }
+    const walls = others.map((b, i) => {
+      const imgs = mediaImgs(b.media, 'cine-still');
+      return `<article class="cine-frame rv" style="--d:${i * 2 + 2}">
+        ${imgs}
+        <div class="cine-frame-note">
+          <h2>${esc(txt(b.title))}${b.title_cn ? `<span class="cn">${esc(txt(b.title_cn))}</span>` : ''}</h2>
+          <div class="cine-paras">${paraPairs(b.paragraphs, b.paragraphs_cn)}</div>
+        </div>
+      </article>`;
+    }).join('');
+    return `
+      <div class="cinema-stub rv" style="--d:0"><span>${esc(d.number || '02')}</span><i></i><span>${esc(d.label || 'STORIES')}</span><span class="w-cn">${esc(d.label_cn || '')}</span></div>
+      <div class="cinema-screen">
+        <div class="screen-block rv" style="--d:1">
+          <div class="screen-video"><div class="video">${player}</div></div>
+          <div class="screen-caption">
+            <h2 class="film-name">${video ? esc(txt(video.title)) : ''}${video && video.title_cn ? `<span class="cn">${esc(txt(video.title_cn))}</span>` : ''}</h2>
+            ${video ? paraPairs(video.paragraphs, video.paragraphs_cn) : ''}
+          </div>
+        </div>
+      </div>
+      <div class="cinema-credits rv" style="--d:2">
+        <h1>${d.title_pre || ''}${d.title_em ? `<em>${esc(d.title_em)}</em>` : ''}${d.title_post || ''}${d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : ''}</h1>
+        <p class="cine-lede">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>
+        <div class="credits-roll">${paraPairs(d.paragraphs, d.paragraphs_cn)}</div>
+        ${arr(d.list).length ? `<ul class="cine-crew">${arr(d.list).map(it =>
+          `<li><span>${esc(it.label || it.text)}</span><b>${esc(it.num || '')}</b></li>`).join('')}</ul>` : ''}
+      </div>
+      <div class="cinema-wall">${walls}</div>
+      ${foot}`;
+  }
+
+  const renderers = {
+    work: renderWorkRoom, film: renderFilmRoom, life: renderLifeRoom,
+    coffee: renderCoffeeRoom, people: renderPeopleRoom, writing: renderWritingRoom
+  };
+  const fn = renderers[d.id] || renderWorkRoom;
+  el.querySelector('.inner').innerHTML = fn();
 }
 
 /* Labels (numbers + words) are editable through Decap CMS — one JSON file
@@ -1365,6 +1673,11 @@ function applyWalks(d){
   });
 }
 
+  /* Embedded content fallback: lets the page render even when opened
+     directly from disk (file://) where fetch is blocked. Decap CMS
+     edits still override these via content/*.json on a served page. */
+  window.__EMBEDDED__ = {"rooms":{"work":{"id":"work","number":"01","label":"WORK","label_cn":"实践与作品","title_pre":"A structure for ","title_em":"messy","title_post":" things.","title_cn":"为繁杂之事建立结构。","intro":"Real projects, coordination and deliverables — for employers, clients and collaborators.","intro_cn":"真实的项目、协作方式与可交付能力——面向雇主、客户与合作伙伴。","paragraphs":["Most of my days are spent turning something shapeless into something other people can stand inside: an agreement, a system, a plan that survives contact with a Tuesday.","I like the moment it stops being a conversation and starts having edges. That moment is the whole job."],"paragraphs_cn":["我的大部分日常，是把无形的东西整理成他人可以立足的结构：一份协议、一套流程、一个能扛住普通周二的计划。","我喜欢它从交谈变成有轮廓的瞬间。那个瞬间，就是这份工作的全部意义。"],"list":[{"label":"business development","num":"01"},{"label":"project coordination","num":"02"},{"label":"contracts","num":"03"},{"label":"content organisation","num":"04"},{"label":"process","num":"05"}],"blocks":[{"type":"case","title":"Architecture studio support","title_cn":"建筑事务所支持","role":"operations & coordination","role_cn":"运营与协调","paragraphs":["Several years inside architecture studios: operations, full-cycle HR, project records, client communication and the quiet plumbing that keeps a studio running.","PLACEHOLDER — to be filled: studio name, years, representative work. Replace with real details in the CMS."],"paragraphs_cn":["在建筑事务所多年的工作：运营、全周期人事、项目档案、客户沟通，以及让事务所运转起来的那些安静的管道。","占位说明——待补充：事务所名称、年份、代表性工作。请在后台替换为真实信息。"],"media":[{"src":"./media/work-2.webp","alt":"Project placeholder image","credit":"PLACEHOLDER · replace with a real photo"}]},{"type":"case","title":"To be added","title_cn":"待新增案例","role":"placeholder","role_cn":"占位","paragraphs":["PLACEHOLDER — a third case slot. Add a new project here once material is ready: the brief, your role, the process, the outcome.","Per the exhibition standard, each case follows: The Brief → The Challenge → My Role → The Process → The Outcome."],"paragraphs_cn":["占位说明——第三个案例位。待有新的项目素材后在此补充：项目背景、你的角色、过程与成果。","按展览规范，每个案例包含：任务 → 挑战 → 我的角色 → 过程 → 成果。"],"media":[]}]},"film":{"id":"film","number":"02","label":"STORIES","label_cn":"思想与创作","title_pre":"One film, ","title_em":"slowly","title_post":".","title_cn":"一部电影，慢慢做。","intro":"The inner world: film, images and the thinking behind them. The work comes before the explanation.","intro_cn":"内在世界：影像、创作与背后的想法。作品先于说明出现。","paragraphs":["I am trying to make a film about the distance between what a city looks like and what it feels like to live in one. It is going badly, and I keep going.","The dark room is here because a cinema is the only building in the city where sitting still is the point."],"paragraphs_cn":["我正在做一部电影，关于一座城市看起来的样子，与生活在其中的感觉之间的距离。做得不顺，但我一直在做。","这个黑色房间之所以在这里，是因为电影院是整座城市里唯一一个「坐着不动」就是目的的建筑。"],"list":[{"label":"a film in progress","num":"01"},{"label":"production notes","num":"02"},{"label":"light tests","num":"03"},{"label":"night shooting","num":"04"}],"blocks":[{"type":"video","title":"Living Here · 《在这里生活》","title_cn":"《在这里生活》","paragraphs":["The first and central work of this room — a film about living in a city, made slowly and on purpose.","PLACEHOLDER — to be filled: the Bilibili video link (BV number). The 1.38 GB master is stored locally and is not uploaded to the repository; once the BV number is available, paste it into this field in the CMS and the player will embed automatically."],"paragraphs_cn":["这个展馆的第一件、也是核心作品——一部关于在城市里生活的电影，慢慢做，有意为之。","占位说明——待补充：哔哩哔哩视频链接（BV 号）。1.38GB 原片不上传仓库；拿到 BV 号后在后台填入此字段，播放器会自动嵌入。"],"video":{"platform":"bilibili","bvid":"","poster":"./media/work-video-poster.webp"}},{"type":"text","title":"Production notes","title_cn":"创作手记","paragraphs":["Notes on how the film is being made: what the camera is looking for, what the light tests taught me, what the night shoots feel like.","PLACEHOLDER — to be filled: production notes in your own words. Replace with real notes in the CMS."],"paragraphs_cn":["关于这部电影如何被制作下来的记录：镜头在寻找什么、试光教会了我什么、夜拍是什么感觉。","占位说明——待补充：你的创作手记。请在后台替换为真实内容。"],"media":[{"src":"./media/film-1.webp","alt":"Still placeholder image","credit":"PLACEHOLDER · replace with a real film still"}]}]},"life":{"id":"life","number":"03","label":"CITY","label_cn":"城市观察","title_pre":"The unglamorous ","title_em":"middle","title_post":".","title_cn":"不华丽的中段。","intro":"The city as I see it: buildings, neighbourhoods, routes and stories — with an observer's eye, not a guidebook's.","intro_cn":"我眼中的城市：建筑、街区、路线与故事——用观察者的眼睛，而非旅游指南。","paragraphs":["Bills, sleep, the walk to the supermarket, the plant that survives despite me. The part that isn't a story, and holds up all the other parts.","I am trying to give it the same care I give the work. It is harder than it sounds."],"paragraphs_cn":["账单、睡眠、去超市的路、那盆勉强活下来的植物。这些不是故事的部分，却支撑着所有其他部分。","我在尝试把给工作的那份用心，也给到这里。听起来简单，做起来难得多。"],"list":[{"label":"buildings","num":"01"},{"label":"neighbourhoods","num":"02"},{"label":"routes","num":"03"},{"label":"night walks","num":"04"}],"blocks":[{"type":"feature","title":"Shenzhen, by foot","title_cn":"步行深圳","paragraphs":["A series of city observations from Shenzhen: the buildings that catch the light, the blocks that hold their own quiet, and the routes that connect them.","PLACEHOLDER — to be filled: a city essay with real photos and a route map. Replace with a real city feature in the CMS."],"paragraphs_cn":["一组来自深圳的城市观察：接住光线的建筑、保有自己安静的街区，以及把它们串起来的路线。","占位说明——待补充：一篇带真实照片和路线图的城市专题。请在后台替换为真实内容。"],"media":[{"src":"./media/city-1.webp","alt":"City observation placeholder","credit":"PLACEHOLDER · replace with a real street photo"}]},{"type":"feature","title":"Neighbourhood notes","title_cn":"街区笔记","paragraphs":["Notes on the neighbourhoods I know best: what each one is actually good for, what changes at night, what I keep returning to.","PLACEHOLDER — to be filled: neighbourhood notes with real photos. Replace with a real city feature in the CMS."],"paragraphs_cn":["关于我最熟悉的街区的记录：每个地方真正适合做什么、夜里发生什么变化、我反复回去的理由。","占位说明——待补充：带真实照片的街区笔记。请在后台替换为真实内容。"],"media":[{"src":"./media/city-2.webp","alt":"Neighbourhood placeholder","credit":"PLACEHOLDER · replace with a real street photo"}]}]},"coffee":{"id":"coffee","number":"04","label":"PLACES","label_cn":"值得发现的地方","title_pre":"The cheapest ","title_em":"third place","title_post":".","title_cn":"最便宜的「第三场所」。","intro":"Places worth knowing: cafés, food, bookshops and rooms I have been to and would send you to.","intro_cn":"值得发现的地方：我去过、并愿意推荐给你的咖啡馆、美食、书店与空间。","paragraphs":["A café is a room you can rent with the price of a cup. I go for the window, the noise, and the fact that nobody asks me what I am doing there.","Half of this city was probably drawn on the back of a receipt in one."],"paragraphs_cn":["咖啡馆是一杯咖啡的价钱就能租下的房间。我去，是为了窗边的位置、嘈杂的空气，以及没有人问我在那儿做什么。","这座城市的一半，可能都是在这样的地方、在收据背面画出来的。"],"list":[{"label":"coffee","num":"01"},{"label":"food","num":"02"},{"label":"books","num":"03"},{"label":"rooms","num":"04"}],"blocks":[{"type":"place","title":"Place one · to be filled","title_cn":"地点一 · 待补充","place_meta":"PLACEHOLDER · city & address","place_meta_cn":"占位 · 城市与地址","paragraphs":["PLACEHOLDER — to be filled: the name of a real place, its city, one line on why it is worth knowing, and a short personal note.","Per the exhibition standard: one main photo, the name, the city, a recommendation reason and a brief personal experience. No ratings, no review-site style."],"paragraphs_cn":["占位说明——待补充：一个真实地点的名称、城市、一句推荐理由和简短个人体验。","按展览规范：地点主图、名称、城市、一句推荐理由与简短个人体验。不做评分，不做点评网站式呈现。"],"media":[{"src":"./media/places-1.webp","alt":"Place placeholder","credit":"PLACEHOLDER · replace with a real photo"}]},{"type":"place","title":"Place two · to be filled","title_cn":"地点二 · 待补充","place_meta":"PLACEHOLDER · city & address","place_meta_cn":"占位 · 城市与地址","paragraphs":["PLACEHOLDER — to be filled: the second real place, with the same fields as above."],"paragraphs_cn":["占位说明——待补充：第二个真实地点，字段与上一处一致。"],"media":[{"src":"./media/places-2.webp","alt":"Place placeholder","credit":"PLACEHOLDER · replace with a real photo"}]},{"type":"place","title":"Place three · to be filled","title_cn":"地点三 · 待补充","place_meta":"PLACEHOLDER · city & address","place_meta_cn":"占位 · 城市与地址","paragraphs":["PLACEHOLDER — to be filled: the third real place. Two more slots are ready for a total of five."],"paragraphs_cn":["占位说明——待补充：第三个真实地点。另有两个空位，共可容纳五个。"],"media":[{"src":"./media/places-3.webp","alt":"Place placeholder","credit":"PLACEHOLDER · replace with a real photo"}]}]},"people":{"id":"people","number":"05","label":"ARCHIVE","label_cn":"个人收藏","title_pre":"The street is the ","title_em":"city","title_post":".","title_cn":"街道，才是城市。","intro":"Things worth keeping: selected photos, drawings, objects and old writings — kept here, not in a feed.","intro_cn":"值得留下的：精选的摄影、手绘、手工与旧文章——存在这里，而非信息流里。","paragraphs":["Everything interesting happens in the space between two buildings: the crossing, the wait, the accidental conversation. I would rather design that space than the buildings.","A city is not its roofs. It is the people who are slightly late."],"paragraphs_cn":["所有有趣的事都发生在两栋建筑之间：过街、等待、偶然的交谈。比起建筑，我更愿意设计那个空间。","城市不是它的屋顶。城市是那些略微迟到的人。"],"list":[{"label":"photography","num":"01"},{"label":"objects","num":"02"},{"label":"drawings","num":"03"},{"label":"notes","num":"04"}],"blocks":[{"type":"work","title":"Work one · to be filled","title_cn":"作品一 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: a selected piece with a short note (place, time, one line on why it is kept).","Per the exhibition standard: a piece may take a full screen with a short note; text is optional."],"paragraphs_cn":["占位说明——待补充：一件精选作品，附简短说明（地点、时间、留下的一句理由）。","按展览规范：单件作品可以占据整个画面，文字说明可选。"],"media":[{"src":"./media/archive-1.webp","alt":"Archive placeholder","credit":"PLACEHOLDER · replace with a real piece"}]},{"type":"work","title":"Work two · to be filled","title_cn":"作品二 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: the second selected piece."],"paragraphs_cn":["占位说明——待补充：第二件精选作品。"],"media":[{"src":"./media/archive-2.webp","alt":"Archive placeholder","credit":"PLACEHOLDER · replace with a real piece"}]},{"type":"work","title":"Work three · to be filled","title_cn":"作品三 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: the third selected piece. The room is ready for six to twelve works."],"paragraphs_cn":["占位说明——待补充：第三件精选作品。本馆可容纳六至十二件作品。"],"media":[{"src":"./media/archive-3.webp","alt":"Archive placeholder","credit":"PLACEHOLDER · replace with a real piece"}]}]},"writing":{"id":"writing","number":"06","label":"PROFILE","label_cn":"策展人档案","title_pre":"Notes that don't ","title_em":"know yet","title_post":".","title_cn":"尚未想清楚的笔记。","intro":"The curator's file: a short introduction, the path so far, open directions, and how to reach me.","intro_cn":"策展人档案：简短的介绍、走过的路、开放的方向，以及如何找到我。","paragraphs":["Half of what I make starts as a sentence I don't understand. The library is where I let it stay unfinished until it tells me what it is.","It is also the quietest room in the city. That is not a small thing."],"paragraphs_cn":["我做出的大部分东西，都始于一句我还没理解的句子。这间资料室，是我让它保持未完成、直到它告诉我自己是什么的地方。","它也是整座城市里最安静的房间。这不是小事。"],"list":[{"label":"introduction","num":"01"},{"label":"experience","num":"02"},{"label":"collaboration","num":"03"},{"label":"contact","num":"04"}],"blocks":[{"type":"profile","title":"Introduction","title_cn":"简介","paragraphs":["A person working between business development, coordination and content — who keeps a city of her own in this exhibition.","PLACEHOLDER — to be filled: a two-to-three line introduction in your own words. Replace with the real introduction in the CMS."],"paragraphs_cn":["一个在商务拓展、协调与内容之间工作的人——并在这场展览里，保留着属于自己的一座小城。","占位说明——待补充：两三行用你自己的话写的简介。请在后台替换为真实内容。"],"media":[]},{"type":"profile","title":"Experience","title_cn":"经历","paragraphs":["A short list of what comes before this exhibition: cross-border enterprise and architecture-studio business development, tendering and contract management, full-cycle recruitment and studio operations.","PLACEHOLDER — to be filled: the real chronology with years and roles. Replace with a real experience list in the CMS."],"paragraphs_cn":["这场展览之前的一段路：跨国企业与建筑事务所的商务拓展、招投标与合同管理、全周期招聘与事务所运营。","占位说明——待补充：真实年份与职位的时间线。请在后台替换为真实经历。"],"media":[]},{"type":"profile","title":"Collaboration & contact","title_cn":"合作与联系","paragraphs":["Open to collaboration in business development, project coordination, content and city-related work.","PLACEHOLDER — to be filled: the real contact channel (email or other). Replace with the real contact in the CMS."],"paragraphs_cn":["欢迎商务拓展、项目协调、内容与城市方向的合作。","占位说明——待补充：真实的联系方式。请在后台替换为真实信息。"],"media":[]}]}},"labels":{"work":{"id":"work","number":"01","label":"WORK","label_cn":"实践与作品"},"film":{"id":"film","number":"02","label":"STORIES","label_cn":"思想与创作"},"life":{"id":"life","number":"03","label":"CITY","label_cn":"城市观察"},"coffee":{"id":"coffee","number":"04","label":"PLACES","label_cn":"值得发现的地方"},"people":{"id":"people","number":"05","label":"ARCHIVE","label_cn":"个人收藏"},"writing":{"id":"writing","number":"06","label":"PROFILE","label_cn":"策展人档案"}},"hud":{"title":"A SMALL CITY","title_cn":"一座小城","subtitle":"an ongoing exhibition of a person","subtitle_cn":"一场持续生长的个人展览"},"walks":{"heading":"CURATED WALKS","heading_cn":"策展路线","routes":[{"name":"MEET THE PERSON","name_cn":"认识这个人","tag":"FIRST VISIT · 5–7 MIN","tag_cn":"初次参观 · 5–7 分钟","steps":"STORIES → WORK → CITY → PLACES → ARCHIVE","steps_cn":"思想与创作 → 实践与作品 → 城市观察 → 值得发现的地方 → 个人收藏"},{"name":"WORK & COLLABORATION","name_cn":"工作与协作","tag":"PROFESSIONAL · 3–5 MIN","tag_cn":"职业视角 · 3–5 分钟","steps":"WORK → STORIES → PROFILE","steps_cn":"实践与作品 → 思想与创作 → 策展人档案"},{"name":"A WALK THROUGH THE CITY","name_cn":"穿行城市","tag":"CITY & CULTURE · 3–5 MIN","tag_cn":"城市与文化 · 3–5 分钟","steps":"CITY → PLACES → ARCHIVE","steps_cn":"城市观察 → 值得发现的地方 → 个人收藏"}]}};
+
 const contentReady = Promise.all([
   Promise.all(
     PLACE_IDS.map(id =>
@@ -1374,7 +1687,12 @@ const contentReady = Promise.all([
           const el = document.querySelector(`.room[data-id="${id}"]`);
           if (el && d) renderRoom(el, d);
         })
-        .catch(err => console.error('Failed to load room content:', id, err))
+        .catch(() => {
+          /* fetch blocked (e.g. file://): fall back to embedded content */
+          const el = document.querySelector(`.room[data-id="${id}"]`);
+          const d = window.__EMBEDDED__ && window.__EMBEDDED__.rooms[id];
+          if (el && d) renderRoom(el, d);
+        })
     )
   ),
   Promise.all(
@@ -1382,17 +1700,26 @@ const contentReady = Promise.all([
       fetch(`content/labels/${id}.json`)
         .then(r => r.json())
         .then(applyLabel)
-        .catch(err => console.error('Failed to load label:', id, err))
+        .catch(() => {
+          const d = window.__EMBEDDED__ && window.__EMBEDDED__.labels[id];
+          if (d) applyLabel(d);
+        })
     )
   ),
   fetch(`content/hud.json`)
     .then(r => r.json())
     .then(applyHud)
-    .catch(err => console.error('Failed to load HUD content:', err)),
+    .catch(() => {
+      const d = window.__EMBEDDED__ && window.__EMBEDDED__.hud;
+      if (d) applyHud(d);
+    }),
   fetch(`content/walks.json`)
     .then(r => r.json())
     .then(applyWalks)
-    .catch(err => console.error('Failed to load walks content:', err))
+    .catch(() => {
+      const d = window.__EMBEDDED__ && window.__EMBEDDED__.walks;
+      if (d) applyWalks(d);
+    })
 ]);
 
 let started = false;

@@ -37,7 +37,7 @@
         "占位说明——待补充：一篇带真实照片和路线图的城市专题。请在后台替换为真实内容。"
       ],
       "media": [
-        { "src": "/media/city-1.webp", "alt": "City observation placeholder", "credit": "PLACEHOLDER · replace with a real street photo" }
+        { "src": "./media/city-1.webp", "alt": "City observation placeholder", "credit": "PLACEHOLDER · replace with a real street photo" }
       ]
     },
     {
@@ -53,7 +53,7 @@
         "占位说明——待补充：带真实照片的街区笔记。请在后台替换为真实内容。"
       ],
       "media": [
-        { "src": "/media/city-2.webp", "alt": "Neighbourhood placeholder", "credit": "PLACEHOLDER · replace with a real street photo" }
+        { "src": "./media/city-2.webp", "alt": "Neighbourhood placeholder", "credit": "PLACEHOLDER · replace with a real street photo" }
       ]
     }
   ]

@@ -1348,10 +1348,14 @@ function open(id, from){
   const far = Math.hypot(Math.max(sx, innerWidth - sx), Math.max(sy, innerHeight - sy)) * 1.25;
   animateClip(room, 0, far, 820, () => { room.style.clipPath = 'none'; busy = false; });
 }
-function close(){
+function close(keepWalk){
   if (!activeRoom) return;
   const room = activeRoom;
   if (room.dataset.id === 'film') stopFilm(room);
+  /* 结束当前策展路线仅限「回城」（点 BACK TO THE CITY）。
+     walk-nav 的 prev/next 换站也会走 close()，但路线必须继续——
+     它们的回调里已先把目标馆存进局部变量，这里 keepWalk=true 跳过 endWalk */
+  if (!keepWalk) endWalk();
   const m = /circle\(([\d.]+)px at ([\d.]+)px ([\d.]+)px\)/.exec(room.style.clipPath) || [];
   const from = parseFloat(m[1]) || 0, sx = parseFloat(m[2]) || innerWidth/2, sy = parseFloat(m[3]) || innerHeight/2;
   const far = Math.hypot(Math.max(sx, innerWidth - sx), Math.max(sy, innerHeight - sy)) * 1.25;
@@ -1529,9 +1533,15 @@ walkCloseEl.addEventListener('click', () => closeWalk());
 walkPanelEl.addEventListener('click', e => { if (e.target === walkPanelEl) closeWalk(); });
 
 function closeWalk(){
-  walkRoute = null; walkIdx = -1;
+  /* 只关面板，不清 walkRoute/walkIdx——路线点击处理器里 closeWalk() 在
+     walkTo() 之前执行，若在此清空状态，下一行 walkRoute.ids 直接 null 报错，
+     路线点击全废（初版遗留 bug，实测 panel 点击后 room.active 15s 不出现）。
+     路线状态的正确终点是 close()（回城）里的 endWalk()。 */
   walkPanelEl.classList.remove('open');
   walkPanelEl.setAttribute('aria-hidden','true');
+}
+function endWalk(){
+  walkRoute = null; walkIdx = -1;
 }
 
 walkRouteEls.forEach(btn => {
@@ -1560,14 +1570,16 @@ function injectRouteNav(room){
     prev.className = 'walk-prev';
     prev.style.cssText = 'background:none;border:0;color:var(--rmute);cursor:pointer;';
     prev.textContent = '← prev';
-    prev.addEventListener('click', () => { walkIdx--; close(); setTimeout(() => walkTo(walkRoute.ids[walkIdx], null), 350); });
+    /* close() 现在会 endWalk() 清路线状态，必须先取目标馆再 close */
+    prev.addEventListener('click', () => { const to = walkRoute.ids[walkIdx - 1]; walkIdx--; close(true); setTimeout(() => walkTo(to, null), 350); });
     nav.appendChild(prev);
   }
   if (walkIdx < walkRoute.ids.length - 1){
     const next = document.createElement('button');
+    next.className = 'walk-next';
     next.style.cssText = 'background:none;border:0;color:var(--accent);cursor:pointer;';
     next.textContent = 'next →';
-    next.addEventListener('click', () => { walkIdx++; close(); setTimeout(() => walkTo(walkRoute.ids[walkIdx], null), 350); });
+    next.addEventListener('click', () => { const to = walkRoute.ids[walkIdx + 1]; walkIdx++; close(true); setTimeout(() => walkTo(to, null), 350); });
     nav.appendChild(next);
   }
   foot.appendChild(nav);

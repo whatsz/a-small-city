@@ -95,8 +95,8 @@ collections:
             collapsed: true
             fields:
               - { label: "平台", name: "platform", widget: "select", options: ["bilibili"], default: "bilibili" }
-              - { label: "哔哩哔哩 BV 号", name: "bvid", widget: "string", hint: "留空则显示占位海报；填入 BV 号后自动嵌入播放器" }
-              - { label: "封面图", name: "poster", widget: "image", required: false }
+              - { label: "哔哩哔哩 BV 号", name: "bvid", widget: "string", required: false, hint: "如 BV1mSC2zqELn；留空时不显示虚假的播放按钮，点击播放时才加载播放器" }
+              - { label: "电影海报", name: "poster", widget: "image", required: false, hint: "使用影片真实封面；不上传测试占位图片" }
           - label: "配图"
             name: "media"
             widget: "list"

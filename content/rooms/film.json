@@ -3,60 +3,45 @@
   "number": "02",
   "label": "STORIES",
   "label_cn": "思想与创作",
-  "title_pre": "One film, ",
-  "title_em": "slowly",
+  "title_pre": "A film about ",
+  "title_em": "living here",
   "title_post": ".",
-  "title_cn": "一部电影，慢慢做。",
-  "intro": "The inner world: film, images and the thinking behind them. The work comes before the explanation.",
-  "intro_cn": "内在世界：影像、创作与背后的想法。作品先于说明出现。",
+  "title_cn": "关于在这里生活。",
+  "intro": "A personal film about finding a place for oneself in the city.",
+  "intro_cn": "一部关于在城市里寻找自身位置的个人影像。",
   "paragraphs": [
-    "I am trying to make a film about the distance between what a city looks like and what it feels like to live in one. It is going badly, and I keep going.",
-    "The dark room is here because a cinema is the only building in the city where sitting still is the point."
+    "The film began as a video self-portrait. Through the streets, spaces and people of Shenzhen, it became a record of moving from observation towards participation.",
+    "Completed during the 2026 Self-Portrait Workshop, Living Here is a personal film about a changing relationship with the city."
   ],
   "paragraphs_cn": [
-    "我正在做一部电影，关于一座城市看起来的样子，与生活在其中的感觉之间的距离。做得不顺，但我一直在做。",
-    "这个黑色房间之所以在这里，是因为电影院是整座城市里唯一一个「坐着不动」就是目的的建筑。"
+    "影片始于一次影像自画像的尝试。通过记录深圳的街道、空间和人，从远处观看，逐渐走进具体的场景与人群。",
+    "《在这里生活》完成于 2026 年自画像工作坊，记录一个人与城市关系逐渐变化的过程。"
   ],
-  "list": [
-    { "label": "a film in progress", "num": "01" },
-    { "label": "production notes", "num": "02" },
-    { "label": "light tests", "num": "03" },
-    { "label": "night shooting", "num": "04" }
-  ],
+  "list": [],
   "blocks": [
     {
       "type": "video",
-      "title": "Living Here · 《在这里生活》",
-      "title_cn": "《在这里生活》",
-      "paragraphs": [
-        "The first and central work of this room — a film about living in a city, made slowly and on purpose.",
-        "PLACEHOLDER — to be filled: the Bilibili video link (BV number). The 1.38 GB master is stored locally and is not uploaded to the repository; once the BV number is available, paste it into this field in the CMS and the player will embed automatically."
-      ],
-      "paragraphs_cn": [
-        "这个展馆的第一件、也是核心作品——一部关于在城市里生活的电影，慢慢做，有意为之。",
-        "占位说明——待补充：哔哩哔哩视频链接（BV 号）。1.38GB 原片不上传仓库；拿到 BV 号后在后台填入此字段，播放器会自动嵌入。"
-      ],
+      "title": "《在这里生活》Living Here",
+      "title_cn": "在这里生活",
+      "paragraphs": [],
+      "paragraphs_cn": [],
       "video": {
         "platform": "bilibili",
-        "bvid": "",
-        "poster": "./media/work-video-poster.webp"
+        "bvid": "BV1mSC2zqELn",
+        "poster": "./media/living-here-cover.jpg"
       }
     },
     {
       "type": "text",
-      "title": "Production notes",
-      "title_cn": "创作手记",
+      "title": "Behind the film",
+      "title_cn": "关于这部电影",
       "paragraphs": [
-        "Notes on how the film is being made: what the camera is looking for, what the light tests taught me, what the night shoots feel like.",
-        "PLACEHOLDER — to be filled: production notes in your own words. Replace with real notes in the CMS."
+        "The camera looks at everyday life in Shenzhen: its changing spaces and the people who inhabit them. What began as a self-portrait became a way to ask how we live here."
       ],
       "paragraphs_cn": [
-        "关于这部电影如何被制作下来的记录：镜头在寻找什么、试光教会了我什么、夜拍是什么感觉。",
-        "占位说明——待补充：你的创作手记。请在后台替换为真实内容。"
+        "镜头记录深圳的日常、变化中的空间和生活其中的人。从自画像出发，逐渐转向一个问题：我们如何在这里生活？"
       ],
-      "media": [
-        { "src": "./media/film-1.webp", "alt": "Still placeholder image", "credit": "PLACEHOLDER · replace with a real film still" }
-      ]
+      "media": []
     }
   ]
 }

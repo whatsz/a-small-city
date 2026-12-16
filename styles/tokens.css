@@ -1,0 +1,129 @@
+/* ============================================================
+   A Small City · Design Tokens  —  tokens.css
+   LEVEL 2 · Global Design System V1.0
+   ------------------------------------------------------------
+   本文件是**唯一允许出现字面数值的文件**。
+   其余 colors/typography/spacing/components.css 只能 var() 引用。
+   状态：尚未被 index.html 引用（见 GDS §9.2 接入路径）。
+   数值来源：2026-12-16 对 index.html 的实测（见 GDS 附录 A）。
+   以 CONFLICT-Cx 标注的条目在裁决前保持现状值。
+   ============================================================ */
+
+:root {
+  /* ---------- 字体 ---------- */
+  /* C1 已裁决 = B'（GDS §2.3）：衬线换 Cormorant + Noto Serif SC，字重一律 400（标题 300 实测过细，已弃用）；
+     标题类用 --font-serif，正文类用 --font-serif-cn，正文规则必须显式声明字体；
+     等宽保留为第三字族（"图纸注记"识别系统，永久不取消）。 */
+  --font-serif: "Cormorant Garamond","Noto Serif SC",Georgia,"Songti SC",serif;
+  --font-serif-cn: "Noto Serif SC","Songti SC","Cormorant Garamond",Georgia,serif;
+  --font-mono: "SF Mono","Menlo","IBM Plex Mono","Roboto Mono","Courier New",monospace;
+  --weight-light: 300;    /* 已弃用：Cormorant 在 300 下笔画过细，保留变量仅为兼容，不得用于标题 */
+  --weight-regular: 400;  /* 衬线正文 / 等宽标注 */
+  --weight-medium: 500;   /* 仅用于少量英文关键词斜体强调，禁止大面积粗体 */
+
+  /* ---------- 字号（DESKTOP / MOBILE 由 clamp 承担） ---------- */
+  --fs-display: clamp(38px, 4.9vw, 84px);        /* 1440→70.56px */
+  --fs-h1: clamp(34px, 4.6vw, 64px);
+  --fs-h2: clamp(30px, 3.6vw, 52px);             /* CONFLICT-C6：1440→51.8px，V1.0 上限 48 */
+  --fs-h3: clamp(20px, 2.1vw, 28px);
+  --fs-lead: clamp(16px, 1.5vw, 19px);
+  --fs-body: clamp(14px, 1.14vw, 16px);
+  --fs-body-serif: 17px;
+  --fs-small: clamp(12px, 1.07vw, 15.5px);
+  --fs-nav: clamp(10px, .78vw, 13.5px);          /* CONFLICT-C4：V1.0 建议 12–13px */
+  --fs-eyebrow: 10px;
+  --fs-caption: 11px;
+  --fs-micro: 9px;                               /* CONFLICT-C8：V1.0 未定义，现状在用 */
+
+  /* ---------- 行高 ---------- */
+  --lh-serif: 1.85;      /* 中文正文，符合 V1.0 1.75–1.9 */
+  --lh-body: 1.7;        /* 英文正文上限 */
+  --lh-tight: 1.1;       /* 大标题 */
+  --lh-none: normal;     /* 仅短标注可用；成段文字禁用 */
+
+  /* ---------- 字距 ---------- */
+  --ls-display: -.02em;  /* 大标题收紧 */
+  --ls-body: normal;
+  --ls-label: .2em;      /* 大写标注默认 */
+  --ls-wide: .24em;      /* 微标注加宽 */
+  --ls-tightcaps: .14em; /* 建筑标签类 */
+
+  /* ---------- 色彩 · 基础 ---------- */
+  --color-bg: #F3EDE2;                     /* CONFLICT-C2：V1.0 建议 #F3F0E8 */
+  --color-surface: #E9E4D9;
+  --color-paper: #F8F6F0;
+  --color-ink: #38352D;                    /* CONFLICT-C2：V1.0 建议 #292720 */
+  --color-ink-soft: rgba(56,53,45,.72);
+  --color-ink-mute: rgba(56,53,45,.46);
+  --color-ink-faint: rgba(56,53,45,.24);
+  --color-line: rgba(56,53,45,.16);
+  /* C2 已裁决 = B（GDS §4.3）：两档 + 双层，不假装一个色通吃。
+     action 层 = 交互反馈，全站唯一（深底馆用 -dark 档）；
+     room 层 = 叙事语气装饰，每馆一值（见下方六馆色温）。 */
+  --accent-action: #B1502F;                /* 浅底馆交互反馈（hover/focus/选中），六馆浅底 3.43–4.59:1 全过 AA */
+  --accent-action-dark: #D5A35E;          /* 深底馆（STORIES #161613）交互反馈，4.81:1，沿用 FILM 现值 */
+  --accent-action-soft: rgba(177,80,47,.16);
+  --accent-room: var(--room-profile-accent); /* 默认值；各馆在其主题块内覆盖（装饰强调专用，禁止用于交互） */
+  --color-dark: #191815;
+  --color-dark-text: #F0ECE4;
+
+  /* ---------- 文字透明度阶梯（只允许三档） ---------- */
+  --alpha-body: .72;
+  --alpha-mute: .44;
+  --alpha-line: .15;
+
+  /* ---------- 六馆色温（每馆一套，必须登记在 GDS §4.4） ---------- */
+  --room-work-bg: #D6D2CA;   --room-work-ink: #181A17;   --room-work-accent: #61725A;
+  --room-film-bg: #161613;   --room-film-ink: #EFE9DA;   --room-film-accent: #D5A35E;
+  --room-city-bg: #E6DFCA;   --room-city-ink: #1D211A;   --room-city-accent: #6D7D55;
+  --room-places-bg: #E9D9BC; --room-places-ink: #241D12; --room-places-accent: #A9743A;
+  --room-archive-bg: #D4D2CE;--room-archive-ink: #1D1B16;--room-archive-accent: #7A7468;
+  --room-profile-bg: #F5F1E8;--room-profile-ink: #1E1B14;--room-profile-accent: #A67C3D;
+
+  /* ---------- 间距梯级（新页面唯一可用值） ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 128px;
+
+  /* ---------- 版心 ---------- */
+  --max-content: 1440px;
+  /* C3 已裁决 = B（GDS §5.3）：边距双档。
+     归属：HOME / STORIES → --gutter-stage；
+           WORK / CITY / PLACES / ARCHIVE / PROFILE → --gutter-editorial。 */
+  --gutter-stage: clamp(20px, 3.0vw, 48px);        /* 场景/满幅型页面，实测 HOME 44px */
+  --gutter-editorial: clamp(24px, 11.1vw, 160px);  /* 编辑排版型页面，实测 PROFILE 160px */
+  --measure-narrow: 26ch;
+  --measure-text: 50ch;
+  --measure-wide: 60ch;
+
+  /* ---------- 圆角 ---------- */
+  --radius-none: 0;       /* 默认：图片与区块一律直角 */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-round: 50%;    /* 仅用于圆点/圆标 */
+
+  /* ---------- 动效 ---------- */
+  --ease: cubic-bezier(.22,.8,.24,1);
+  --dur-fast: 220ms;
+  --dur-base: 420ms;
+  --dur-slow: 760ms;
+
+  /* ---------- 层级 ----------
+     现状实际用值：0,1,2,3,4,20,22,30,35,60（共 10 个，无命名、无秩序）。
+     TODO(Z1)：本次不强行归一（改 z-index 会出现遮挡回归），
+     新页面只允许用下列五个语义层，存量在改版时对齐。 */
+  --z-stage: 0;
+  --z-plates: 2;
+  --z-hud: 20;
+  --z-rooms: 30;
+  --z-overlay: 60;
+}
+
+/* 断点（供查询，不可作为变量用于 @media）：
+   --bp-lg: 1100px  --bp-md: 860px  --bp-sm: 760px
+   现状另有 900 / 700 两个写法，归入相邻档后逐步淘汰。 */

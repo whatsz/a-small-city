@@ -8,6 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe6d9'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%232c2520'/%3E%3Cpath d='M10 27c0-5 2.7-8 6-8s6 3 6 8z' fill='%23a84f38'/%3E%3C/svg%3E">
 <title>A Small City — Tang Ming</title>
 <meta name="description" content="A small city — a digital exhibition. Six spaces: WORK, STORIES, CITY, PLACES, ARCHIVE, PROFILE.">
+<link rel="stylesheet" href="./fonts/fonts.css">
 <style>
   :root{
     --paper:#F3EDE2;
@@ -20,6 +21,9 @@
     --accent-soft:rgba(177,80,47,.16);
     --ease:cubic-bezier(.22,.8,.24,1);
     --hud:clamp(10px,.78vw,13.5px);
+    /* C1 裁决 = B'（GDS §2.3）：衬线换 Cormorant Garamond + Noto Serif SC */
+    --font-serif:"Cormorant Garamond","Noto Serif SC",Georgia,"Songti SC",serif;
+    --font-serif-cn:"Noto Serif SC","Songti SC","Cormorant Garamond",Georgia,serif;
   }
   *{box-sizing:border-box}
   html,body{height:100%;margin:0}
@@ -114,7 +118,7 @@
   .hud--tl .l3{color:var(--muted);letter-spacing:.22em}
   .hud--tr{top:clamp(16px,3.2vw,38px);right:clamp(18px,3.4vw,44px);text-align:right;color:var(--ink-soft)}
   .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:.18em;margin:0 .55em;opacity:.5}
-  .hud-cn{font-style:normal;font-size:.82em;color:var(--muted);letter-spacing:.18em;margin-left:.6em;text-transform:none}
+  .hud-cn{font-style:normal;font-size:1em;color:var(--muted);letter-spacing:.18em;margin-left:.6em;text-transform:none}
   #hud-subtitle{text-transform:none;letter-spacing:.18em}
 
   /* take a walk */
@@ -209,12 +213,12 @@
   }
   .walk-route:last-child{border-bottom:0}
   .walk-route:hover{padding-left:8px;color:var(--accent)}
-  .walk-route b{display:block;font-family:"Iowan Old Style","Baskerville",Georgia,serif;font-size:17px;font-weight:400;color:var(--ink);margin-bottom:4px}
-  .walk-route .rt-cn{display:block;font-style:normal;font-family:"Iowan Old Style","Baskerville",Georgia,serif;font-size:13px;color:var(--muted);margin:-2px 0 8px}
+  .walk-route b{display:block;font-family:var(--font-serif);font-size:18.7px;font-weight:400;color:var(--ink);margin-bottom:4px}
+  .walk-route .rt-cn{display:block;font-style:normal;font-family:var(--font-serif);font-size:14.3px;color:var(--muted);margin:-2px 0 8px}
   .walk-route .rt-tag{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
   .walk-route .rt-tag-cn{display:block;font-style:normal;text-transform:none;font-size:9px;letter-spacing:.12em;color:var(--muted);opacity:.75;margin:-2px 0 6px}
-  .walk-route p{font-size:12px;color:var(--muted);margin:6px 0 0;font-family:"Iowan Old Style",Georgia,serif}
-  .walk-route .rt-steps-cn{display:block;font-style:normal;font-size:11px;color:var(--muted);opacity:.7;margin:4px 0 0;font-family:"Iowan Old Style",Georgia,serif}
+  .walk-route p{font-size:13.2px;color:var(--muted);margin:6px 0 0;font-family:var(--font-serif-cn)}
+  .walk-route .rt-steps-cn{display:block;font-style:normal;font-size:12.1px;color:var(--muted);opacity:.7;margin:4px 0 0;font-family:var(--font-serif-cn)}
 
   /* ----------------------------------------------------------------- index */
   #index{
@@ -237,7 +241,7 @@
     transition:background .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);
   }
   #index .ix .en{order:2}
-  #index .ix .cn{order:3;font-size:.82em;color:var(--muted);letter-spacing:.18em}
+  #index .ix .cn{order:3;font-size:1em;color:var(--muted);letter-spacing:.18em}
   #index .ix b{order:1}
   #index .ix i{order:4}
   #index .ix:hover,#index .ix.hov{color:var(--ink)}
@@ -340,10 +344,10 @@
   .work-hero{max-width:62ch;padding-top:clamp(4px,2vh,20px)}
   .work-hero-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(20px,3.4vh,36px)}
   .work-hero-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
-  .work-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(38px,5.6vw,84px);line-height:1.02;letter-spacing:-.024em;margin:0 0 clamp(16px,3vh,28px);max-width:16ch}
+  .work-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(41.8px,6.16vw,92.4px);line-height:1.02;letter-spacing:-.024em;margin:0 0 clamp(16px,3vh,28px);max-width:16ch}
   .work-title em{font-style:italic;color:var(--raccent)}
   .work-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em;text-transform:none;font-style:normal}
-  .work-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:var(--rbody);max-width:52ch;margin:0 0 clamp(16px,3vh,28px)}
+  .work-lede{font-family:var(--font-serif-cn);font-size:clamp(16.5px,1.32vw,18.7px);line-height:1.6;color:var(--rbody);max-width:52ch;margin:0 0 clamp(16px,3vh,28px)}
   .work-lede .cn{display:block;font-size:.86em;color:var(--rmute);line-height:1.62;margin-top:.5em}
   .tagrow{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:14px}
   .work-hero .tagrow span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
@@ -351,14 +355,14 @@
   .work-hero .tagrow span:last-child::after{content:""}
   .work-story{margin-top:clamp(56px,9vh,96px)}
   .work-story-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--rline);padding-top:14px}
-  .work-story-head h2{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(24px,3vw,40px);line-height:1.1;letter-spacing:-.015em;max-width:26ch;margin:0}
+  .work-story-head h2{font-family:var(--font-serif);font-weight:400;font-size:clamp(26.4px,3.3vw,44px);line-height:1.1;letter-spacing:-.015em;max-width:26ch;margin:0}
   .work-story-head h2 .cn{display:block;font-size:.42em;letter-spacing:.1em;color:var(--rmute);margin-top:.5em}
   .work-story-meta{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
   .work-story-media{margin-top:clamp(18px,3vh,30px);display:grid;gap:clamp(14px,2.4vw,28px);grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
   .work-img img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
   .work-img figcaption{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--rmute);margin-top:6px}
   .work-story-body{max-width:58ch;margin-top:clamp(16px,2.6vh,26px)}
-  .work-story-body p{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.12vw,16px);line-height:1.72;color:var(--rbody);margin:0}
+  .work-story-body p{font-family:var(--font-serif-cn);font-size:clamp(15.4px,1.23vw,17.6px);line-height:1.72;color:var(--rbody);margin:0}
   .work-story-body p + p{margin-top:1em}
   .work-story-body .cn{display:block;font-size:.86em;color:var(--rmute);line-height:1.6;margin-top:.4em}
 
@@ -424,7 +428,7 @@
   .zoom-piece{flex:0 1 auto;min-width:0;max-width:min(58vw,900px);display:flex;align-items:center;justify-content:center;cursor:default}
   .zoom-art{display:block;max-width:100%;max-height:min(62vh,600px);width:auto;height:auto;box-shadow:0 34px 90px rgba(0,0,0,.7),0 0 0 1px rgba(239,233,218,.08)}
   .zoom-label{flex:0 1 320px;min-width:0;max-width:32ch;display:flex;flex-direction:column;align-items:flex-start;gap:16px;cursor:default;color:#efe9da}
-  .zoom-label h1{margin:0;font-family:"Iowan Old Style","Baskerville","Songti SC",Georgia,serif;font-weight:400;font-size:clamp(22px,2.4vw,32px);letter-spacing:.02em}
+  .zoom-label h1{margin:0;font-family:var(--font-serif);font-weight:400;font-size:clamp(24.2px,2.64vw,35.2px);letter-spacing:.02em}
   .zoom-label h1 .en{display:block;font-size:.46em;letter-spacing:.24em;text-transform:uppercase;color:rgba(239,233,218,.55);margin-top:10px}
   .zoom-label .zoom-info{margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,233,218,.55);line-height:1.9}
   .zoom-label .zoom-info .cn{display:block;letter-spacing:.16em;text-transform:none}
@@ -454,12 +458,12 @@
   .cinema-screen.is-playing .cinema-meta{visibility:hidden}
   .cinema-credits,.cinema-wall{max-width:780px;margin:0 auto;padding:clamp(60px,12vh,130px) clamp(22px,5vw,70px)}
   .cinema-credits{text-align:left}
-  .cinema-credits h2{font-family:"Iowan Old Style","Baskerville","Songti SC",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,54px);margin:0 0 1.2em}
+  .cinema-credits h2{font-family:var(--font-serif);font-weight:400;font-size:clamp(33px,4.4vw,59.4px);margin:0 0 1.2em}
   .cinema-credits h2 em{font-style:italic;color:var(--raccent)}
   .cinema-credits h2 .cn{display:block;font-size:.38em;color:var(--rmute);margin-top:.6em}
-  .cine-lede{font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:var(--rbody);margin-bottom:3em}
+  .cine-lede{font-family:var(--font-mono);font-style:italic;font-size:clamp(15px,1.2vw,17px);line-height:1.65;color:var(--rbody);margin-bottom:3em}
   .cine-lede .cn,.credits-roll .cn,.cine-paras .cn{display:block;color:var(--rmute);margin-top:.5em}
-  .credits-roll p,.cine-paras p{font-size:clamp(15px,1.2vw,17px);line-height:1.85;color:var(--rbody);margin:0}
+  .credits-roll p,.cine-paras p{font-family:var(--font-mono);font-size:clamp(15px,1.2vw,17px);line-height:1.85;color:var(--rbody);margin:0}
   .credits-roll p + p{margin-top:1.6em}
   .cine-crew{list-style:none;margin:4em 0 0;padding:20px 0 0;border-top:1px solid var(--rline)}
   .cine-crew li{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--rline);color:var(--rmute);font-size:10px;letter-spacing:.15em}
@@ -509,10 +513,10 @@
   .city-head{max-width:60ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(24px,4vh,44px)}
   .city-head-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(18px,3vh,32px)}
   .city-head-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
-  .city-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:18ch}
+  .city-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(37.4px,5.06vw,70.4px);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:18ch}
   .city-title em{font-style:italic;color:var(--raccent)}
   .city-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
-  .city-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.14vw,16px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
+  .city-lede{font-family:var(--font-serif-cn);font-size:clamp(15.4px,1.25vw,17.6px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
   .city-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
   .city-head .tagrow span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--raccent)}
   .city-head .tagrow span::after{content:"·";margin:0 12px;color:var(--rline)}
@@ -526,10 +530,10 @@
   .city-stop{display:flex;gap:clamp(14px,2vw,24px)}
   .city-pin{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--raccent);color:#fff;font-family:"SF Mono","Menlo",monospace;font-size:13px}
   .city-stop-body{min-width:0}
-  .city-stop-body h2{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(21px,2.6vw,32px);line-height:1.12;letter-spacing:-.015em;max-width:20ch;margin:0 0 10px}
+  .city-stop-body h2{font-family:var(--font-serif);font-weight:400;font-size:clamp(23.1px,2.86vw,35.2px);line-height:1.12;letter-spacing:-.015em;max-width:20ch;margin:0 0 10px}
   .city-stop-body h2 .cn{display:block;font-size:.42em;letter-spacing:.12em;color:var(--rmute);margin-top:.5em}
   .city-where{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--raccent);margin-bottom:14px}
-  .city-stop-paras p{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.1vw,16px);line-height:1.7;color:var(--rbody);margin:0;max-width:48ch}
+  .city-stop-paras p{font-family:var(--font-serif-cn);font-size:clamp(15.4px,1.21vw,17.6px);line-height:1.7;color:var(--rbody);margin:0;max-width:48ch}
   .city-stop-paras .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.4em}
   .city-stop-media{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px}
   .city-img img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
@@ -539,10 +543,10 @@
   .place-open{max-width:66ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(28px,5vh,52px)}
   .place-open-masthead{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;border-bottom:1px solid var(--rline);padding-bottom:10px;margin-bottom:clamp(20px,3.4vh,36px)}
   .place-open-masthead span:first-of-type{color:var(--raccent)}
-  .place-open-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:16ch}
+  .place-open-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(33px,4.4vw,63.8px);line-height:1.02;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:16ch}
   .place-open-title em{font-style:italic;color:var(--raccent)}
   .place-open-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
-  .place-open-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.14vw,16px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
+  .place-open-lede{font-family:var(--font-serif-cn);font-size:clamp(15.4px,1.25vw,17.6px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
   .place-open-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
   .place-open .tagrow span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
   .place-open .tagrow span::after{content:"·";margin:0 12px;color:var(--rline)}
@@ -553,12 +557,12 @@
   .place-left > *{min-width:0}
   .place-left .place-insets{align-self:flex-start}
   .place-issue{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--raccent)}
-  .place-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,52px);line-height:1.04;letter-spacing:-.02em;max-width:12ch;margin:0}
+  .place-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(30.8px,3.96vw,57.2px);line-height:1.04;letter-spacing:-.02em;max-width:12ch;margin:0}
   .place-title .cn{display:block;font-size:.38em;letter-spacing:.16em;color:var(--rmute);margin-top:.7em}
   .place-insets{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:6px;max-width:100%}
   .place-inset{flex:0 0 auto;max-width:100%;margin:0}
   .place-inset img{width:clamp(88px,9vw,132px);aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block;max-width:100%}
-  .place-paras p{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.1vw,16px);line-height:1.7;color:var(--rbody);margin:0;max-width:44ch}
+  .place-paras p{font-family:var(--font-serif-cn);font-size:clamp(15.4px,1.21vw,17.6px);line-height:1.7;color:var(--rbody);margin:0;max-width:44ch}
   .place-paras .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.4em}
   .place-hero{position:relative;min-height:340px}
   .place-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -568,21 +572,21 @@
   .arch-wall{max-width:60ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(32px,5vh,56px)}
   .arch-wall-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(18px,3vh,32px)}
   .arch-wall-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
-  .arch-wall-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:18ch}
+  .arch-wall-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(37.4px,5.06vw,70.4px);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:18ch}
   .arch-wall-title em{font-style:italic;color:var(--raccent)}
   .arch-wall-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
-  .arch-wall-lede{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(14px,1.14vw,16px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
+  .arch-wall-lede{font-family:var(--font-serif-cn);font-size:clamp(15.4px,1.25vw,17.6px);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
   .arch-wall-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
   .arch-series{margin-top:clamp(44px,8vh,84px)}
   .arch-index{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--rline);padding-top:14px}
   .arch-no{font-family:"SF Mono","Menlo",monospace;font-size:11px;color:var(--rmute);letter-spacing:.2em}
-  .arch-index h2{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(16px,1.9vw,22px);max-width:26ch;margin:0}
+  .arch-index h2{font-family:var(--font-serif);font-weight:400;font-size:clamp(17.6px,2.09vw,24.2px);max-width:26ch;margin:0}
   .arch-index h2 .cn{display:block;font-size:.6em;letter-spacing:.12em;color:var(--rmute);margin-top:.3em}
   .arch-count{margin-left:auto;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
   .arch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:clamp(10px,1.6vw,18px);margin-top:clamp(16px,2.6vh,26px)}
   .arch-img img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;filter:grayscale(1) contrast(1.04)}
   .arch-img figcaption{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--rmute);margin-top:6px}
-  .arch-note{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:13px;line-height:1.7;color:var(--rbody);max-width:44ch;margin:14px 0 0}
+  .arch-note{font-family:var(--font-serif-cn);font-size:14.3px;line-height:1.7;color:var(--rbody);max-width:44ch;margin:14px 0 0}
 
   /* ---------- 06 PROFILE（V4 编辑式档案页）---------- */
   .room[data-id="writing"] .inner{width:min(1120px,100%)}
@@ -618,11 +622,11 @@
   .pf-rule{border:none;border-top:1px solid var(--rline);margin:0;width:100%}
   .pf-intro{display:grid;grid-template-columns:minmax(0,.52fr) minmax(0,.48fr);gap:clamp(28px,4.6vw,66px);align-items:stretch;padding:0}
   .pf-intro-text{padding-top:0;display:flex;flex-direction:column}
-  .pf-intro-para{font-family:"Songti SC","PingFang SC","Hiragino Sans GB","Iowan Old Style",Georgia,serif;font-size:clamp(13px,1.27vw,18px);line-height:1.5;color:var(--rbody);margin:0 0 1.55em}
+  .pf-intro-para{font-family:var(--font-serif-cn);font-size:clamp(14.3px,1.4vw,19.8px);line-height:1.5;color:var(--rbody);margin:0 0 1.55em}
   .pf-intro-para:first-of-type{font-weight:400;color:var(--rbody);margin-top:auto}
-  .pf-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(34px,4.9vw,72px);line-height:1.1;letter-spacing:-.015em;margin:0;color:var(--rink);max-width:6.6em}
+  .pf-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(37.4px,5.39vw,79.2px);line-height:1.1;letter-spacing:-.015em;margin:0;color:var(--rink);max-width:6.6em}
   .pf-title em{font-style:italic;color:var(--raccent)}
-  .pf-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rbody);margin-top:1.4em;font-family:"Songti SC","PingFang SC","Hiragino Sans GB",serif}
+  .pf-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rbody);margin-top:1.4em;font-family:var(--font-serif-cn)}
   .pf-intro-rule{border:none;border-top:1px solid var(--rline);margin:clamp(22px,2.9vw,42px) 0 clamp(24px,3.8vw,56px);width:min(300px,64%)}
   .pf-portrait{margin:0;align-self:stretch;min-height:0}
   /* height:100% 让照片填满右栏高度：只按比例设宽高的话，文字列比照片高时照片下方会空出一块。
@@ -635,16 +639,16 @@
      列宽下限 240px 自适应列数；最后一行不满时居中。 */
   .pf-approach{padding:clamp(40px,4.7vw,68px) 0 clamp(34px,3.7vw,54px)}
   .pf-sec-head{margin-bottom:clamp(28px,3.3vw,48px)}
-  .pf-sec-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(24px,2.9vw,42px);line-height:1.12;letter-spacing:-.015em;margin:0}
+  .pf-sec-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(26.4px,3.19vw,46.2px);line-height:1.12;letter-spacing:-.015em;margin:0}
   .pf-sec-title em{font-style:italic;color:var(--rink)}
   .pf-sec-title .cn{display:none}
-  .pf-sec-sub{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-style:italic;font-size:clamp(13px,1.37vw,20px);color:var(--rbody);margin:clamp(4px,.5vw,8px) 0 0}
+  .pf-sec-sub{font-family:var(--font-serif);font-style:italic;font-size:clamp(14.3px,1.51vw,22px);color:var(--rbody);margin:clamp(4px,.5vw,8px) 0 0}
   .pf-ap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 clamp(44px,5vw,72px);justify-content:center}
   .pf-ap-item{position:relative;padding:clamp(4px,.4vw,6px) 0 0;min-width:0}
   .pf-ap-item + .pf-ap-item::before{content:"";position:absolute;left:calc(clamp(44px,5vw,72px) / -2);top:0;bottom:0;width:1px;background:var(--rline)}
-  .pf-ap-num{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-size:clamp(26px,2.5vw,36px);font-weight:400;color:var(--raccent);line-height:1;display:block;margin-bottom:10px}
-  .pf-ap-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(17px,1.46vw,21px);line-height:1.25;margin:0 0 10px}
-  .pf-ap-desc{font-size:clamp(12px,1.07vw,15.5px);line-height:1.65;color:var(--rbody);margin:0 0 clamp(18px,2vw,30px);white-space:pre-line}
+  .pf-ap-num{font-family:var(--font-serif);font-size:clamp(28.6px,2.75vw,39.6px);font-weight:400;color:var(--raccent);line-height:1;display:block;margin-bottom:10px}
+  .pf-ap-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(18.7px,1.61vw,23.1px);line-height:1.25;margin:0 0 10px}
+  .pf-ap-desc{font-family:var(--font-serif-cn);font-size:clamp(12px,1.07vw,15.5px);line-height:1.65;color:var(--rbody);margin:0 0 clamp(18px,2vw,30px);white-space:pre-line}
   .pf-ap-link{background:none;border:0;padding:0;cursor:pointer;text-decoration:none;font-family:"SF Mono","Menlo","IBM Plex Mono","Roboto Mono","Courier New",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rink);display:inline-flex;align-items:baseline;gap:10px;border-bottom:1px solid transparent}
   .pf-ap-link i{font-style:normal;color:var(--raccent)}
   .pf-ap-link:hover,.pf-ap-link:focus-visible{border-bottom-color:var(--raccent);outline:none}
@@ -659,20 +663,20 @@
   .pf-tl-stem{stroke:var(--raccent);stroke-opacity:.55;stroke-width:1}
   .pf-tl-node{fill:var(--rbg);stroke:var(--raccent);stroke-width:1.5}
   .pf-tl-node--special{fill:var(--raccent)}
-  .pf-tl-card{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;text-align:left;padding:0 4px;height:100%;display:flex;flex-direction:column;justify-content:flex-start}
+  .pf-tl-card{font-family:var(--font-serif-cn);text-align:left;padding:0 4px;height:100%;display:flex;flex-direction:column;justify-content:flex-start}
   .pf-tl-item--up .pf-tl-card{justify-content:flex-end}
   .pf-tl-time{font-family:"SF Mono","Menlo","IBM Plex Mono","Roboto Mono","Courier New",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--raccent);display:block;margin-bottom:4px}
-  .pf-tl-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:500;font-size:14px;color:var(--rink);margin:0 0 4px}
+  .pf-tl-title{font-family:var(--font-serif);font-weight:400;font-size:15.4px;color:var(--rink);margin:0 0 4px}
   .pf-tl-title .pf-tl-cat{font-style:normal;font-size:11px;color:var(--rmute);margin-left:6px}
-  .pf-tl-desc{font-size:12px;line-height:1.6;color:var(--rmute);margin:0}
+  .pf-tl-desc{font-family:var(--font-serif-cn);font-size:12px;line-height:1.6;color:var(--rmute);margin:0}
   .pf-tl-vertical{display:none}
 
   /* FOOTER：currently open to。左标题，右链接以竖线分隔（参考图页脚）。 */
   .pf-cta{padding:clamp(34px,3.6vw,52px) 0 clamp(44px,7vw,100px)}
   .pf-cta-row{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,64px);flex-wrap:nowrap}
   .pf-cta-left{flex:0 0 auto}
-  .pf-cta-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(20px,1.76vw,26px);line-height:1.25;margin:0 0 6px}
-  .pf-cta-cn{font-size:clamp(12px,1.07vw,15.5px);line-height:1.5;color:var(--rbody);margin:0}
+  .pf-cta-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(22px,1.94vw,28.6px);line-height:1.25;margin:0 0 6px}
+  .pf-cta-cn{font-family:var(--font-serif-cn);font-size:clamp(12px,1.07vw,15.5px);line-height:1.5;color:var(--rbody);margin:0}
   .pf-cta-links{display:flex;flex-wrap:nowrap;align-items:center;gap:0;flex:1 1 auto}
   .pf-cta-link{background:none;border:none;font-family:"SF Mono","Menlo","IBM Plex Mono","Roboto Mono","Courier New",monospace;font-size:clamp(9px,.98vw,14px);letter-spacing:.18em;text-transform:uppercase;color:var(--rink);cursor:pointer;text-decoration:none;display:inline-flex;gap:clamp(8px,1.4vw,22px);align-items:center;padding:clamp(12px,2vw,28px) clamp(10px,2vw,32px);border-bottom:1px solid transparent;border-left:1px solid var(--rline);white-space:nowrap;flex:1 1 0;justify-content:center}
   .pf-cta-link:first-child{border-left:1px solid var(--rline)}

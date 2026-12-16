@@ -1,0 +1,43 @@
+/* ============================================================
+   spacing.css — 间距与版心（只允许 var()，禁止字面数值）
+   LEVEL 2 · Global Design System V1.0
+   尚未被 index.html 引用。
+   执行纪律：新页面必须用 --space-* 梯级；存量页面不批量替换，
+            改版时按 GDS §5.4 的映射表逐处对齐。
+   ============================================================ */
+
+/* ---------- 版心 ---------- */
+.layout-wide {
+  max-width: var(--max-content);
+  margin-inline: auto;
+  padding-inline: var(--gutter-wide);
+}
+.layout-editorial {
+  max-width: var(--max-content);
+  margin-inline: auto;
+  padding-inline: var(--gutter-editorial);
+}
+.measure-text  { max-width: var(--measure-text); }
+.measure-wide  { max-width: var(--measure-wide); }
+.measure-narrow{ max-width: var(--measure-narrow); }
+
+/* ---------- 垂直节奏 ---------- */
+.stack > * + * { margin-top: var(--space-3); }
+.stack-lg > * + * { margin-top: var(--space-5); }
+.stack-xl > * + * { margin-top: var(--space-7); }
+
+.section-block { padding-block: var(--space-7); }
+.section-block-lg { padding-block: var(--space-8); }
+
+/* ---------- 分隔（细线是唯一分隔手段） ---------- */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--border-hairline);
+  margin: 0;
+}
+
+/* ---------- 禁止 ----------
+   - 新代码不得出现 5/6/10/12/14/18/20/22/26/28px 这类手调间距。
+   - 不得用边框 + 阴影做分隔；一律用 .rule。
+   - 不得引入卡片式容器（背景块 + 圆角 + 投影）。
+*/

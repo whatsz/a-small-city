@@ -1,0 +1,54 @@
+/* ============================================================
+   colors.css — 语义色层（只允许 var()，禁止字面数值）
+   LEVEL 2 · Global Design System V1.0
+   尚未被 index.html 引用。
+   ============================================================ */
+
+/* ---------- 默认（城市 / 首页语境） ---------- */
+:root {
+  --surface-page: var(--color-bg);
+  --surface-raised: var(--color-surface);
+  --surface-paper: var(--color-paper);
+
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-soft);
+  --text-muted: var(--color-ink-mute);
+  --text-faint: var(--color-ink-faint);
+
+  --border-hairline: var(--color-line);
+  --accent: var(--color-accent-city);
+  --accent-soft: var(--color-accent-city-soft);
+}
+
+/* ---------- 编辑出版物语境（PROFILE / WORK / PLACES / ARCHIVE） ---------- */
+.theme-editorial {
+  --accent: var(--color-accent-editorial);
+}
+
+/* ---------- 六馆色温层 ----------
+   建筑 data-id 仍是旧名（coffee/film/life/people/writing），
+   标签已是新名（PLACES/STORIES/CITY/ARCHIVE/PROFILE）。
+   见 GDS §4.4 与 page-specs 的映射表，改名前请勿自行更名。 */
+.room[data-id="work"]    { --room-bg: var(--room-work-bg);    --room-ink: var(--room-work-ink);    --room-accent: var(--room-work-accent); }
+.room[data-id="film"]    { --room-bg: var(--room-film-bg);    --room-ink: var(--room-film-ink);    --room-accent: var(--room-film-accent); }
+.room[data-id="life"]    { --room-bg: var(--room-city-bg);    --room-ink: var(--room-city-ink);    --room-accent: var(--room-city-accent); }
+.room[data-id="coffee"]  { --room-bg: var(--room-places-bg);  --room-ink: var(--room-places-ink);  --room-accent: var(--room-places-accent); }
+.room[data-id="people"]  { --room-bg: var(--room-archive-bg); --room-ink: var(--room-archive-ink); --room-accent: var(--room-archive-accent); }
+.room[data-id="writing"] { --room-bg: var(--room-profile-bg); --room-ink: var(--room-profile-ink); --room-accent: var(--room-profile-accent); }
+
+.room {
+  --surface-page: var(--room-bg);
+  --text-primary: var(--room-ink);
+  --text-secondary: color-mix(in srgb, var(--room-ink) 72%, transparent);
+  --text-muted: color-mix(in srgb, var(--room-ink) 44%, transparent);
+  --text-faint: color-mix(in srgb, var(--room-ink) 24%, transparent);
+  --border-hairline: color-mix(in srgb, var(--room-ink) 15%, transparent);
+  --accent: var(--room-accent);
+}
+
+/* STORIES 深色体系：只换色，不换字体与交互（LEVEL 1 §06） */
+.room.dark {
+  --surface-page: var(--room-film-bg);
+  --surface-raised: color-mix(in srgb, var(--room-film-bg) 88%, #fff);
+  --text-primary: var(--room-film-ink);
+}

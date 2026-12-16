@@ -12,3 +12,6 @@ package-lock.json
 
 # brief 内嵌参考图（1.9MB，站点不引用，保持仓库精简）
 media/brief/
+
+# 对话预览缓存（WorkBuddy 自动生成，非项目文件）
+*.miora

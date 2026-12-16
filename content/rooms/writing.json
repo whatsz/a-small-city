@@ -3,68 +3,142 @@
   "number": "06",
   "label": "PROFILE",
   "label_cn": "策展人档案",
-  "title_pre": "Notes that don't ",
-  "title_em": "know yet",
-  "title_post": ".",
-  "title_cn": "尚未想清楚的笔记。",
-  "intro": "The curator's file: a short introduction, the path so far, open directions, and how to reach me.",
-  "intro_cn": "策展人档案：简短的介绍、走过的路、开放的方向，以及如何找到我。",
-  "paragraphs": [
-    "Half of what I make starts as a sentence I don't understand. The library is where I let it stay unfinished until it tells me what it is.",
-    "It is also the quietest room in the city. That is not a small thing."
-  ],
-  "paragraphs_cn": [
-    "我做出的大部分东西，都始于一句我还没理解的句子。这间资料室，是我让它保持未完成、直到它告诉我自己是什么的地方。",
-    "它也是整座城市里最安静的房间。这不是小事。"
-  ],
+  "_说明": "PROFILE 页全部内容在此编辑。改文字直接改对应字段；approach.items 数组增删条目；background.milestones 数组增删节点（order 控制顺序）。照片换 media/ 下的文件并改 portrait.src。",
+  "title_pre": "The person ",
+  "title_em": "behind",
+  "title_post": " the city.",
+  "title_cn": "这座小城背后的人。",
+  "site_name": "A SMALL CITY",
+  "owner_name": "TANG MING",
+  "intro": "An ongoing exhibition of a person — six rooms, one small city.",
+  "intro_cn": "一场持续生长的个人展览——六个展馆，一座小城。",
+  "portrait": {
+    "src": "./media/profile-portrait.webp",
+    "alt": "汤鸣的暖光侧颜肖像",
+    "credit": "SHENZHEN · 2026",
+    "object_position": "center top",
+    "aspect_ratio": "944/1226"
+  },
+  "introduction": {
+    "eyebrow": "01 / INTRODUCTION",
+    "paragraphs_cn": [
+      "我一直对不同领域之间的连接感兴趣。",
+      "这些年，我在商务、项目协调与内容策划等工作中积累经验，也不断探索城市、建筑、影像与日常生活。",
+      "我喜欢观察事物之间的关系，也喜欢把分散的想法整理成有意义的东西。",
+      "A Small City，是我把这些经历、兴趣和创造尝试汇集在一起的地方。"
+    ]
+  },
+  "approach": {
+    "eyebrow": "02 / APPROACH",
+    "title_pre": "How I ",
+    "title_em": "see",
+    "title_post": " and work.",
+    "title_cn": "我如何观察与工作。",
+    "subtitle": "The way I approach things.",
+    "items": [
+      {
+        "num": "01",
+        "title": "Make sense",
+        "title_cn": "整理复杂的信息，",
+        "desc": "让复杂的事情变得清晰。",
+        "link": { "label": "VIEW WORK", "href": "#work", "type": "room" }
+      },
+      {
+        "num": "02",
+        "title": "Make things happen",
+        "title_cn": "连接资源、协调合作，",
+        "desc": "让项目向前推进。",
+        "link": { "label": "VIEW PROJECTS", "href": "#work", "type": "room" }
+      },
+      {
+        "num": "03",
+        "title": "Make things visible",
+        "title_cn": "通过策划、设计和影像，",
+        "desc": "将想法转化为成果。",
+        "link": { "label": "VIEW STORIES", "href": "#film", "type": "room" }
+      }
+    ]
+  },
+  "background": {
+    "eyebrow": "03 / BACKGROUND & COLLABORATION",
+    "title_pre": "A few ",
+    "title_em": "coordinates",
+    "title_post": ".",
+    "title_cn": "几个坐标。",
+    "subtitle": "Some milestones along the way.",
+    "milestones": [
+      {
+        "id": "m1",
+        "order": 1,
+        "time": "EARLIER",
+        "category": "跨行业经历",
+        "title": "跨行业经历",
+        "desc": "旅游、教育、消费电子、外贸等领域的业务与沟通经验。"
+      },
+      {
+        "id": "m2",
+        "order": 2,
+        "time": "2016–2025",
+        "category": "项目与协作",
+        "title": "项目与协作",
+        "desc": "长期参与项目跟进、商务支持、跨团队协作与事务所运营。"
+      },
+      {
+        "id": "m3",
+        "order": 3,
+        "time": "2017",
+        "category": "城市与建筑",
+        "title": "城市与建筑",
+        "desc": "深港城市\\建筑双年展之后，逐渐进入城市、建筑与策展相关领域。",
+        "special": true
+      },
+      {
+        "id": "m4",
+        "order": 4,
+        "time": "NOW",
+        "category": "独立探索",
+        "title": "独立探索",
+        "desc": "影像、城市观察、视觉表达，以及 A Small City。"
+      }
+    ]
+  },
+  "footer_cta": {
+    "title": "Currently open to",
+    "title_cn": "期待与你的合作与交流。",
+    "links": [
+      {
+        "label": "VIEW SELECTED WORK",
+        "href": "#work",
+        "type": "room"
+      },
+      {
+        "label": "DOWNLOAD CV",
+        "href": "",
+        "type": "file"
+      },
+      {
+        "label": "GET IN TOUCH",
+        "href": "mailto:tangming1025@gmail.com",
+        "type": "mail"
+      }
+    ]
+  },
   "list": [
-    { "label": "introduction", "num": "01" },
-    { "label": "experience", "num": "02" },
-    { "label": "collaboration", "num": "03" },
-    { "label": "contact", "num": "04" }
-  ],
-  "blocks": [
     {
-      "type": "profile",
-      "title": "Introduction",
-      "title_cn": "简介",
-      "paragraphs": [
-        "A person working between business development, coordination and content — who keeps a city of her own in this exhibition.",
-        "PLACEHOLDER — to be filled: a two-to-three line introduction in your own words. Replace with the real introduction in the CMS."
-      ],
-      "paragraphs_cn": [
-        "一个在商务拓展、协调与内容之间工作的人——并在这场展览里，保留着属于自己的一座小城。",
-        "占位说明——待补充：两三行用你自己的话写的简介。请在后台替换为真实内容。"
-      ],
-      "media": []
+      "label": "introduction",
+      "num": "01"
     },
     {
-      "type": "profile",
-      "title": "Experience",
-      "title_cn": "经历",
-      "paragraphs": [
-        "A short list of what comes before this exhibition: cross-border enterprise and architecture-studio business development, tendering and contract management, full-cycle recruitment and studio operations.",
-        "PLACEHOLDER — to be filled: the real chronology with years and roles. Replace with a real experience list in the CMS."
-      ],
-      "paragraphs_cn": [
-        "这场展览之前的一段路：跨国企业与建筑事务所的商务拓展、招投标与合同管理、全周期招聘与事务所运营。",
-        "占位说明——待补充：真实年份与职位的时间线。请在后台替换为真实经历。"
-      ],
-      "media": []
+      "label": "approach",
+      "num": "02"
     },
     {
-      "type": "profile",
-      "title": "Collaboration & contact",
-      "title_cn": "合作与联系",
-      "paragraphs": [
-        "Open to collaboration in business development, project coordination, content and city-related work.",
-        "PLACEHOLDER — to be filled: the real contact channel (email or other). Replace with the real contact in the CMS."
-      ],
-      "paragraphs_cn": [
-        "欢迎商务拓展、项目协调、内容与城市方向的合作。",
-        "占位说明——待补充：真实的联系方式。请在后台替换为真实信息。"
-      ],
-      "media": []
+      "label": "background",
+      "num": "03"
+    },
+    {
+      "label": "contact",
+      "num": "04"
     }
   ]
 }

@@ -267,7 +267,11 @@
     position:absolute;inset:0;pointer-events:none;
     background:var(--rbg);color:var(--rink);
     clip-path:circle(0px at 50% 50%);
-    display:flex;flex-direction:column;justify-content:flex-start;
+    /* grid 而非 flex：.inner 作为网格项由 minmax(0,1fr) 明确约束高度。
+       原来 flex 列 + .inner{max-height:100%} 在 Safari/WebKit 上百分比常常解析失败，
+       .inner 会撑成内容高度被 .room{overflow:hidden} 裁掉 —— 表现为「点开只看到首屏、
+       完全滑不动」，切换几次或等一会儿重排后才偶然恢复。 */
+    display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);
     padding:clamp(26px,4.6vw,58px);
     overflow:hidden;
   }
@@ -275,11 +279,16 @@
   /* 展馆内容区：内容超过一屏时允许上下滚动（首页地图仍保持一屏不滚动）；滚动条隐藏 */
   .room .inner{
     width:min(1060px,100%);margin:auto;position:relative;z-index:2;
-    max-height:100%;overflow-y:auto;overflow-x:hidden;
+    /* min-height:0 是网格/flex 子项能真正滚动的关键：不加它，子项的最小高度被内容撑开，
+       overflow-y:auto 就永远没有可滚动范围（Safari 尤其明显） */
+    min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;
     scrollbar-width:none;-ms-overflow-style:none;
     -webkit-overflow-scrolling:touch;
     /* iOS 滚动链隔离：滚到底/顶不再把手势交给 body（body overflow hidden 会卡死触摸链） */
     overscroll-behavior:contain;
+    /* 关闭滚动锚定：图片/字体后加载导致上方内容变高时，浏览器会偷偷改 scrollTop，
+       手感就是「往上回滚被拽住」。展馆内容位置固定，不需要锚定 */
+    overflow-anchor:none;
   }
   .room .inner::-webkit-scrollbar{width:0;height:0;display:none}
   .room .foot{
@@ -361,7 +370,12 @@
   /* ① 展厅：真实底图 media/room.jpg（用户实拍展厅底图，原样使用——所有光影质感都在图里，不重绘不调色不滤镜）。
       三层结构：.stage 固定 16:9 铺满视口（width:max(100vw,177.78vh) 保证宽高双向覆盖，底图永远 16:9 且坐标不漂移）
       → 底图 img.bg（object-fit:cover）→ 两个绝对定位透明槽位（百分比相对 .stage，即相对 16:9 底图） */
-  .stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,177.78vh);aspect-ratio:16/9;overflow:hidden;z-index:0}
+  /* pointer-events:none 是必须的：.stage 是 fixed，覆盖整个视口，
+     滚轮/触摸落在它上面时滚动链走「视口→文档」而不是 .inner（fixed 元素的包含块是视口），
+     结果就是「点开只能看到首屏、怎么滑都不动」。背景图本身没有交互，让手势穿透；
+     只有真正的展品槽位 .slot 单独恢复点击 */
+  .stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,177.78vh);aspect-ratio:16/9;overflow:hidden;z-index:0;pointer-events:none}
+  .stage .slot{pointer-events:auto}
   .room:not(.active) .stage{display:none}
   .cinema-screen.is-past .stage{visibility:hidden}
   .stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
@@ -1339,6 +1353,11 @@ function open(id, from){
   if (cineScr) cineScr.classList.remove('is-past');
   activeRoom = room;
   injectRouteNav(room);
+  /* 每次进馆从顶部开始：.inner 的滚动位置是跨次保留的，上次停在页尾会让这次直接落在中段 */
+  const innerEl = room.querySelector('.inner');
+  if (innerEl) innerEl.scrollTop = 0;
+  /* 清掉上一次残留的滚动态，否则 .foot 会带着 at-bottom/scrolling 的样式进来 */
+  room.classList.remove('scrolling', 'at-bottom');
 
   if (!visited.has(id)){
     visited.add(id);
@@ -1346,7 +1365,17 @@ function open(id, from){
   }
 
   const far = Math.hypot(Math.max(sx, innerWidth - sx), Math.max(sy, innerHeight - sy)) * 1.25;
-  animateClip(room, 0, far, 820, () => { room.style.clipPath = 'none'; busy = false; });
+  clearTimeout(room.__closeT);   /* 上一次 close 的兜底定时器不能跟着进来 */
+  animateClip(room, 0, far, 820, () => { clearTimeout(room.__openT); room.style.clipPath = 'none'; busy = false; });
+  /* 兜底收尾：clip 动画靠 rAF 推进，标签页切后台/系统降频时 rAF 会被挂起，
+     动画停在半途 —— room 被裁成一个小圆，圆外区域看不见也点不动，等于「只看到首屏」。
+     900ms 后无条件收尾（820ms 动画 + 余量）。 */
+  clearTimeout(room.__openT);
+  room.__openT = setTimeout(() => {
+    if (activeRoom !== room) return;
+    room.style.clipPath = 'none';
+    busy = false;
+  }, 900);
 }
 function close(keepWalk){
   if (!activeRoom) return;
@@ -1360,8 +1389,11 @@ function close(keepWalk){
   const from = parseFloat(m[1]) || 0, sx = parseFloat(m[2]) || innerWidth/2, sy = parseFloat(m[3]) || innerHeight/2;
   const far = Math.hypot(Math.max(sx, innerWidth - sx), Math.max(sy, innerHeight - sy)) * 1.25;
   busy = true;
+  clearTimeout(room.__openT);
   animateClip(room, from, 0, 620, () => {
+    clearTimeout(room.__closeT);
     room.classList.remove('active');
+    room.classList.remove('scrolling', 'at-bottom');
     room.setAttribute('aria-hidden','true');
     activeRoom = null;
     document.body.classList.remove('inside');
@@ -1369,6 +1401,19 @@ function close(keepWalk){
     grainResume();
     busy = false;
   });
+  /* 同样兜底：rAF 被挂起时 close 的 done 不执行，busy 会一直是 true，
+     之后再点任何馆都没反应（open() 被 busy 拦住） */
+  clearTimeout(room.__closeT);
+  room.__closeT = setTimeout(() => {
+    if (activeRoom !== room) return;
+    room.classList.remove('active', 'scrolling', 'at-bottom');
+    room.setAttribute('aria-hidden','true');
+    activeRoom = null;
+    document.body.classList.remove('inside');
+    resumeLoop();
+    grainResume();
+    busy = false;
+  }, 700);
 }
 function animateClip(el, from, to, dur, done){
   const m = /at ([\d.]+)px ([\d.]+)px/.exec(el.style.clipPath) || [];
@@ -1509,6 +1554,24 @@ document.getElementById('rooms').addEventListener('scroll', e => {
   const cineScr = room.querySelector('.cinema-screen');
   if (cineScr) cineScr.classList.toggle('is-past', e.target.scrollTop > e.target.clientHeight * .55);
 }, true);
+/* 滚轮兜底：滚动容器 .inner 只有 min(1060px) 宽，宽屏下两侧留白（1440 屏各约 160px、
+   1920 屏各约 400px）落在 .room 上。.room 是 overflow:hidden 的定位容器，不构成滚动祖先，
+   所以鼠标停在留白处滚轮/触控板完全无效 —— 手感就是「点开只能看到首屏、怎么滑都不动」，
+   把光标挪到中间又正常，很容易被当成卡死。把留白区的手势转发给 .inner。 */
+document.getElementById('rooms').addEventListener('wheel', e => {
+  const room = e.target.closest && e.target.closest('.room');
+  if (!room || !room.classList.contains('active')) return;
+  const inner = room.querySelector('.inner');
+  if (!inner) return;
+  /* 目标在滚动区内且不是 fixed 图层时交给原生滚动。fixed 图层（如 STORIES 的 .stage）
+     包含块是视口，滚轮不会链到 .inner，必须在这里手动转发 */
+  const fixedLayer = !!e.target.closest('.stage') || getComputedStyle(e.target).position === 'fixed';
+  if (inner.contains(e.target) && !fixedLayer) return;   /* 已在滚动区内，交给原生滚动 */
+  const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? inner.clientHeight : 1);
+  if (!dy) return;
+  inner.scrollTop += dy;
+  e.preventDefault();
+}, { passive:false });
 window.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   /* STORIES 返回栈：放映 → 走近 → 展厅 → 离馆回城 */

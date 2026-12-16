@@ -4,7 +4,12 @@
    ------------------------------------------------------------
    本文件是**唯一允许出现字面数值的文件**。
    其余 colors/typography/spacing/components.css 只能 var() 引用。
-   状态：尚未被 index.html 引用（见 GDS §9.2 接入路径）。
+   状态：已接入 index.html（2026-12-16），以 <link> 置于内联 <style> 之前。
+  纪律：本文件只新增页面没有的变量；页面内联 :root 已定义的变量
+  （--paper/--ink/--muted/--faint/--line/--accent/--accent-soft/--ease/--hud/
+    --font-serif/--font-serif-cn）不在此重定义，避免覆盖现有外观。
+  其余 colors/typography/spacing/components.css 只能 var() 引用，且只提供
+  规范类名（.t-* / .stack / .layout-* / .hud 等），不得写全局元素规则。
    数值来源：2026-12-16 对 index.html 的实测（见 GDS 附录 A）。
    以 CONFLICT-Cx 标注的条目在裁决前保持现状值。
    ============================================================ */
@@ -64,6 +69,7 @@
   --accent-action-dark: #D5A35E;          /* 深底馆（STORIES #161613）交互反馈，4.81:1，沿用 FILM 现值 */
   --accent-action-soft: rgba(177,80,47,.16);
   --accent-room: var(--room-profile-accent); /* 默认值；各馆在其主题块内覆盖（装饰强调专用，禁止用于交互） */
+  --room-profile-accent: #A67C3D;
   --color-dark: #191815;
   --color-dark-text: #F0ECE4;
 

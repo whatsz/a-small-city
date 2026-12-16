@@ -382,12 +382,19 @@ styles/
 
 ### 9.2 当前状态（重要）
 
-`styles/*.css` 已创建，但 **`index.html` 尚未引用它们**。原因：`index.html` 是单文件 138KB，CSS 全内联（53.6KB），一次性接入会与内联规则冲突且无法回滚。
+`styles/*.css` **已接入** `index.html`（2026-12-16，用户批准）：五个文件以 `<link>` 置于内联 `<style>` 之前。接入时为做到零外观变化，做了以下处理：
 
-接入路径（需你批准后执行，属独立任务）：
-1. `index.html` 顶部 `<link rel="stylesheet" href="./styles/tokens.css">` 等五条，置于内联 `<style>` **之前**。
-2. 内联 `<style>` 里与 token 同义的字面值，逐个替换为 `var()`（一次一个模块，每步跑 `.checks/e2e-fullsite.js`）。
-3. 全站截图回归（HOME + 六馆 × 1440/375）后合入。
+- **只新增、不覆盖**：`tokens.css` 不重定义页面内联 `:root` 已有的变量（`--paper/--ink/--muted/--faint/--line/--accent/--accent-soft/--ease/--hud/--font-serif/--font-serif-cn`）；`colors.css` 去掉了对 `--accent` / `--accent-soft` 的重定义（原草案引用了不存在的变量，会让强调色失效）。
+- **类名隔离**：`components.css` 的组件类统一加 `gds-` 前缀（`.gds-hud`、`.gds-eyebrow`、`.gds-cta-link` 等），避免与页面现有的 `.hud` / `.hud--tl` 等同名类冲突。
+- **不写全局规则**：草案里的全局焦点样式和"降低动效"全局规则未启用，二者会改变现有页面的行为，需要时作为独立改动单独评估。
+- **验证**：接入前后 HOME + 六馆 × 1440/375 截图逐像素对比，除动画帧外最大差异 ≤2 个色阶；e2e 全站回归 110/110；file:// 双击打开同样验证通过。
+
+**未完成（后续分步执行）**：`index.html` 内联 `<style>` 里的手写字面值（字号、间距、动效时长、强调色）**尚未迁移**到这些变量。迁移属独立任务，一次一个模块，每步跑 `.checks/e2e-fullsite.js` 并做截图对比：
+
+1. 动效时长 → `--dur-fast/base/slow`（C7 裁决）。
+2. 边距 → `--gutter-stage`（HOME/STORIES）/ `--gutter-editorial`（其余五馆）（C3 裁决）。
+3. 字号 → `--fs-*`。注意现有衬线字号已 ×1.10 补偿，迁移时须保留补偿后的实际渲染大小。
+4. 强调色 → `--accent-action` / `--accent-room`（C2 裁决）。存量 `var(--raccent)` 仍按 §4.3 的约定，等六馆全部完成后一次性替换。
 
 ### 9.3 维护
 

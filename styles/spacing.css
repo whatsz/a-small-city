@@ -1,7 +1,8 @@
 /* ============================================================
    spacing.css — 间距与版心（只允许 var()，禁止字面数值）
    LEVEL 2 · Global Design System V1.0
-   尚未被 index.html 引用。
+   已接入 index.html（2026-12-16）。只提供 .layout-* / .stack* / .rule 规范类名，
+   页面现有规则不受影响。
    执行纪律：新页面必须用 --space-* 梯级；存量页面不批量替换，
             改版时按 GDS §5.4 的映射表逐处对齐。
    ============================================================ */
@@ -10,7 +11,7 @@
 .layout-wide {
   max-width: var(--max-content);
   margin-inline: auto;
-  padding-inline: var(--gutter-wide);
+  padding-inline: var(--gutter-stage);
 }
 .layout-editorial {
   max-width: var(--max-content);

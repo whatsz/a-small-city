@@ -1,13 +1,15 @@
 /* ============================================================
    components.css — 全站组件形态（只允许 var()）
    LEVEL 2 · Global Design System V1.0
-   尚未被 index.html 引用。
+   已接入 index.html（2026-12-16）。
+   纪律：只提供规范类名，不写全局元素规则——页面现有的链接、按钮
+   焦点样式由 index.html 内联样式负责，此处不得覆盖。
    允许各馆改变排布（位置/栏数/顺序），不允许改变字体档位、
    色彩语义、hover 反馈与基础间距。
    ============================================================ */
 
 /* ---------- HUD：展览外墙标识 ---------- */
-.hud {
+.gds-hud {
   position: fixed;
   z-index: var(--z-hud);
   font-family: var(--font-mono);
@@ -18,11 +20,11 @@
   color: var(--text-muted);
   pointer-events: none;
 }
-.hud--tl { left: var(--gutter-wide); top: var(--space-5); }
-.hud--tr { right: var(--gutter-wide); top: var(--space-5); text-align: right; color: var(--text-secondary); }
+.gds-hud--tl { left: var(--gutter-stage); top: var(--space-5); }
+.gds-hud--tr { right: var(--gutter-stage); top: var(--space-5); text-align: right; color: var(--text-secondary); }
 
 /* ---------- Section Eyebrow：01 / INTRODUCTION ---------- */
-.eyebrow {
+.gds-eyebrow {
   font-family: var(--font-mono);
   font-size: var(--fs-eyebrow);
   letter-spacing: var(--ls-label);
@@ -31,17 +33,17 @@
 }
 
 /* ---------- Page Heading ---------- */
-.page-heading {
+.gds-page-heading {
   font-family: var(--font-serif);
   font-size: var(--fs-display);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-display);
   color: var(--text-primary);
 }
-.page-heading em { font-style: italic; color: var(--accent); }
+.gds-page-heading em { font-style: italic; color: var(--accent); }
 
 /* ---------- Section Heading ---------- */
-.section-heading {
+.gds-section-heading {
   font-family: var(--font-serif);
   font-size: var(--fs-h2);
   line-height: 1.15;
@@ -50,7 +52,7 @@
 }
 
 /* ---------- Editorial Image：矩形 / 无圆角 / 无阴影 / 无边框 ---------- */
-.editorial-image {
+.gds-editorial-image {
   display: block;
   width: 100%;
   height: auto;
@@ -58,7 +60,7 @@
   box-shadow: none;
   border: 0;
 }
-.image-caption {
+.gds-image-caption {
   font-family: var(--font-mono);
   font-size: var(--fs-eyebrow);
   letter-spacing: var(--ls-tightcaps);
@@ -67,17 +69,17 @@
 }
 
 /* ---------- Text Link ---------- */
-.text-link {
+.gds-text-link {
   color: inherit;
   text-decoration: none;
   border-bottom: 1px solid var(--border-hairline);
   transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.text-link:hover,
-.text-link:focus-visible { border-bottom-color: var(--accent); color: var(--accent); }
+.gds-text-link:hover,
+.gds-text-link:focus-visible { border-bottom-color: var(--accent); color: var(--accent); }
 
 /* ---------- CTA Link：CV ↗ / Contact ↗ ---------- */
-.cta-link {
+.gds-cta-link {
   font-family: var(--font-mono);
   font-size: var(--fs-nav);
   letter-spacing: var(--ls-label);
@@ -86,11 +88,11 @@
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease);
 }
-.cta-link:hover,
-.cta-link:focus-visible { color: var(--accent); }
+.gds-cta-link:hover,
+.gds-cta-link:focus-visible { color: var(--accent); }
 
 /* ---------- Exhibition Back Navigation：↼ back to the city ---------- */
-.return-nav {
+.gds-return-nav {
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   letter-spacing: var(--ls-label);
@@ -99,20 +101,9 @@
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease);
 }
-.return-nav:hover,
-.return-nav:focus-visible { color: var(--text-primary); }
+.gds-return-nav:hover,
+.gds-return-nav:focus-visible { color: var(--text-primary); }
 
-/* ---------- 焦点可见性（现状缺此项，属待补规范） ---------- */
-:where(a, button, [tabindex]):focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* ---------- 降低动效 ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
+/* ---------- 降低动效 ----------
+   待定：这是一条影响全站行为的全局规则（会给页面所有元素强制缩短动画），
+   不属于"接入规范"的范围，暂不启用。需要时作为独立改动单独评估。 */

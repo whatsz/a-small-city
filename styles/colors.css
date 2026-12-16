@@ -1,7 +1,10 @@
 /* ============================================================
    colors.css — 语义色层（只允许 var()，禁止字面数值）
    LEVEL 2 · Global Design System V1.0
-   尚未被 index.html 引用。
+   已接入 index.html（2026-12-16）。
+   纪律：本文件只新增页面没有的语义变量，不重定义页面内联 :root
+   已有的 --accent / --accent-soft（它们是页面现用的赤陶强调色，
+   在此覆盖会让强调色失效）。
    ============================================================ */
 
 /* ---------- 默认（城市 / 首页语境） ---------- */
@@ -16,13 +19,6 @@
   --text-faint: var(--color-ink-faint);
 
   --border-hairline: var(--color-line);
-  --accent: var(--color-accent-city);
-  --accent-soft: var(--color-accent-city-soft);
-}
-
-/* ---------- 编辑出版物语境（PROFILE / WORK / PLACES / ARCHIVE） ---------- */
-.theme-editorial {
-  --accent: var(--color-accent-editorial);
 }
 
 /* ---------- 六馆色温层 ----------
@@ -43,7 +39,6 @@
   --text-muted: color-mix(in srgb, var(--room-ink) 44%, transparent);
   --text-faint: color-mix(in srgb, var(--room-ink) 24%, transparent);
   --border-hairline: color-mix(in srgb, var(--room-ink) 15%, transparent);
-  --accent: var(--room-accent);
 }
 
 /* STORIES 深色体系：只换色，不换字体与交互（LEVEL 1 §06） */

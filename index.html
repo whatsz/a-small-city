@@ -616,10 +616,10 @@
   /* 版式比例取自参考图（1024 宽量测）：左右页边距 5%，人像 528×540 占页宽 51.6% 贴右，文字列 27%。
      三个区块之间为通栏细线（.pf-rule），区块内留白按参考图逐段对应。 */
   .pf-rule{border:none;border-top:1px solid var(--rline);margin:0;width:100%}
-  .pf-intro{display:grid;grid-template-columns:minmax(0,.52fr) minmax(0,.48fr);gap:clamp(28px,4.6vw,66px);align-items:start;padding:0}
-  .pf-intro-text{padding-top:clamp(30px,4.6vw,66px)}
+  .pf-intro{display:grid;grid-template-columns:minmax(0,.52fr) minmax(0,.48fr);gap:clamp(28px,4.6vw,66px);align-items:stretch;padding:0}
+  .pf-intro-text{padding-top:0;display:flex;flex-direction:column}
   .pf-intro-para{font-family:"Songti SC","PingFang SC","Hiragino Sans GB","Iowan Old Style",Georgia,serif;font-size:clamp(13px,1.27vw,18px);line-height:1.5;color:var(--rbody);margin:0 0 1.55em}
-  .pf-intro-para:first-of-type{font-weight:400;color:var(--rbody)}
+  .pf-intro-para:first-of-type{font-weight:400;color:var(--rbody);margin-top:auto}
   .pf-title{font-family:"Iowan Old Style","Baskerville","Hoefler Text",Palatino,"Songti SC",Georgia,serif;font-weight:400;font-size:clamp(34px,4.9vw,72px);line-height:1.1;letter-spacing:-.015em;margin:0;color:var(--rink);max-width:6.6em}
   .pf-title em{font-style:italic;color:var(--raccent)}
   .pf-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rbody);margin-top:1.4em;font-family:"Songti SC","PingFang SC","Hiragino Sans GB",serif}

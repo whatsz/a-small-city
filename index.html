@@ -59,7 +59,7 @@
     opacity:0;transition:opacity 1.5s var(--ease),filter .7s var(--ease);
   }
   #stage.on img{opacity:1}
-  #plan{transition:opacity 1.5s var(--ease)}
+  #plan{transition:opacity var(--dur-1500) var(--ease)}
   /* ---- layered canvases ---- */
   .light-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   #girl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -84,9 +84,9 @@
       .75px -.75px 0 rgba(247,243,235,.6), -.75px .75px 0 rgba(247,243,235,.6),
       1px 0 0 rgba(247,243,235,.6), -1px 0 0 rgba(247,243,235,.6),
       0 1px 0 rgba(247,243,235,.6), 0 -1px 0 rgba(247,243,235,.6);
-    opacity:0;transition:opacity 1.1s var(--ease),color .45s var(--ease),text-shadow .45s var(--ease);
+    opacity:0;transition:opacity var(--dur-1100) var(--ease),color var(--dur-450) var(--ease),text-shadow var(--dur-450) var(--ease);
   }
-  .plate b{font-weight:400;font-size:.92em;letter-spacing:.1em;color:rgba(56,53,45,.72);transition:color .45s var(--ease)}
+  .plate b{font-weight:400;font-size:.92em;letter-spacing:.1em;color:rgba(56,53,45,.72);transition:color var(--dur-450) var(--ease)}
   .plate .tick{
     position:absolute;left:50%;top:100%;width:1px;height:.9em;
     background:currentColor;opacity:.34;transform:translateX(-.5px);
@@ -113,7 +113,7 @@
     position:fixed;z-index:20;line-height:1.9;
     font-size:var(--hud);letter-spacing:.2em;text-transform:uppercase;
     color:var(--muted);pointer-events:none;
-    transition:opacity .8s var(--ease);
+    transition:opacity var(--dur-800) var(--ease);
     opacity:0;
   }
   .hud.on{opacity:1}
@@ -132,7 +132,7 @@
     display:flex;align-items:center;gap:10px;
     font-size:var(--hud);letter-spacing:.22em;text-transform:none;color:var(--ink-soft);
     opacity:0;transform:translateY(4px);
-    transition:opacity 1s var(--ease),transform 1s var(--ease),color .4s var(--ease);
+    transition:opacity var(--dur-1000) var(--ease),transform var(--dur-1000) var(--ease),color var(--dur-400) var(--ease);
   }
   #walk.on{opacity:1;transform:none}
   #walk:hover{color:var(--ink)}
@@ -194,9 +194,9 @@
     position:fixed;inset:0;z-index:35;pointer-events:none;visibility:hidden;
     display:flex;align-items:center;justify-content:center;
     background:rgba(243,237,226,.55);backdrop-filter:blur(6px);
-    opacity:0;transition:opacity .35s var(--ease),visibility 0s linear .35s;
+    opacity:0;transition:opacity var(--dur-350) var(--ease),visibility 0s linear var(--dur-350);
   }
-  #walk-panel.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .35s var(--ease),visibility 0s}
+  #walk-panel.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity var(--dur-350) var(--ease),visibility 0s}
   #walk-panel .walk-inner{
     width:min(500px,100%);padding:clamp(24px,5vw,40px);
     background:var(--paper);border:1px solid var(--line);border-radius:4px;
@@ -214,7 +214,7 @@
     display:block;width:100%;text-align:left;
     padding:16px 0;border-bottom:1px solid var(--line);
     background:none;border:0;cursor:pointer;
-    transition:padding-left .3s var(--ease),color .3s var(--ease);
+    transition:padding-left var(--dur-300) var(--ease),color var(--dur-300) var(--ease);
   }
   .walk-route:last-child{border-bottom:0}
   .walk-route:hover{padding-left:8px;color:var(--accent)}
@@ -229,21 +229,21 @@
   #index{
     position:fixed;z-index:20;right:clamp(18px,3.4vw,44px);top:54%;transform:translateY(-50%);
     display:flex;flex-direction:column;gap:1.55em;text-align:right;
-    transition:opacity .7s var(--ease),transform .7s var(--ease);
+    transition:opacity var(--dur-700) var(--ease),transform var(--dur-700) var(--ease);
   }
   #index .ix{
     display:flex;align-items:center;justify-content:flex-end;gap:.85em;
     font-size:var(--hud);letter-spacing:.24em;text-transform:uppercase;
     color:rgba(56,53,45,.72);
     padding:.1em 0;opacity:0;transform:translateX(5px);
-    transition:opacity .9s var(--ease),transform .9s var(--ease),color .35s var(--ease);
+    transition:opacity var(--dur-900) var(--ease),transform var(--dur-900) var(--ease),color var(--dur-350) var(--ease);
   }
   #index .ix.on{opacity:1;transform:none}
-  #index .ix b{font-weight:400;color:rgba(56,53,45,.5);letter-spacing:.1em;transition:color .35s var(--ease)}
+  #index .ix b{font-weight:400;color:rgba(56,53,45,.5);letter-spacing:.1em;transition:color var(--dur-350) var(--ease)}
   #index .ix i{
     order:3;display:block;width:5px;height:5px;border-radius:50%;
     border:1px solid rgba(56,53,45,.26);
-    transition:background .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);
+    transition:background var(--dur-350) var(--ease),border-color var(--dur-350) var(--ease),transform var(--dur-350) var(--ease);
   }
   #index .ix .en{order:2}
   #index .ix .cn{order:3;font-size:1em;color:var(--muted);letter-spacing:.18em}
@@ -303,7 +303,7 @@
   .room .foot{
     position:sticky;bottom:0;margin-top:clamp(40px,8vh,80px);display:flex;align-items:center;justify-content:flex-end;
     gap:14px;padding:10px 0;
-    transition:opacity .45s var(--ease),transform .45s var(--ease);
+    transition:opacity var(--dur-450) var(--ease),transform var(--dur-450) var(--ease);
   }
   /* 智能显示：滚动中隐藏，停顿后淡入出现（提权压过 .room.active .rv 的 opacity:1；
      隐藏时重置过渡延迟为 0，避免继承进场 reveal 的 ~990ms 延迟导致隐藏迟钝）。
@@ -316,7 +316,7 @@
   .room.active.scrolling:not(.at-bottom) .foot{opacity:0;pointer-events:none;transition-delay:0s}
   .room.active.scrolling .foot .walk-nav{opacity:0;pointer-events:none}
   .room .back{display:inline-flex;align-items:center;gap:9px;letter-spacing:.2em;text-transform:uppercase;font-size:9px;color:var(--rmute)}
-  .room .back .arw{transition:transform .4s var(--ease)}
+  .room .back .arw{transition:transform var(--dur-400) var(--ease)}
   .room .back:hover{color:var(--rink)}
   .room .back:hover .arw{transform:translateX(-5px)}
   .room .idx{color:var(--rmute);font-size:9px;letter-spacing:.22em}
@@ -395,7 +395,7 @@
     /* 画框随展品一起动：给槽位一圈深色描边（叠在底图描边上，静态不可分），
        hover 时整体 scale，描边+内容+投影一起前突，不再只有内容像纸片前移 */
     box-shadow:0 0 0 2px rgba(6,6,6,.92);
-    transition:transform .55s var(--ease), box-shadow .55s var(--ease)}
+    transition:transform var(--dur-550) var(--ease), box-shadow var(--dur-550) var(--ease)}
   .slot img{display:block;width:100%;height:100%;object-fit:cover}
   /* 右墙视频屏为主、左墙照片为次（主次关系）：视频槽加宽到 23.5%（中心不变），
      照片槽收窄到 10.8%（中心不变）。加宽后槽位轻微超出底图固定画框，
@@ -416,19 +416,19 @@
   /* 铭牌：小字标签置于槽位下方（无框无阴影） */
   .gallery-plaque{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);pointer-events:none}
   /* 右槽剧照 hover：槽位右下角浮现小播放键（半透明白底描边圆 + 白三角） */
-  .gallery-play{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.8);opacity:0;transform:translateY(4px);transition:opacity .35s var(--ease),transform .35s var(--ease);pointer-events:none;z-index:3}
+  .gallery-play{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.8);opacity:0;transform:translateY(4px);transition:opacity var(--dur-350) var(--ease),transform var(--dur-350) var(--ease);pointer-events:none;z-index:3}
   .gallery-play::after{content:"";position:absolute;left:55%;top:50%;transform:translate(-50%,-50%);border-left:10px solid rgba(255,255,255,.95);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
   .gallery-exhibit:hover .gallery-play,.gallery-exhibit:focus-visible .gallery-play{opacity:1;transform:none}
   /* 左槽照片 hover：浮现小相机图标（同播放键风格，点击跳转 PROFILE） */
-  .gallery-cam{position:absolute;right:10px;bottom:10px;width:32px;height:26px;border-radius:5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.8);opacity:0;transform:translateY(4px);transition:opacity .35s var(--ease),transform .35s var(--ease);pointer-events:none;z-index:3}
+  .gallery-cam{position:absolute;right:10px;bottom:10px;width:32px;height:26px;border-radius:5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.8);opacity:0;transform:translateY(4px);transition:opacity var(--dur-350) var(--ease),transform var(--dur-350) var(--ease);pointer-events:none;z-index:3}
   .gallery-cam::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;border:1.5px solid rgba(255,255,255,.95);border-radius:50%}
   .gallery-cam::after{content:"";position:absolute;left:7px;top:-4px;width:8px;height:3.5px;border-radius:2px;background:rgba(255,255,255,.8)}
   .gallery-portrait:hover .gallery-cam,.gallery-portrait:focus-visible .gallery-cam{opacity:1;transform:none}
 
   /* ② 走近作品：FLIP 把墙上海报推向屏幕中央（约 600ms），背景压暗，
      博物馆作品标签式布局：画面 + 片名 + 信息 + 奶油色小文字按钮（button-light 式样） */
-  .cinema-zoom{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(26px,4.5vw,64px);padding:clamp(56px,9vh,92px) clamp(20px,5vw,72px);background:rgba(0,0,0,.86);opacity:0;visibility:hidden;cursor:pointer;transition:opacity .6s var(--ease),visibility 0s linear .6s}
-  .cinema-screen.is-zoomed .cinema-zoom{opacity:1;visibility:visible;transition:opacity .6s var(--ease),visibility 0s}
+  .cinema-zoom{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(26px,4.5vw,64px);padding:clamp(56px,9vh,92px) clamp(20px,5vw,72px);background:rgba(0,0,0,.86);opacity:0;visibility:hidden;cursor:pointer;transition:opacity var(--dur-600) var(--ease),visibility 0s linear var(--dur-600)}
+  .cinema-screen.is-zoomed .cinema-zoom{opacity:1;visibility:visible;transition:opacity var(--dur-600) var(--ease),visibility 0s}
   .cinema-screen.is-zoomed .cinema-meta{display:none}
   .zoom-piece{flex:0 1 auto;min-width:0;max-width:min(58vw,900px);display:flex;align-items:center;justify-content:center;cursor:default}
   .zoom-art{display:block;max-width:100%;max-height:min(62vh,600px);width:auto;height:auto;box-shadow:0 34px 90px rgba(0,0,0,.7),0 0 0 1px rgba(239,233,218,.08)}
@@ -437,7 +437,7 @@
   .zoom-label h1 .en{display:block;font-size:.46em;letter-spacing:.24em;text-transform:uppercase;color:rgba(239,233,218,.55);margin-top:10px}
   .zoom-label .zoom-info{margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,233,218,.55);line-height:1.9}
   .zoom-label .zoom-info .cn{display:block;letter-spacing:.16em;text-transform:none}
-  .zoom-play{align-self:flex-start;background:#f3ede2;color:#181510;font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:11px 20px;cursor:pointer;transition:background .25s,transform .25s}
+  .zoom-play{align-self:flex-start;background:#f3ede2;color:#181510;font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:11px 20px;cursor:pointer;transition:background var(--dur-250),transform var(--dur-250)}
   .zoom-play:hover{background:#fff;transform:translateY(-1px)}
   .zoom-play:focus-visible{outline:2px solid rgba(243,237,226,.85);outline-offset:4px}
   .zoom-hint{margin:0;font-size:9px;letter-spacing:.18em;color:rgba(239,233,218,.34)}
@@ -450,9 +450,9 @@
      用纯黑遮罩盖住播放区（absolute 盖满 .cinema-player，z-index 在 iframe 之上、
      CLOSE 按钮之下），观感是「点播放 → 黑幕 → 直接播放」。
      仅移动端播放路径创建此元素（见 data-film-play 处理），桌面端不建、行为不变 */
-  .player-veil{position:absolute;inset:0;z-index:1;background:#000;transition:opacity .45s var(--ease)}
+  .player-veil{position:absolute;inset:0;z-index:1;background:#000;transition:opacity var(--dur-450) var(--ease)}
   .player-veil.off{opacity:0;pointer-events:none}
-  .player-close{position:absolute;top:clamp(14px,2.6vh,26px);right:clamp(16px,2.6vw,30px);z-index:2;background:#f3ede2;color:#181510;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:10px 16px;cursor:pointer;transition:background .25s}
+  .player-close{position:absolute;top:clamp(14px,2.6vh,26px);right:clamp(16px,2.6vw,30px);z-index:2;background:#f3ede2;color:#181510;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:10px 16px;cursor:pointer;transition:background var(--dur-250)}
   .player-close:hover{background:#fff}
   .cinema-screen.is-playing .stage,.cinema-screen.is-playing .cinema-zoom,.cinema-screen.is-playing .cinema-stub,.cinema-screen.is-playing .cinema-meta{visibility:hidden}
   /* 展厅角标（保留） */
@@ -609,7 +609,7 @@
   .pf-topbar-menu[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
   .pf-topbar-menu[aria-expanded="true"] i:nth-child(2){opacity:0}
   .pf-topbar-menu[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-  .pf-topbar-menu i{transition:transform .25s,opacity .2s}
+  .pf-topbar-menu i{transition:transform var(--dur-250),opacity var(--dur-200)}
   /* 馆导航面板：从顶栏下拉，列出其他馆 */
   .pf-nav{display:flex;flex-wrap:wrap;gap:0 28px;border-top:1px solid var(--rline);padding:14px 0 4px;margin-bottom:8px}
   .pf-nav[hidden]{display:none}
@@ -722,15 +722,15 @@
     .work-story-head{flex-direction:column;align-items:flex-start;gap:8px}
   }
   .room .rv{opacity:0;transform:translateY(20px)}
-  .room.active .rv{opacity:1;transform:none;transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:calc(var(--d,0)*85ms + 140ms)}
+  .room.active .rv{opacity:1;transform:none;transition:opacity var(--dur-850) var(--ease),transform var(--dur-850) var(--ease);transition-delay:calc(var(--d,0)*85ms + 140ms)}
   /* .foot 不吃进场编排（transition-delay 只该作用于内容），返回条的显隐只走智能显示系统：
      桌面原来实测停滚淡回要 990ms 延迟 + 850ms 过渡 ≈ 2.3s，人在页尾小幅滚动一下就又藏回去，
      体感就是「到底了但返回条不出现」。这里给 .foot 覆盖为短过渡零延迟（桌面 0.3s，手机 0.28s），
      显隐速度由上面 .scrolling/.at-bottom 规则与 JS 判定接管 */
-  .room.active .foot{transition:opacity .3s var(--ease),transform .3s var(--ease);transition-delay:0s}
+  .room.active .foot{transition:opacity var(--dur-300) var(--ease),transform var(--dur-300) var(--ease);transition-delay:0s}
   /* 手机端返回条（同特异性后定义生效）：走近视图黑幕下同样短过渡 */
   @media(max-width:760px){
-    .room.active .foot{transition-duration:.28s}
+    .room.active .foot{transition-duration:var(--dur-280)}
     .room.active .foot .walk-nav{pointer-events:auto}
   }
 
@@ -745,7 +745,7 @@
   .room .video .video-tip span{padding:10px 16px;border:1px solid rgba(239,233,218,.35);background:rgba(0,0,0,.5);display:inline-block}
 
   /* STORIES 的影院开场与回顾区版式定义在上方 STORIES 区块，避免重复规则覆盖。 */
-  body.inside .hud,body.inside #index,body.inside #walk,body.inside #plates{opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+  body.inside .hud,body.inside #index,body.inside #walk,body.inside #plates{opacity:0;pointer-events:none;transition:opacity var(--dur-500) var(--ease)}
   body.inside #stage,body.inside #girl{visibility:hidden}
 
   /* ---------------------------------------------------------------- grain */

@@ -118,17 +118,17 @@
   }
   .hud.on{opacity:1}
   .hud b{font-weight:600;color:rgba(56,53,45,.72);letter-spacing:.22em}
-  .hud--tl{top:clamp(16px,3.2vw,38px);left:clamp(18px,3.4vw,44px)}
+  .hud--tl{top:clamp(16px,3.2vw,38px);left:var(--gutter-stage)}
   .hud--tl .l2{color:var(--ink-soft)}
   .hud--tl .l3{color:var(--muted);letter-spacing:.22em}
-  .hud--tr{top:clamp(16px,3.2vw,38px);right:clamp(18px,3.4vw,44px);text-align:right;color:var(--ink-soft)}
+  .hud--tr{top:clamp(16px,3.2vw,38px);right:var(--gutter-stage);text-align:right;color:var(--ink-soft)}
   .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:.18em;margin:0 .55em;opacity:.5}
   .hud-cn{font-style:normal;font-size:1em;color:var(--muted);letter-spacing:.18em;margin-left:.6em;text-transform:none}
   #hud-subtitle{text-transform:none;letter-spacing:.18em}
 
   /* take a walk */
   #walk{
-    position:fixed;z-index:22;left:clamp(18px,3.4vw,44px);bottom:clamp(58px,8vw,88px);
+    position:fixed;z-index:22;left:var(--gutter-stage);bottom:clamp(58px,8vw,88px);
     display:flex;align-items:center;gap:10px;
     font-size:var(--hud);letter-spacing:.22em;text-transform:none;color:var(--ink-soft);
     opacity:0;transform:translateY(4px);
@@ -227,7 +227,7 @@
 
   /* ----------------------------------------------------------------- index */
   #index{
-    position:fixed;z-index:20;right:clamp(18px,3.4vw,44px);top:54%;transform:translateY(-50%);
+    position:fixed;z-index:20;right:var(--gutter-stage);top:54%;transform:translateY(-50%);
     display:flex;flex-direction:column;gap:1.55em;text-align:right;
     transition:opacity var(--dur-700) var(--ease),transform var(--dur-700) var(--ease);
   }

@@ -101,7 +101,7 @@
   /* C3 已裁决 = B（GDS §5.3）：边距双档。
      归属：HOME / STORIES → --gutter-stage；
            WORK / CITY / PLACES / ARCHIVE / PROFILE → --gutter-editorial。 */
-  --gutter-stage: clamp(20px, 3.0vw, 48px);        /* 场景/满幅型页面，实测 HOME 44px */
+  --gutter-stage: clamp(18px, 3.4vw, 44px);        /* 场景/满幅型页面。实测值，与 index.html 现状一致（原写 20/3.0/48，与现状不等，已改） */
   --gutter-editorial: clamp(24px, 11.1vw, 160px);  /* 编辑排版型页面，实测 PROFILE 160px */
   --measure-narrow: 26ch;
   --measure-text: 50ch;

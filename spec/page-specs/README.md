@@ -12,7 +12,7 @@
 | HOME | —（城市首页） | `home.md` | **已完成**（2026-12-17）。定位为入口场景而非六馆之一，完整版式规范已写：首屏构成、版式序列、双轨交互（自由探索/策展路线）、继承检查、验收。城市模型/小女孩/进退馆机制属 SPEC §6 保留清单，不得动 |
 | WORK | `work` | `work.md` | **已完成**（2026-12-17）。项目展览式：取消宣言式开场，首屏即项目案例，五阶段叙事（背景→挑战→过程→贡献→成果），媒体错落非等分网格。版心 `--measure-work: 1120px` |
 | STORIES | `film` | `stories.md` | 骨架已建。**正文用等宽（全站唯一有意例外）**已登记并显式钉死；导语斜体/正文正常、字号相等（见 `stories.md`） |
-| CITY | `life` | `city.md` | 待写（同上 §3 · 03） |
+| CITY | `life` | `city.md` | **已完成**（2026-12-17）。空间探索式：左图右文双栏对照，左侧地图 sticky 降饱和、右侧地点条目列表。版心 `--measure-city: 1160px`。标记联动（SPEC §3·03 重做目标）**待实现** |
 | PLACES | `coffee` | `places.md` | 待写（同上 §3 · 04） |
 | ARCHIVE | `people` | `archive.md` | 待写（同上 §3 · 05） |
 | PROFILE | `writing` | `profile.md` | 骨架已建。引言分栏顶错位问题**已修复**（方案 A，e2e 110/110）；**正文字体已落地**（标题 Cormorant / 正文 Noto Serif SC，补修 `.pf-ap-desc` 漏写字体的 bug，见 `profile.md`）。完整版式规范待写（已有 `docs/PROFILE-维护说明.md` 讲字段怎么改、`docs/profile-copy-draft.md` 是文案草稿，**都不是版式规范**） |

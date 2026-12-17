@@ -14,7 +14,7 @@
 | STORIES | `film` | `stories.md` | 骨架已建。**正文用等宽（全站唯一有意例外）**已登记并显式钉死；导语斜体/正文正常、字号相等（见 `stories.md`） |
 | CITY | `life` | `city.md` | **已完成**（2026-12-17）。空间探索式：左图右文双栏对照，左侧地图 sticky 降饱和、右侧地点条目列表。版心 `--measure-city: 1160px`。标记联动（SPEC §3·03 重做目标）**待实现** |
 | PLACES | `coffee` | `places.md` | **已完成**（2026-12-17）。地点杂志跨页式：每个地点一组跨页，左文字右近满屏大图。版心 `--measure-places: 1240px`。SPEC §3·04 列出的 4 项待修复（左右不重复用图、右侧照片高度、移动端首图位置、单图不重复）已登记为待办 |
-| ARCHIVE | `people` | `archive.md` | 待写（同上 §3 · 05） |
+| ARCHIVE | `people` | `archive.md` | **已完成**（2026-12-17）。摄影展墙式：首屏即多件精选作品，标题退为轻量索引，作品共构成画廊。版心 `--measure-archive: 1120px`。SPEC §3·05 列出的 2 项待修复（强制 1:1 + 黑白滤镜的双重错误、点击看大图+前后切换）已登记为待办 |
 | PROFILE | `writing` | `profile.md` | 骨架已建。引言分栏顶错位问题**已修复**（方案 A，e2e 110/110）；**正文字体已落地**（标题 Cormorant / 正文 Noto Serif SC，补修 `.pf-ap-desc` 漏写字体的 bug，见 `profile.md`）。完整版式规范待写（已有 `docs/PROFILE-维护说明.md` 讲字段怎么改、`docs/profile-copy-draft.md` 是文案草稿，**都不是版式规范**） |
 
 ## 写每一份时的固定骨架

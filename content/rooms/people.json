@@ -3,12 +3,12 @@
   "number": "05",
   "label": "ARCHIVE",
   "label_cn": "个人收藏",
-  "title_pre": "The street is the ",
-  "title_em": "city",
+  "title_pre": "Things worth ",
+  "title_em": "keeping",
   "title_post": ".",
-  "title_cn": "街道，才是城市。",
-  "intro": "Things worth keeping: selected photos, drawings, objects and old writings — kept here, not in a feed.",
-  "intro_cn": "值得留下的：精选的摄影、手绘、手工与旧文章——存在这里，而非信息流里。",
+  "title_cn": "值得留下的。",
+  "intro": "Selected photography, handmade objects and writings — kept here, not in a feed.",
+  "intro_cn": "精选的个人摄影、手工作品与写的文章——存在这里，而非信息流里。",
   "paragraphs": [
     "Everything interesting happens in the space between two buildings: the crossing, the wait, the accidental conversation. I would rather design that space than the buildings.",
     "A city is not its roofs. It is the people who are slightly late."
@@ -18,10 +18,22 @@
     "城市不是它的屋顶。城市是那些略微迟到的人。"
   ],
   "list": [
-    { "label": "photography", "num": "01" },
-    { "label": "objects", "num": "02" },
-    { "label": "drawings", "num": "03" },
-    { "label": "notes", "num": "04" }
+    {
+      "label": "photography",
+      "num": "01"
+    },
+    {
+      "label": "objects",
+      "num": "02"
+    },
+    {
+      "label": "drawings",
+      "num": "03"
+    },
+    {
+      "label": "notes",
+      "num": "04"
+    }
   ],
   "blocks": [
     {
@@ -31,15 +43,20 @@
       "work_meta": "PLACEHOLDER · place · time",
       "work_meta_cn": "占位 · 地点 · 时间",
       "paragraphs": [
-        "PLACEHOLDER — to be filled: a selected piece with a short note (place, time, one line on why it is kept).",
-        "Per the exhibition standard: a piece may take a full screen with a short note; text is optional."
+        "PLACEHOLDER — to be filled: a selected piece with a short note (place, time, one line on why it is kept)."
       ],
       "paragraphs_cn": [
-        "占位说明——待补充：一件精选作品，附简短说明（地点、时间、留下的一句理由）。",
-        "按展览规范：单件作品可以占据整个画面，文字说明可选。"
+        "占位说明——待补充：一件精选作品，附简短说明（地点、时间、留下的一句理由）。"
       ],
       "media": [
-        { "src": "./media/archive-1.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
+        {
+          "src": "./media/archive-01.webp",
+          "alt": "城市摄影 · 布料市场仰视",
+          "credit": "PLACEHOLDER",
+          "ratio": 0.562,
+          "w": 1012,
+          "h": 1800
+        }
       ]
     },
     {
@@ -55,7 +72,14 @@
         "占位说明——待补充：第二件精选作品。"
       ],
       "media": [
-        { "src": "./media/archive-2.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
+        {
+          "src": "./media/archive-02.webp",
+          "alt": "城市摄影 · 巷道纵深",
+          "credit": "PLACEHOLDER",
+          "ratio": 0.983,
+          "w": 1769,
+          "h": 1800
+        }
       ]
     },
     {
@@ -65,13 +89,89 @@
       "work_meta": "PLACEHOLDER · place · time",
       "work_meta_cn": "占位 · 地点 · 时间",
       "paragraphs": [
-        "PLACEHOLDER — to be filled: the third selected piece. The room is ready for six to twelve works."
+        "PLACEHOLDER — to be filled: the third selected piece."
       ],
       "paragraphs_cn": [
-        "占位说明——待补充：第三件精选作品。本馆可容纳六至十二件作品。"
+        "占位说明——待补充：第三件精选作品。"
       ],
       "media": [
-        { "src": "./media/archive-3.webp", "alt": "Archive placeholder", "credit": "PLACEHOLDER · replace with a real piece" }
+        {
+          "src": "./media/archive-03.webp",
+          "alt": "城市摄影 · 海边灯塔",
+          "credit": "PLACEHOLDER",
+          "ratio": 1.779,
+          "w": 1800,
+          "h": 1012
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Work four · to be filled",
+      "title_cn": "作品四 · 待补充",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: the fourth selected piece."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：第四件精选作品。"
+      ],
+      "media": [
+        {
+          "src": "./media/archive-04.webp",
+          "alt": "城市摄影 · 三角梅与老墙",
+          "credit": "PLACEHOLDER",
+          "ratio": 0.75,
+          "w": 960,
+          "h": 1280
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Work five · to be filled",
+      "title_cn": "作品五 · 待补充",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: the fifth selected piece."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：第五件精选作品。"
+      ],
+      "media": [
+        {
+          "src": "./media/archive-05.webp",
+          "alt": "城市摄影 · 夜间高架",
+          "credit": "PLACEHOLDER",
+          "ratio": 1.779,
+          "w": 1800,
+          "h": 1012
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Work six · to be filled",
+      "title_cn": "作品六 · 待补充",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: the sixth selected piece. The room is ready for six to twelve works."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：第六件精选作品。本馆可容纳六至十二件作品。"
+      ],
+      "media": [
+        {
+          "src": "./media/archive-06.webp",
+          "alt": "城市摄影 · 白色建筑与蓝天",
+          "credit": "PLACEHOLDER",
+          "ratio": 1.44,
+          "w": 1800,
+          "h": 1250
+        }
       ]
     }
   ]

@@ -574,13 +574,14 @@
 
   /* ---------- 05 ARCHIVE（Munari 画廊）---------- */
   .room[data-id="people"] .inner{width:min(var(--measure-archive),100%)}
-  .arch-wall{max-width:60ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(32px,5vh,56px)}
-  .arch-wall-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:var(--fs-eyebrow);letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(18px,3vh,32px)}
+  /* 标题退为轻量索引：首屏要给作品留出空间（参考图首屏即 6 张作品） */
+  .arch-wall{max-width:60ch;padding-top:clamp(2px,1vh,10px);margin-bottom:clamp(20px,3.2vh,36px)}
+  .arch-wall-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:var(--fs-eyebrow);letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(12px,2vh,20px)}
   .arch-wall-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
-  .arch-wall-title{font-family:var(--font-serif);font-weight:400;font-size:var(--fs-title-stage);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(14px,2.4vh,24px);max-width:18ch}
+  .arch-wall-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(38px,4.6vw,68px);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(10px,1.8vh,18px);max-width:18ch}
   .arch-wall-title em{font-style:italic;color:var(--accent-room)}
   .arch-wall-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
-  .arch-wall-lede{font-family:var(--font-serif-cn);font-size:var(--fs-lead-stage);line-height:1.62;color:var(--rbody);max-width:50ch;margin:0}
+  .arch-wall-lede{font-family:var(--font-serif-cn);font-size:var(--fs-cn-small);line-height:1.62;color:var(--rbody);max-width:52ch;margin:0}
   .arch-wall-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
   .arch-series{margin-top:clamp(44px,8vh,84px)}
   .arch-index{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--rline);padding-top:14px}
@@ -588,10 +589,45 @@
   .arch-index h2{font-family:var(--font-serif);font-weight:400;font-size:var(--fs-title-archindex);max-width:26ch;margin:0}
   .arch-index h2 .cn{display:block;font-size:.6em;letter-spacing:.12em;color:var(--rmute);margin-top:.3em}
   .arch-count{margin-left:auto;font-size:var(--fs-eyebrow);letter-spacing:.2em;text-transform:uppercase;color:var(--rmute)}
-  .arch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:clamp(10px,1.6vw,18px);margin-top:clamp(16px,2.6vh,26px)}
-  .arch-img img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;filter:grayscale(1) contrast(1.04)}
-  .arch-img figcaption{font-size:var(--fs-micro);letter-spacing:.18em;text-transform:uppercase;color:var(--rmute);margin-top:6px}
+  /* 作品墙：三列网格，图片按自身原始比例渲染（不裁切、不加滤镜），顶部对齐。
+     竖图（比例 < 1）限高，避免一张超竖图把整行撑到首屏之外；
+     横图与方图自然高度。底部参差形成参考图的"错落展墙"节奏。 */
+  .arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,18px);
+    margin-top:clamp(18px,3vh,30px);align-items:start}
+  .arch-img{margin:0;cursor:pointer}
+  .arch-img img{width:100%;height:auto;display:block;transition:opacity var(--dur-200) var(--ease)}
+  .arch-img:hover img{opacity:.82}
+  /* 竖图限高：保持原始比例，仅在高度上收住，宽度按比例缩小并居中 */
+  .arch-img[data-tall="1"] img{max-height:clamp(260px,40vh,420px);width:auto;max-width:100%;margin:0 auto}
+  /* 图注默认隐藏，悬停时浮现 —— 保持作品墙干净（参考图每张图下无文字） */
+  .arch-img figcaption{font-size:var(--fs-micro);letter-spacing:.18em;text-transform:uppercase;color:var(--rmute);
+    margin-top:6px;opacity:0;transition:opacity var(--dur-200) var(--ease)}
+  .arch-img:hover figcaption{opacity:1}
   .arch-note{font-family:var(--font-serif-cn);font-size:var(--fs-cn-small);line-height:1.7;color:var(--rbody);max-width:44ch;margin:14px 0 0}
+
+  /* ---------- 05 ARCHIVE 作品查看器（点击看大图 + 前后切换）---------- */
+  .arch-viewer{position:fixed;inset:0;z-index:220;display:flex;flex-direction:column;
+    background:rgba(18,16,13,.95);color:#e8e4dc;
+    opacity:0;visibility:hidden;
+    transition:opacity var(--dur-400) var(--ease),visibility 0s linear var(--dur-400)}
+  .arch-viewer.open{opacity:1;visibility:visible;transition:opacity var(--dur-400) var(--ease),visibility 0s}
+  .arch-viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:clamp(14px,2.4vh,24px) clamp(18px,3.4vw,44px);
+    font-family:"SF Mono","Menlo",monospace;font-size:var(--fs-micro);letter-spacing:.2em;text-transform:uppercase;color:rgba(232,228,220,.56)}
+  .arch-viewer-close{background:none;border:0;cursor:pointer;color:inherit;font:inherit;letter-spacing:.2em;padding:6px 2px}
+  .arch-viewer-close:hover{color:#e8e4dc}
+  .arch-viewer-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(18px,4vw,64px);position:relative}
+  .arch-viewer-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+  .arch-viewer-nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;
+    color:rgba(232,228,220,.5);font-size:clamp(20px,2.4vw,30px);line-height:1;padding:clamp(14px,2.6vh,26px) clamp(8px,1.2vw,16px);
+    transition:color var(--dur-200) var(--ease)}
+  .arch-viewer-nav:hover{color:#e8e4dc}
+  .arch-viewer-nav.prev{left:clamp(2px,.8vw,12px)}
+  .arch-viewer-nav.next{right:clamp(2px,.8vw,12px)}
+  .arch-viewer-meta{text-align:center;padding:clamp(14px,2.4vh,24px) clamp(24px,6vw,120px) clamp(22px,3.6vh,40px)}
+  .arch-viewer-meta h3{font-family:var(--font-serif);font-weight:400;font-size:var(--fs-title-archindex);margin:0 0 .4em;color:#e8e4dc}
+  .arch-viewer-meta .meta-line{font-family:"SF Mono","Menlo",monospace;font-size:var(--fs-micro);letter-spacing:.2em;text-transform:uppercase;color:rgba(232,228,220,.5);margin-bottom:.9em}
+  .arch-viewer-meta p{font-family:var(--font-serif-cn);font-size:var(--fs-cn-small);line-height:1.7;color:rgba(232,228,220,.78);max-width:52ch;margin:0 auto}
 
   /* ---------- 06 PROFILE（V4 编辑式档案页）---------- */
   .room[data-id="writing"] .inner{width:min(var(--measure-profile),100%)}
@@ -720,6 +756,9 @@
     .pf-tl-vbody .pf-tl-desc{font-size:var(--fs-pftldesc-v)}
     .work-story-media{grid-template-columns:1fr}
     .work-story-head{flex-direction:column;align-items:flex-start;gap:8px}
+    /* ARCHIVE：窄屏改两列，避免三列把作品压成小图 */
+    .arch-grid{grid-template-columns:repeat(2,1fr)}
+    .arch-img[data-tall="1"] img{max-height:clamp(220px,38vh,340px)}
   }
   .room .rv{opacity:0;transform:translateY(20px)}
   .room.active .rv{opacity:1;transform:none;transition:opacity var(--dur-850) var(--ease),transform var(--dur-850) var(--ease);transition-delay:calc(var(--d,0)*85ms + 140ms)}
@@ -1701,6 +1740,10 @@ document.getElementById('rooms').addEventListener('wheel', e => {
   e.preventDefault();
 }, { passive:false });
 window.addEventListener('keydown', e => {
+  /* ARCHIVE 查看器打开时优先接管 ←/→/ESC，避免 ESC 直接退馆 */
+  if (activeRoom && activeRoom.dataset.id === 'people' && activeRoom._archKey){
+    if (activeRoom._archKey(e)) { e.preventDefault(); return; }
+  }
   if (e.key !== 'Escape') return;
   /* STORIES 返回栈：放映 → 走近 → 展厅 → 离馆回城 */
   if (activeRoom && activeRoom.dataset.id === 'film'){
@@ -1928,28 +1971,66 @@ function renderRoom(el, d){
       ${foot}`;
   }
 
-  /* 05 ARCHIVE（Munari 画廊）：黑白方形网格 + 系列索引行 */
+  /* 05 ARCHIVE（Munari 摄影展墙）：标题退为轻量索引 → 作品墙铺开 → 点击进查看器。
+     作品保留原始横竖比例与色彩（不加 aspect-ratio / object-fit / 滤镜）。
+     系列索引条已移除：分类收进页头，正文只留作品（SPEC §3·05）。 */
   function renderPeopleRoom(){
-    const series = arr(d.blocks).map((b, i) => {
-      const imgs = mediaImgs(b.media, 'arch-img');
-      return `<article class="arch-series rv" style="--d:${i * 2 + 2}">
-        <div class="arch-index">
-          <span class="arch-no">${String(i + 1).padStart(2, '0')}</span>
-          <h2>${esc(txt(b.title))}${b.title_cn ? `<span class="cn">${esc(txt(b.title_cn))}</span>` : ''}</h2>
-          <span class="arch-count">${arr(b.media).length} pc</span>
-        </div>
-        <div class="arch-grid">${imgs}</div>
-        ${arr(b.paragraphs).length ? `<p class="arch-note">${esc(txt(arr(b.paragraphs)[0]))}</p>` : ''}
-      </article>`;
-    }).join('');
+    // 所有作品拍平成一个画廊：不按系列分组，作品共同构成一面墙
+    const pieces = [];
+    arr(d.blocks).forEach(b => {
+      arr(b.media).forEach(m => {
+        const src = mediaSrc(m);
+        if (!src) return;
+        pieces.push({
+          src,
+          ratio: Number(m && m.ratio) || 1,
+          alt: (m && m.alt) || '',
+          credit: (m && m.credit) || '',
+          title: txt(b.title),
+          title_cn: txt(b.title_cn),
+          meta: txt(b.work_meta),
+          meta_cn: txt(b.work_meta_cn),
+          note: txt(arr(b.paragraphs)[0]),
+          note_cn: txt(arr(b.paragraphs_cn)[0])
+        });
+      });
+    });
+    // 作品数据直接挂在每个 figure 的 data-* 上（不用内嵌数据容器：
+    // 本代码本身位于 script 块内，出现标签字面量会提前截断整段脚本）
+    const wall = pieces.map((p, i) =>
+      `<figure class="arch-img" data-piece="${i}" data-tall="${p.ratio < 0.95 ? 1 : 0}"
+        data-src="${esc(p.src)}" data-alt="${esc(p.alt)}"
+        data-title="${esc(p.title_cn || p.title)}" data-title-en="${esc(p.title)}"
+        data-meta="${esc([p.meta_cn || p.meta, p.credit].filter(Boolean).join(' · '))}"
+        data-note="${esc(p.note_cn || p.note)}"
+        role="button" tabindex="0" aria-label="${esc(p.title_cn || p.title || 'view piece')}">
+        <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async">
+        ${p.credit ? `<figcaption>${esc(p.credit)}</figcaption>` : ''}
+      </figure>`).join('');
     return `
       <header class="arch-wall rv" style="--d:0">
         <div class="arch-wall-eyebrow">${esc(d.number || '05')}<i></i><span>${esc(d.label || 'ARCHIVE')}</span><span class="w-cn">${esc(d.label_cn || '')}</span></div>
         <h1 class="arch-wall-title">${d.title_pre || ''}${d.title_em ? `<em>${esc(d.title_em)}</em>` : ''}${d.title_post || ''}${d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : ''}</h1>
         <p class="arch-wall-lede">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>
       </header>
-      ${series}
-      ${foot}`;
+      <div class="arch-grid">${wall}</div>
+      ${foot}
+      <div class="arch-viewer" data-arch-viewer aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="arch-viewer-bar">
+          <span data-arch-counter>01 / ${String(pieces.length).padStart(2, '0')}</span>
+          <button class="arch-viewer-close" data-arch-close type="button">CLOSE ✕</button>
+        </div>
+        <div class="arch-viewer-stage">
+          <button class="arch-viewer-nav prev" data-arch-prev type="button" aria-label="previous">‹</button>
+          <img data-arch-img src="" alt="">
+          <button class="arch-viewer-nav next" data-arch-next type="button" aria-label="next">›</button>
+        </div>
+        <div class="arch-viewer-meta">
+          <h3 data-arch-title></h3>
+          <div class="meta-line" data-arch-meta></div>
+          <p data-arch-note></p>
+        </div>
+      </div>`;
   }
 
   /* 06 PROFILE（V4 编辑式档案页）：01 INTRODUCTION 左文右像 → 02 APPROACH 动态 N 栏
@@ -2201,9 +2282,82 @@ function renderRoom(el, d){
   };
   const fn = renderers[d.id] || renderWorkRoom;
   el.querySelector('.inner').innerHTML = fn();
+  if (d.id === 'people') bindArchiveViewer(el);
   el._render = () => renderRoom(el, d);  /* 数据热更新入口（CMS/测试用）：用同一份 d 重渲染 */
 }
 window.__renderRoom = renderRoom;
+
+/* ARCHIVE 作品查看器：点击作品进大图，←/→ 前后切换，ESC 或点关闭退出。
+   数据直接从每个 figure 的 data-* 读取，不额外发请求、不用 <script> 容器。 */
+function bindArchiveViewer(el){
+  const viewer = el.querySelector('[data-arch-viewer]');
+  if (!viewer) return;
+  const thumbs = [...el.querySelectorAll('.arch-img')];
+  if (!thumbs.length) return;
+
+  // 从 DOM 还原作品列表
+  const pieces = thumbs.map(t => ({
+    src:   t.dataset.src   || '',
+    alt:   t.dataset.alt   || '',
+    title: t.dataset.title || '',
+    meta:  t.dataset.meta  || '',
+    note:  t.dataset.note  || ''
+  })).filter(p => p.src);
+
+  const imgEl    = viewer.querySelector('[data-arch-img]');
+  const counter  = viewer.querySelector('[data-arch-counter]');
+  const titleEl  = viewer.querySelector('[data-arch-title]');
+  const metaEl   = viewer.querySelector('[data-arch-meta]');
+  const noteEl   = viewer.querySelector('[data-arch-note]');
+  let idx = 0;
+
+  const pad2 = n => String(n).padStart(2, '0');
+  function show(i){
+    idx = (i + pieces.length) % pieces.length;
+    const p = pieces[idx];
+    imgEl.src = p.src;
+    imgEl.alt = p.alt || '';
+    counter.textContent = `${pad2(idx + 1)} / ${pad2(pieces.length)}`;
+    titleEl.textContent = p.title || '';
+    metaEl.textContent = p.meta || '';
+    metaEl.style.display = p.meta ? '' : 'none';
+    noteEl.textContent = p.note || '';
+    noteEl.style.display = p.note ? '' : 'none';
+  }
+  function open(i){
+    show(i);
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  thumbs.forEach(t => {
+    const i = Number(t.dataset.piece) || 0;
+    t.addEventListener('click', () => open(i));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+    });
+  });
+  viewer.querySelector('[data-arch-close]').addEventListener('click', close);
+  viewer.querySelector('[data-arch-prev]').addEventListener('click', () => show(idx - 1));
+  viewer.querySelector('[data-arch-next]').addEventListener('click', () => show(idx + 1));
+  viewer.addEventListener('click', e => { if (e.target === viewer) close(); });
+
+  // 键盘：← → 切换，ESC 退出（只在查看器打开时接管，避免干扰全局 ESC 退馆）
+  el._archKey = e => {
+    if (!viewer.classList.contains('open')) return false;
+    if (e.key === 'Escape')      { close(); return true; }
+    if (e.key === 'ArrowLeft')   { show(idx - 1); return true; }
+    if (e.key === 'ArrowRight')  { show(idx + 1); return true; }
+    return false;
+  };
+  el._archClose = close;
+}
 
 /* Labels (numbers + words) are editable through Decap CMS — one JSON file
    per building. Apply each to the in-plan plate and the side index. The
@@ -2270,7 +2424,7 @@ function applyWalks(d){
   /* Embedded content fallback: lets the page render even when opened
      directly from disk (file://) where fetch is blocked. Decap CMS
      edits still override these via content/*.json on a served page. */
-  window.__EMBEDDED__ = {"rooms":{"work":{"id":"work","number":"01","label":"WORK","label_cn":"实践与作品","title_pre":"A structure for ","title_em":"messy","title_post":" things.","title_cn":"为繁杂之事建立结构。","intro":"Real projects, coordination and deliverables — for employers, clients and collaborators.","intro_cn":"真实的项目、协作方式与可交付能力——面向雇主、客户与合作伙伴。","paragraphs":["Most of my days are spent turning something shapeless into something other people can stand inside: an agreement, a system, a plan that survives contact with a Tuesday.","I like the moment it stops being a conversation and starts having edges. That moment is the whole job."],"paragraphs_cn":["我的大部分日常，是把无形的东西整理成他人可以立足的结构：一份协议、一套流程、一个能扛住普通周二的计划。","我喜欢它从交谈变成有轮廓的瞬间。那个瞬间，就是这份工作的全部意义。"],"list":[{"label":"business development","num":"01"},{"label":"project coordination","num":"02"},{"label":"contracts","num":"03"},{"label":"content organisation","num":"04"},{"label":"process","num":"05"}],"blocks":[{"type":"case","title":"Architecture studio support","title_cn":"建筑事务所支持","role":"operations & coordination","role_cn":"运营与协调","paragraphs":["Several years inside architecture studios: operations, full-cycle HR, project records, client communication and the quiet plumbing that keeps a studio running.","PLACEHOLDER — to be filled: studio name, years, representative work. Replace with real details in the CMS."],"paragraphs_cn":["在建筑事务所多年的工作：运营、全周期人事、项目档案、客户沟通，以及让事务所运转起来的那些安静的管道。","占位说明——待补充：事务所名称、年份、代表性工作。请在后台替换为真实信息。"],"media":[{"src":"./media/work-2.webp","alt":"Project placeholder image","credit":"PLACEHOLDER · replace with a real photo"}]},{"type":"case","title":"To be added","title_cn":"待新增案例","role":"placeholder","role_cn":"占位","paragraphs":["PLACEHOLDER — a third case slot. Add a new project here once material is ready: the brief, your role, the process, the outcome.","Per the exhibition standard, each case follows: The Brief → The Challenge → My Role → The Process → The Outcome."],"paragraphs_cn":["占位说明——第三个案例位。待有新的项目素材后在此补充：项目背景、你的角色、过程与成果。","按展览规范，每个案例包含：任务 → 挑战 → 我的角色 → 过程 → 成果。"],"media":[]}]},"film":{"id":"film","number":"02","label":"STORIES","label_cn":"思想与创作","title_pre":"A film about ","title_em":"living here","title_post":".","title_cn":"关于在这里生活。","intro":"A personal film about finding a place for oneself in the city.","intro_cn":"一部关于在城市里寻找自身位置的个人影像。","paragraphs":["The film began as a video self-portrait. Through the streets, spaces and people of Shenzhen, it became a record of moving from observation towards participation.","Completed during the 2026 Self-Portrait Workshop, Living Here is a personal film about a changing relationship with the city."],"paragraphs_cn":["影片始于一次影像自画像的尝试。通过记录深圳的街道、空间和人，从远处观看，逐渐走进具体的场景与人群。","《在这里生活》完成于 2026 年自画像工作坊，记录一个人与城市关系逐渐变化的过程。"],"list":[],"blocks":[{"type":"video","title":"《在这里生活》Living Here","title_cn":"在这里生活","paragraphs":[],"paragraphs_cn":[],"video":{"platform":"bilibili","bvid":"BV1mSC2zqELn","poster":"./media/living-here-cover.jpg"}},{"type":"text","title":"Behind the film","title_cn":"关于这部电影","paragraphs":["The camera looks at everyday life in Shenzhen: its changing spaces and the people who inhabit them. What began as a self-portrait became a way to ask how we live here."],"paragraphs_cn":["镜头记录深圳的日常、变化中的空间和生活其中的人。从自画像出发，逐渐转向一个问题：我们如何在这里生活？"],"media":[]}]},"life":{"id":"life","number":"03","label":"CITY","label_cn":"城市观察","title_pre":"The unglamorous ","title_em":"middle","title_post":".","title_cn":"不华丽的中段。","intro":"The city as I see it: buildings, neighbourhoods, routes and stories — with an observer's eye, not a guidebook's.","intro_cn":"我眼中的城市：建筑、街区、路线与故事——用观察者的眼睛，而非旅游指南。","paragraphs":["Bills, sleep, the walk to the supermarket, the plant that survives despite me. The part that isn't a story, and holds up all the other parts.","I am trying to give it the same care I give the work. It is harder than it sounds."],"paragraphs_cn":["账单、睡眠、去超市的路、那盆勉强活下来的植物。这些不是故事的部分，却支撑着所有其他部分。","我在尝试把给工作的那份用心，也给到这里。听起来简单，做起来难得多。"],"list":[{"label":"buildings","num":"01"},{"label":"neighbourhoods","num":"02"},{"label":"routes","num":"03"},{"label":"night walks","num":"04"}],"blocks":[{"type":"feature","title":"Shenzhen, by foot","title_cn":"步行深圳","paragraphs":["A series of city observations from Shenzhen: the buildings that catch the light, the blocks that hold their own quiet, and the routes that connect them.","PLACEHOLDER — to be filled: a city essay with real photos and a route map. Replace with a real city feature in the CMS."],"paragraphs_cn":["一组来自深圳的城市观察：接住光线的建筑、保有自己安静的街区，以及把它们串起来的路线。","占位说明——待补充：一篇带真实照片和路线图的城市专题。请在后台替换为真实内容。"],"media":[{"src":"./media/city-1.webp","alt":"City observation placeholder","credit":"PLACEHOLDER · replace with a real street photo"}]},{"type":"feature","title":"Neighbourhood notes","title_cn":"街区笔记","paragraphs":["Notes on the neighbourhoods I know best: what each one is actually good for, what changes at night, what I keep returning to.","PLACEHOLDER — to be filled: neighbourhood notes with real photos. Replace with a real city feature in the CMS."],"paragraphs_cn":["关于我最熟悉的街区的记录：每个地方真正适合做什么、夜里发生什么变化、我反复回去的理由。","占位说明——待补充：带真实照片的街区笔记。请在后台替换为真实内容。"],"media":[{"src":"./media/city-2.webp","alt":"Neighbourhood placeholder","credit":"PLACEHOLDER · replace with a real street photo"}]}]},"coffee":{"id":"coffee","number":"04","label":"PLACES","label_cn":"值得发现的地方","title_pre":"The cheapest ","title_em":"third place","title_post":".","title_cn":"最便宜的「第三场所」。","intro":"Places worth knowing: cafés, food, bookshops and rooms I have been to and would send you to.","intro_cn":"值得发现的地方：我去过、并愿意推荐给你的咖啡馆、美食、书店与空间。","paragraphs":["A café is a room you can rent with the price of a cup. I go for the window, the noise, and the fact that nobody asks me what I am doing there.","Half of this city was probably drawn on the back of a receipt in one."],"paragraphs_cn":["咖啡馆是一杯咖啡的价钱就能租下的房间。我去，是为了窗边的位置、嘈杂的空气，以及没有人问我在那儿做什么。","这座城市的一半，可能都是在这样的地方、在收据背面画出来的。"],"list":[{"label":"coffee","num":"01"},{"label":"food","num":"02"},{"label":"books","num":"03"},{"label":"rooms","num":"04"}],"blocks":[{"type":"place","title":"Place one · to be filled","title_cn":"地点一 · 待补充","place_meta":"PLACEHOLDER · city & address","place_meta_cn":"占位 · 城市与地址","paragraphs":["PLACEHOLDER — to be filled: the name of a real place, its city, one line on why it is worth knowing, and a short personal note.","Per the exhibition standard: one main photo, the name, the city, a recommendation reason and a brief personal experience. No ratings, no review-site style."],"paragraphs_cn":["占位说明——待补充：一个真实地点的名称、城市、一句推荐理由和简短个人体验。","按展览规范：地点主图、名称、城市、一句推荐理由与简短个人体验。不做评分，不做点评网站式呈现。"],"media":[{"src":"./media/places-1.webp","alt":"Place placeholder","credit":"PLACEHOLDER · replace with a real photo"}]},{"type":"place","title":"Place two · to be filled","title_cn":"地点二 · 待补充","place_meta":"PLACEHOLDER · city & address","place_meta_cn":"占位 · 城市与地址","paragraphs":["PLACEHOLDER — to be filled: the second real place, with the same fields as above."],"paragraphs_cn":["占位说明——待补充：第二个真实地点，字段与上一处一致。"],"media":[{"src":"./media/places-2.webp","alt":"Place placeholder","credit":"PLACEHOLDER · replace with a real photo"}]},{"type":"place","title":"Place three · to be filled","title_cn":"地点三 · 待补充","place_meta":"PLACEHOLDER · city & address","place_meta_cn":"占位 · 城市与地址","paragraphs":["PLACEHOLDER — to be filled: the third real place. Two more slots are ready for a total of five."],"paragraphs_cn":["占位说明——待补充：第三个真实地点。另有两个空位，共可容纳五个。"],"media":[{"src":"./media/places-3.webp","alt":"Place placeholder","credit":"PLACEHOLDER · replace with a real photo"}]}]},"people":{"id":"people","number":"05","label":"ARCHIVE","label_cn":"个人收藏","title_pre":"The street is the ","title_em":"city","title_post":".","title_cn":"街道，才是城市。","intro":"Things worth keeping: selected photos, drawings, objects and old writings — kept here, not in a feed.","intro_cn":"值得留下的：精选的摄影、手绘、手工与旧文章——存在这里，而非信息流里。","paragraphs":["Everything interesting happens in the space between two buildings: the crossing, the wait, the accidental conversation. I would rather design that space than the buildings.","A city is not its roofs. It is the people who are slightly late."],"paragraphs_cn":["所有有趣的事都发生在两栋建筑之间：过街、等待、偶然的交谈。比起建筑，我更愿意设计那个空间。","城市不是它的屋顶。城市是那些略微迟到的人。"],"list":[{"label":"photography","num":"01"},{"label":"objects","num":"02"},{"label":"drawings","num":"03"},{"label":"notes","num":"04"}],"blocks":[{"type":"work","title":"Work one · to be filled","title_cn":"作品一 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: a selected piece with a short note (place, time, one line on why it is kept).","Per the exhibition standard: a piece may take a full screen with a short note; text is optional."],"paragraphs_cn":["占位说明——待补充：一件精选作品，附简短说明（地点、时间、留下的一句理由）。","按展览规范：单件作品可以占据整个画面，文字说明可选。"],"media":[{"src":"./media/archive-1.webp","alt":"Archive placeholder","credit":"PLACEHOLDER · replace with a real piece"}]},{"type":"work","title":"Work two · to be filled","title_cn":"作品二 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: the second selected piece."],"paragraphs_cn":["占位说明——待补充：第二件精选作品。"],"media":[{"src":"./media/archive-2.webp","alt":"Archive placeholder","credit":"PLACEHOLDER · replace with a real piece"}]},{"type":"work","title":"Work three · to be filled","title_cn":"作品三 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: the third selected piece. The room is ready for six to twelve works."],"paragraphs_cn":["占位说明——待补充：第三件精选作品。本馆可容纳六至十二件作品。"],"media":[{"src":"./media/archive-3.webp","alt":"Archive placeholder","credit":"PLACEHOLDER · replace with a real piece"}]}]},"writing":{"id":"writing","number":"06","label":"PROFILE","label_cn":"策展人档案","_说明":"PROFILE 页全部内容在此编辑。改文字直接改对应字段；approach.items 数组增删条目；background.milestones 数组增删节点（order 控制顺序）。照片换 media/ 下的文件并改 portrait.src。","title_pre":"The person ","title_em":"behind","title_post":" the city.","title_cn":"这座小城背后的人。","intro":"An ongoing exhibition of a person — six rooms, one small city.","intro_cn":"一场持续生长的个人展览——六个展馆，一座小城。","portrait":{"src":"./media/profile-portrait.webp","alt":"汤鸣的暖光侧颜肖像","credit":"SHENZHEN · 2026","object_position":"center 40%","aspect_ratio":"4/5"},"introduction":{"eyebrow":"01 / INTRODUCTION","paragraphs_cn":["我一直对不同领域之间的连接感兴趣。","这些年，我在商务、项目协调与内容策划等工作中积累经验，也不断探索城市、建筑、影像与日常生活。","我喜欢观察事物之间的关系，也喜欢把分散的想法整理成有意义的东西。","A Small City，是我把这些经历、兴趣和创造尝试汇集在一起的地方。"]},"approach":{"eyebrow":"02 / APPROACH","title_pre":"How I ","title_em":"see","title_post":" and work.","title_cn":"我如何观察与工作。","subtitle":"The way I approach things.","items":[{"num":"01","title":"Make sense","title_cn":"整理复杂的信息","desc":"从纷繁的信息中找到逻辑，让复杂的事情变得清晰。"},{"num":"02","title":"Make things happen","title_cn":"推动项目与合作","desc":"连接资源、协调各方，让想法逐步落地。"},{"num":"03","title":"Make things visible","title_cn":"通过创作与表达","desc":"用策划、视觉与影像，把想法转化为可被感知的成果。"}]},"background":{"eyebrow":"03 / BACKGROUND & COLLABORATION","title_pre":"A few ","title_em":"coordinates","title_post":".","title_cn":"几个坐标。","subtitle":"Some milestones along the way.","milestones":[{"id":"m1","order":1,"time":"EARLIER","category":"跨行业经历","title":"跨行业经历","desc":"旅游、教育、消费电子、外贸等领域的业务与沟通经验。"},{"id":"m2","order":2,"time":"2016–2025","category":"项目与协作","title":"项目与协作","desc":"长期参与项目跟进、商务支持、跨团队协作与事务所运营。"},{"id":"m3","order":3,"time":"2017","category":"城市与建筑","title":"城市与建筑","desc":"深港城市\\建筑双年展是我进一步接触城市、建筑与策展领域的重要经历。这是相关时期的特别事件节点。","special":true},{"id":"m4","order":4,"time":"NOW","category":"独立探索","title":"独立探索","desc":"影像、城市观察、视觉表达，以及 A Small City。"}]},"footer_cta":{"title":"Currently open to","title_cn":"期待与你的合作与交流。","links":[{"label":"VIEW SELECTED WORK","href":"#work","type":"room"},{"label":"DOWNLOAD CV","href":"","type":"file"},{"label":"GET IN TOUCH","href":"mailto:tangming1025@gmail.com","type":"mail"}]},"contacts":[{"type":"email","label":"EMAIL","value":"tangming1025@gmail.com"},{"type":"wechat","label":"WECHAT","value":"tangming1025"}],"list":[{"label":"introduction","num":"01"},{"label":"approach","num":"02"},{"label":"background","num":"03"},{"label":"contact","num":"04"}]}},"labels":{"work":{"id":"work","number":"01","label":"WORK","label_cn":"实践与作品"},"film":{"id":"film","number":"02","label":"STORIES","label_cn":"思想与创作"},"life":{"id":"life","number":"03","label":"CITY","label_cn":"城市观察"},"coffee":{"id":"coffee","number":"04","label":"PLACES","label_cn":"值得发现的地方"},"people":{"id":"people","number":"05","label":"ARCHIVE","label_cn":"个人收藏"},"writing":{"id":"writing","number":"06","label":"PROFILE","label_cn":"策展人档案"}},"hud":{"title":"A SMALL CITY","title_cn":"一座小城","subtitle":"an ongoing exhibition of a person","subtitle_cn":"一场持续生长的个人展览"},"walks":{"heading":"CURATED WALKS","heading_cn":"策展路线","routes":[{"name":"MEET THE PERSON","name_cn":"认识这个人","tag":"FIRST VISIT · 5–7 MIN","tag_cn":"初次参观 · 5–7 分钟","steps":"STORIES → WORK → CITY → PLACES → ARCHIVE","steps_cn":"思想与创作 → 实践与作品 → 城市观察 → 值得发现的地方 → 个人收藏"},{"name":"WORK & COLLABORATION","name_cn":"工作与协作","tag":"PROFESSIONAL · 3–5 MIN","tag_cn":"职业视角 · 3–5 分钟","steps":"WORK → STORIES → PROFILE","steps_cn":"实践与作品 → 思想与创作 → 策展人档案"},{"name":"A WALK THROUGH THE CITY","name_cn":"穿行城市","tag":"CITY & CULTURE · 3–5 MIN","tag_cn":"城市与文化 · 3–5 分钟","steps":"CITY → PLACES → ARCHIVE","steps_cn":"城市观察 → 值得发现的地方 → 个人收藏"}]}};
+  window.__EMBEDDED__ = {"rooms":{"coffee":{"id":"coffee","number":"04","label":"PLACES","label_cn":"值得发现的地方","title_pre":"The cheapest ","title_em":"third place","title_post":".","title_cn":"最便宜的「第三场所」。","intro":"Places worth knowing: cafés, food, bookshops and rooms I have been to and would send you to.","intro_cn":"值得发现的地方：我去过、并愿意推荐给你的咖啡馆、美食、书店与空间。","paragraphs":["A café is a room you can rent with the price of a cup. I go for the window, the noise, and the fact that nobody asks me what I am doing there.","Half of this city was probably drawn on the back of a receipt in one."],"paragraphs_cn":["咖啡馆是一杯咖啡的价钱就能租下的房间。我去，是为了窗边的位置、嘈杂的空气，以及没有人问我在那儿做什么。","这座城市的一半，可能都是在这样的地方、在收据背面画出来的。"],"list":[{"label":"coffee","num":"01"},{"label":"food","num":"02"},{"label":"books","num":"03"},{"label":"rooms","num":"04"}],"blocks":[{"type":"place","title":"Place one · to be filled","title_cn":"地点一 · 待补充","place_meta":"PLACEHOLDER · city & address","place_meta_cn":"占位 · 城市与地址","paragraphs":["PLACEHOLDER — to be filled: the name of a real place, its city, one line on why it is worth knowing, and a short personal note.","Per the exhibition standard: one main photo, the name, the city, a recommendation reason and a brief personal experience. No ratings, no review-site style."],"paragraphs_cn":["占位说明——待补充：一个真实地点的名称、城市、一句推荐理由和简短个人体验。","按展览规范：地点主图、名称、城市、一句推荐理由与简短个人体验。不做评分，不做点评网站式呈现。"],"media":[{"src":"./media/places-1.webp","alt":"Place placeholder","credit":"PLACEHOLDER · replace with a real photo"}]},{"type":"place","title":"Place two · to be filled","title_cn":"地点二 · 待补充","place_meta":"PLACEHOLDER · city & address","place_meta_cn":"占位 · 城市与地址","paragraphs":["PLACEHOLDER — to be filled: the second real place, with the same fields as above."],"paragraphs_cn":["占位说明——待补充：第二个真实地点，字段与上一处一致。"],"media":[{"src":"./media/places-2.webp","alt":"Place placeholder","credit":"PLACEHOLDER · replace with a real photo"}]},{"type":"place","title":"Place three · to be filled","title_cn":"地点三 · 待补充","place_meta":"PLACEHOLDER · city & address","place_meta_cn":"占位 · 城市与地址","paragraphs":["PLACEHOLDER — to be filled: the third real place. Two more slots are ready for a total of five."],"paragraphs_cn":["占位说明——待补充：第三个真实地点。另有两个空位，共可容纳五个。"],"media":[{"src":"./media/places-3.webp","alt":"Place placeholder","credit":"PLACEHOLDER · replace with a real photo"}]}]},"film":{"id":"film","number":"02","label":"STORIES","label_cn":"思想与创作","title_pre":"A film about ","title_em":"living here","title_post":".","title_cn":"关于在这里生活。","intro":"A personal film about finding a place for oneself in the city.","intro_cn":"一部关于在城市里寻找自身位置的个人影像。","paragraphs":["The film began as a video self-portrait. Through the streets, spaces and people of Shenzhen, it became a record of moving from observation towards participation.","Completed during the 2026 Self-Portrait Workshop, Living Here is a personal film about a changing relationship with the city."],"paragraphs_cn":["影片始于一次影像自画像的尝试。通过记录深圳的街道、空间和人，从远处观看，逐渐走进具体的场景与人群。","《在这里生活》完成于 2026 年自画像工作坊，记录一个人与城市关系逐渐变化的过程。"],"list":[],"blocks":[{"type":"video","title":"《在这里生活》Living Here","title_cn":"在这里生活","paragraphs":[],"paragraphs_cn":[],"video":{"platform":"bilibili","bvid":"BV1mSC2zqELn","poster":"./media/living-here-cover.jpg"}},{"type":"text","title":"Behind the film","title_cn":"关于这部电影","paragraphs":["The camera looks at everyday life in Shenzhen: its changing spaces and the people who inhabit them. What began as a self-portrait became a way to ask how we live here."],"paragraphs_cn":["镜头记录深圳的日常、变化中的空间和生活其中的人。从自画像出发，逐渐转向一个问题：我们如何在这里生活？"],"media":[]}]},"life":{"id":"life","number":"03","label":"CITY","label_cn":"城市观察","title_pre":"The unglamorous ","title_em":"middle","title_post":".","title_cn":"不华丽的中段。","intro":"The city as I see it: buildings, neighbourhoods, routes and stories — with an observer's eye, not a guidebook's.","intro_cn":"我眼中的城市：建筑、街区、路线与故事——用观察者的眼睛，而非旅游指南。","paragraphs":["Bills, sleep, the walk to the supermarket, the plant that survives despite me. The part that isn't a story, and holds up all the other parts.","I am trying to give it the same care I give the work. It is harder than it sounds."],"paragraphs_cn":["账单、睡眠、去超市的路、那盆勉强活下来的植物。这些不是故事的部分，却支撑着所有其他部分。","我在尝试把给工作的那份用心，也给到这里。听起来简单，做起来难得多。"],"list":[{"label":"buildings","num":"01"},{"label":"neighbourhoods","num":"02"},{"label":"routes","num":"03"},{"label":"night walks","num":"04"}],"blocks":[{"type":"feature","title":"Shenzhen, by foot","title_cn":"步行深圳","paragraphs":["A series of city observations from Shenzhen: the buildings that catch the light, the blocks that hold their own quiet, and the routes that connect them.","PLACEHOLDER — to be filled: a city essay with real photos and a route map. Replace with a real city feature in the CMS."],"paragraphs_cn":["一组来自深圳的城市观察：接住光线的建筑、保有自己安静的街区，以及把它们串起来的路线。","占位说明——待补充：一篇带真实照片和路线图的城市专题。请在后台替换为真实内容。"],"media":[{"src":"./media/city-1.webp","alt":"City observation placeholder","credit":"PLACEHOLDER · replace with a real street photo"}]},{"type":"feature","title":"Neighbourhood notes","title_cn":"街区笔记","paragraphs":["Notes on the neighbourhoods I know best: what each one is actually good for, what changes at night, what I keep returning to.","PLACEHOLDER — to be filled: neighbourhood notes with real photos. Replace with a real city feature in the CMS."],"paragraphs_cn":["关于我最熟悉的街区的记录：每个地方真正适合做什么、夜里发生什么变化、我反复回去的理由。","占位说明——待补充：带真实照片的街区笔记。请在后台替换为真实内容。"],"media":[{"src":"./media/city-2.webp","alt":"Neighbourhood placeholder","credit":"PLACEHOLDER · replace with a real street photo"}]}]},"people":{"id":"people","number":"05","label":"ARCHIVE","label_cn":"个人收藏","title_pre":"Things worth ","title_em":"keeping","title_post":".","title_cn":"值得留下的。","intro":"Selected photography, handmade objects and writings — kept here, not in a feed.","intro_cn":"精选的个人摄影、手工作品与写的文章——存在这里，而非信息流里。","paragraphs":["Everything interesting happens in the space between two buildings: the crossing, the wait, the accidental conversation. I would rather design that space than the buildings.","A city is not its roofs. It is the people who are slightly late."],"paragraphs_cn":["所有有趣的事都发生在两栋建筑之间：过街、等待、偶然的交谈。比起建筑，我更愿意设计那个空间。","城市不是它的屋顶。城市是那些略微迟到的人。"],"list":[{"label":"photography","num":"01"},{"label":"objects","num":"02"},{"label":"drawings","num":"03"},{"label":"notes","num":"04"}],"blocks":[{"type":"work","title":"Work one · to be filled","title_cn":"作品一 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: a selected piece with a short note (place, time, one line on why it is kept)."],"paragraphs_cn":["占位说明——待补充：一件精选作品，附简短说明（地点、时间、留下的一句理由）。"],"media":[{"src":"./media/archive-01.webp","alt":"城市摄影 · 布料市场仰视","credit":"PLACEHOLDER","ratio":0.562,"w":1012,"h":1800}]},{"type":"work","title":"Work two · to be filled","title_cn":"作品二 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: the second selected piece."],"paragraphs_cn":["占位说明——待补充：第二件精选作品。"],"media":[{"src":"./media/archive-02.webp","alt":"城市摄影 · 巷道纵深","credit":"PLACEHOLDER","ratio":0.983,"w":1769,"h":1800}]},{"type":"work","title":"Work three · to be filled","title_cn":"作品三 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: the third selected piece."],"paragraphs_cn":["占位说明——待补充：第三件精选作品。"],"media":[{"src":"./media/archive-03.webp","alt":"城市摄影 · 海边灯塔","credit":"PLACEHOLDER","ratio":1.779,"w":1800,"h":1012}]},{"type":"work","title":"Work four · to be filled","title_cn":"作品四 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: the fourth selected piece."],"paragraphs_cn":["占位说明——待补充：第四件精选作品。"],"media":[{"src":"./media/archive-04.webp","alt":"城市摄影 · 三角梅与老墙","credit":"PLACEHOLDER","ratio":0.75,"w":960,"h":1280}]},{"type":"work","title":"Work five · to be filled","title_cn":"作品五 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: the fifth selected piece."],"paragraphs_cn":["占位说明——待补充：第五件精选作品。"],"media":[{"src":"./media/archive-05.webp","alt":"城市摄影 · 夜间高架","credit":"PLACEHOLDER","ratio":1.779,"w":1800,"h":1012}]},{"type":"work","title":"Work six · to be filled","title_cn":"作品六 · 待补充","work_meta":"PLACEHOLDER · place · time","work_meta_cn":"占位 · 地点 · 时间","paragraphs":["PLACEHOLDER — to be filled: the sixth selected piece. The room is ready for six to twelve works."],"paragraphs_cn":["占位说明——待补充：第六件精选作品。本馆可容纳六至十二件作品。"],"media":[{"src":"./media/archive-06.webp","alt":"城市摄影 · 白色建筑与蓝天","credit":"PLACEHOLDER","ratio":1.44,"w":1800,"h":1250}]}]},"work":{"id":"work","number":"01","label":"WORK","label_cn":"实践与作品","title_pre":"A structure for ","title_em":"messy","title_post":" things.","title_cn":"为繁杂之事建立结构。","intro":"Real projects, coordination and deliverables — for employers, clients and collaborators.","intro_cn":"真实的项目、协作方式与可交付能力——面向雇主、客户与合作伙伴。","paragraphs":["Most of my days are spent turning something shapeless into something other people can stand inside: an agreement, a system, a plan that survives contact with a Tuesday.","I like the moment it stops being a conversation and starts having edges. That moment is the whole job."],"paragraphs_cn":["我的大部分日常，是把无形的东西整理成他人可以立足的结构：一份协议、一套流程、一个能扛住普通周二的计划。","我喜欢它从交谈变成有轮廓的瞬间。那个瞬间，就是这份工作的全部意义。"],"list":[{"label":"business development","num":"01"},{"label":"project coordination","num":"02"},{"label":"contracts","num":"03"},{"label":"content organisation","num":"04"},{"label":"process","num":"05"}],"blocks":[{"type":"case","title":"Architecture studio support","title_cn":"建筑事务所支持","role":"operations & coordination","role_cn":"运营与协调","paragraphs":["Several years inside architecture studios: operations, full-cycle HR, project records, client communication and the quiet plumbing that keeps a studio running.","PLACEHOLDER — to be filled: studio name, years, representative work. Replace with real details in the CMS."],"paragraphs_cn":["在建筑事务所多年的工作：运营、全周期人事、项目档案、客户沟通，以及让事务所运转起来的那些安静的管道。","占位说明——待补充：事务所名称、年份、代表性工作。请在后台替换为真实信息。"],"media":[{"src":"./media/work-2.webp","alt":"Project placeholder image","credit":"PLACEHOLDER · replace with a real photo"}]},{"type":"case","title":"To be added","title_cn":"待新增案例","role":"placeholder","role_cn":"占位","paragraphs":["PLACEHOLDER — a third case slot. Add a new project here once material is ready: the brief, your role, the process, the outcome.","Per the exhibition standard, each case follows: The Brief → The Challenge → My Role → The Process → The Outcome."],"paragraphs_cn":["占位说明——第三个案例位。待有新的项目素材后在此补充：项目背景、你的角色、过程与成果。","按展览规范，每个案例包含：任务 → 挑战 → 我的角色 → 过程 → 成果。"],"media":[]}]},"writing":{"id":"writing","number":"06","label":"PROFILE","label_cn":"策展人档案","_说明":"PROFILE 页全部内容在此编辑。改文字直接改对应字段；approach.items 数组增删条目；background.milestones 数组增删节点（order 控制顺序）。照片换 media/ 下的文件并改 portrait.src。","title_pre":"The person ","title_em":"behind","title_post":" the city.","title_cn":"这座小城背后的人。","site_name":"A SMALL CITY","owner_name":"TANG MING","intro":"An ongoing exhibition of a person — six rooms, one small city.","intro_cn":"一场持续生长的个人展览——六个展馆，一座小城。","portrait":{"src":"./media/profile-portrait.webp","alt":"汤鸣的暖光侧颜肖像","credit":"SHENZHEN · 2026","object_position":"center top","aspect_ratio":"944/1226"},"introduction":{"eyebrow":"01 / INTRODUCTION","paragraphs_cn":["我一直对不同领域之间的连接感兴趣。","这些年，我在商务、项目协调与内容策划等工作中积累经验，也不断探索城市、建筑、影像与日常生活。","我喜欢观察事物之间的关系，也喜欢把分散的想法整理成有意义的东西。","A Small City，是我把这些经历、兴趣和创造尝试汇集在一起的地方。"]},"approach":{"eyebrow":"02 / APPROACH","title_pre":"How I ","title_em":"see","title_post":" and work.","title_cn":"我如何观察与工作。","subtitle":"The way I approach things.","items":[{"num":"01","title":"Make sense","title_cn":"整理复杂的信息，","desc":"让复杂的事情变得清晰。","link":{"label":"VIEW WORK","href":"#work","type":"room"}},{"num":"02","title":"Make things happen","title_cn":"连接资源、协调合作，","desc":"让项目向前推进。","link":{"label":"VIEW PROJECTS","href":"#work","type":"room"}},{"num":"03","title":"Make things visible","title_cn":"通过策划、设计和影像，","desc":"将想法转化为成果。","link":{"label":"VIEW STORIES","href":"#film","type":"room"}}]},"background":{"eyebrow":"03 / BACKGROUND & COLLABORATION","title_pre":"A few ","title_em":"coordinates","title_post":".","title_cn":"几个坐标。","subtitle":"Some milestones along the way.","milestones":[{"id":"m1","order":1,"time":"EARLIER","category":"跨行业经历","title":"跨行业经历","desc":"旅游、教育、消费电子、外贸等领域的业务与沟通经验。"},{"id":"m2","order":2,"time":"2016–2025","category":"项目与协作","title":"项目与协作","desc":"长期参与项目跟进、商务支持、跨团队协作与事务所运营。"},{"id":"m3","order":3,"time":"2017","category":"城市与建筑","title":"城市与建筑","desc":"深港城市\\建筑双年展之后，逐渐进入城市、建筑与策展相关领域。","special":true},{"id":"m4","order":4,"time":"NOW","category":"独立探索","title":"独立探索","desc":"影像、城市观察、视觉表达，以及 A Small City。"}]},"footer_cta":{"title":"Currently open to","title_cn":"期待与你的合作与交流。","links":[{"label":"VIEW SELECTED WORK","href":"#work","type":"room"},{"label":"DOWNLOAD CV","href":"","type":"file"},{"label":"GET IN TOUCH","href":"mailto:tangming1025@gmail.com","type":"mail"}]},"list":[{"label":"introduction","num":"01"},{"label":"approach","num":"02"},{"label":"background","num":"03"},{"label":"contact","num":"04"}]}},"labels":{"coffee":{"id":"coffee","number":"04","label":"PLACES","label_cn":"值得发现的地方"},"film":{"id":"film","number":"02","label":"STORIES","label_cn":"思想与创作"},"life":{"id":"life","number":"03","label":"CITY","label_cn":"城市观察"},"people":{"id":"people","number":"05","label":"ARCHIVE","label_cn":"个人收藏"},"work":{"id":"work","number":"01","label":"WORK","label_cn":"实践与作品"},"writing":{"id":"writing","number":"06","label":"PROFILE","label_cn":"策展人档案"}},"hud":{"title":"A SMALL CITY","title_cn":"一座小城","subtitle":"an ongoing exhibition of a person","subtitle_cn":"一场持续生长的个人展览"},"walks":{"heading":"CURATED WALKS","heading_cn":"策展路线","routes":[{"name":"MEET THE PERSON","name_cn":"认识这个人","tag":"FIRST VISIT · 5–7 MIN","tag_cn":"初次参观 · 5–7 分钟","steps":"STORIES → WORK → CITY → PLACES → ARCHIVE","steps_cn":"思想与创作 → 实践与作品 → 城市观察 → 值得发现的地方 → 个人收藏"},{"name":"WORK & COLLABORATION","name_cn":"工作与协作","tag":"PROFESSIONAL · 3–5 MIN","tag_cn":"职业视角 · 3–5 分钟","steps":"WORK → STORIES → PROFILE","steps_cn":"实践与作品 → 思想与创作 → 策展人档案"},{"name":"A WALK THROUGH THE CITY","name_cn":"穿行城市","tag":"CITY & CULTURE · 3–5 MIN","tag_cn":"城市与文化 · 3–5 分钟","steps":"CITY → PLACES → ARCHIVE","steps_cn":"城市观察 → 值得发现的地方 → 个人收藏"}]}};
 
 const contentReady = Promise.all([
   Promise.all(

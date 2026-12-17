@@ -98,6 +98,14 @@
 
   /* ---------- 版心 ---------- */
   --max-content: 1440px;
+  /* 编辑型五馆的版心宽度（2026-12-17 登记，值 = index.html 原字面值，零外观变化）。
+     页面写法为 width:min(var(--measure-*),100%)，保留 min() 的满幅收缩语义。
+     版心宽度是各馆版式语言的一部分，宽度不同则宽屏下留白不同（见 GDS §5.3）。 */
+  --measure-work: 1120px;
+  --measure-city: 1160px;
+  --measure-places: 1240px;
+  --measure-archive: 1120px;
+  --measure-profile: 1120px;
   /* C3 已裁决 = B（GDS §5.3）：边距双档。
      归属：HOME / STORIES → --gutter-stage；
            WORK / CITY / PLACES / ARCHIVE / PROFILE → --gutter-editorial。 */

@@ -345,7 +345,7 @@
   ================================================================ */
 
   /* ---------- 01 WORK（W&M 编辑部长页）---------- */
-  .room[data-id="work"] .inner{width:min(1120px,100%)}
+  .room[data-id="work"] .inner{width:min(var(--measure-work),100%)}
   .work-hero{max-width:62ch;padding-top:clamp(4px,2vh,20px)}
   .work-hero-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(20px,3.4vh,36px)}
   .work-hero-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
@@ -514,7 +514,7 @@
   .room[data-id="film"] .idx{color:rgba(239,233,218,.62);text-shadow:0 1px 8px rgba(0,0,0,.8)}
 
   /* ---------- 03 CITY（Trip Tips 地图指南）---------- */
-  .room[data-id="life"] .inner{width:min(1160px,100%)}
+  .room[data-id="life"] .inner{width:min(var(--measure-city),100%)}
   .city-head{max-width:60ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(24px,4vh,44px)}
   .city-head-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(18px,3vh,32px)}
   .city-head-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
@@ -544,7 +544,7 @@
   .city-img img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
 
   /* ---------- 04 PLACES（La Paloma 刊物单页）---------- */
-  .room[data-id="coffee"] .inner{width:min(1240px,100%)}
+  .room[data-id="coffee"] .inner{width:min(var(--measure-places),100%)}
   .place-open{max-width:66ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(28px,5vh,52px)}
   .place-open-masthead{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;border-bottom:1px solid var(--rline);padding-bottom:10px;margin-bottom:clamp(20px,3.4vh,36px)}
   .place-open-masthead span:first-of-type{color:var(--raccent)}
@@ -573,7 +573,7 @@
   .place-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
   /* ---------- 05 ARCHIVE（Munari 画廊）---------- */
-  .room[data-id="people"] .inner{width:min(1120px,100%)}
+  .room[data-id="people"] .inner{width:min(var(--measure-archive),100%)}
   .arch-wall{max-width:60ch;padding-top:clamp(4px,2vh,20px);margin-bottom:clamp(32px,5vh,56px)}
   .arch-wall-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(18px,3vh,32px)}
   .arch-wall-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
@@ -594,7 +594,7 @@
   .arch-note{font-family:var(--font-serif-cn);font-size:14.3px;line-height:1.7;color:var(--rbody);max-width:44ch;margin:14px 0 0}
 
   /* ---------- 06 PROFILE（V4 编辑式档案页）---------- */
-  .room[data-id="writing"] .inner{width:min(1120px,100%)}
+  .room[data-id="writing"] .inner{width:min(var(--measure-profile),100%)}
   /* 顶栏：左「A SMALL CITY ——— PROFILE」/ 右「TANG MING ☰」，对应参考图页眉 */
   .pf-topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:2px 0 clamp(22px,3.4vh,34px)}
   .pf-topbar-l{display:flex;align-items:center;gap:14px;min-width:0}

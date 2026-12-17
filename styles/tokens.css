@@ -107,7 +107,7 @@
   --accent-action: #B1502F;                /* 浅底馆交互反馈（hover/focus/选中），六馆浅底 3.43–4.59:1 全过 AA */
   --accent-action-dark: #D5A35E;          /* 深底馆（STORIES #161613）交互反馈，4.81:1，沿用 FILM 现值 */
   --accent-action-soft: rgba(177,80,47,.16);
-  --accent-room: var(--room-profile-accent); /* 默认值；各馆在其主题块内覆盖（装饰强调专用，禁止用于交互） */
+  --accent-room: #B1502F;                  /* 默认值 = HOME 赤陶（首页不在 .room 作用域，用默认值）；各馆在其主题块内覆盖为馆色 */
   --room-profile-accent: #A67C3D;
   --color-dark: #191815;
   --color-dark-text: #F0ECE4;

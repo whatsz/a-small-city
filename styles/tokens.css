@@ -40,6 +40,45 @@
   --fs-caption: 11px;
   --fs-micro: 9px;                               /* CONFLICT-C8：V1.0 未定义，现状在用 */
 
+  /* 存量字号 token（2026-12-17 登记，值 = index.html 原字面值，零外观变化）。
+     各馆标题/正文/标注的 clamp 与固定值按语义命名；同值多处共用同一 token，注释列明用途。 */
+  --fs-title-work: clamp(41.8px,6.16vw,92.4px);  /* WORK 主标题 */
+  --fs-title-work-h2: clamp(26.4px,3.3vw,44px);  /* WORK 章节标题 */
+  --fs-title-zoom: clamp(24.2px,2.64vw,35.2px);  /* 缩放页 H1 */
+  --fs-title-stories: clamp(33px,4.4vw,59.4px);  /* STORIES 标题 */
+  --fs-title-framenote: clamp(20px,2.1vw,27px);  /* 影像帧说明 H2 */
+  --fs-title-stage: clamp(37.4px,5.06vw,70.4px);  /* CITY/ARCHIVE 大标题 */
+  --fs-title-citystop: clamp(23.1px,2.86vw,35.2px);  /* CITY 站点 H2 */
+  --fs-title-placeopen: clamp(33px,4.4vw,63.8px);  /* PLACES 开篇标题 */
+  --fs-title-place: clamp(30.8px,3.96vw,57.2px);  /* PLACES 标题 */
+  --fs-title-archindex: clamp(17.6px,2.09vw,24.2px);  /* ARCHIVE 索引 H2 */
+  --fs-title-profile: clamp(37.4px,5.39vw,79.2px);  /* PROFILE 主标题 */
+  --fs-title-pfsec: clamp(26.4px,3.19vw,46.2px);  /* PROFILE 章节标题 */
+  --fs-title-pfapnum: clamp(28.6px,2.75vw,39.6px);  /* PROFILE 编号 */
+  --fs-title-pfaptitle: clamp(18.7px,1.61vw,23.1px);  /* PROFILE 条目标题 */
+  --fs-title-pfcta: clamp(22px,1.94vw,28.6px);  /* PROFILE CTA 标题 */
+  --fs-title-roomh1: clamp(36px,10.5vw,58px);  /* 馆内 H1 */
+  --fs-lead-work: clamp(16.5px,1.32vw,18.7px);  /* WORK 导语 */
+  --fs-body-work: clamp(15.4px,1.23vw,17.6px);  /* WORK 正文 */
+  --fs-body-stories: clamp(15px,1.2vw,17px);  /* STORIES 正文 */
+  --fs-lead-stage: clamp(15.4px,1.25vw,17.6px);  /* CITY/PLACES/ARCHIVE 导语 */
+  --fs-body-place: clamp(15.4px,1.21vw,17.6px);  /* CITY 站点/PLACES 正文 */
+  --fs-body-profile: clamp(14.3px,1.4vw,19.8px);  /* PROFILE 引言 */
+  --fs-walkclose: 20px;  /* 步行面板关闭 */
+  --fs-walktitle: 18.7px;  /* 步行路线标题 */
+  --fs-cn-small: 14.3px;  /* 路线中文/归档说明 */
+  --fs-walkpara: 13.2px;  /* 步行路线正文 */
+  --fs-walksteps: 12.1px;  /* 步行步骤 */
+  --fs-plaque: 8.5px;  /* 图墙铭牌 */
+  --fs-citypin: 13px;  /* 地图标注 */
+  --fs-pftltitle: 15.4px;  /* 时间轴标题 */
+  --fs-pftldesc: 12px;  /* 时间轴描述 */
+  --fs-link-pf: clamp(9px,.98vw,14px);  /* PROFILE 链接 */
+  --fs-pftltitle-v: 15px;  /* 纵向时间轴标题 */
+  --fs-pftldesc-v: 12.5px;  /* 纵向时间轴描述 */
+  --fs-eyebrow-pf: clamp(9px,.86vw,12px);  /* PROFILE 眉标 */
+  --fs-sub-pf: clamp(14.3px,1.51vw,22px);  /* PROFILE 副题 */
+
   /* ---------- 行高 ---------- */
   --lh-serif: 1.85;      /* 中文正文，符合 V1.0 1.75–1.9 */
   --lh-body: 1.7;        /* 英文正文上限 */

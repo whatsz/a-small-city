@@ -38,65 +38,42 @@
   "blocks": [
     {
       "type": "work",
-      "title": "Work one · to be filled",
-      "title_cn": "作品一 · 待补充",
+      "title": "Warm light, long corridor",
+      "title_cn": "暖光走廊",
       "work_meta": "PLACEHOLDER · place · time",
       "work_meta_cn": "占位 · 地点 · 时间",
       "paragraphs": [
-        "PLACEHOLDER — to be filled: a selected piece with a short note (place, time, one line on why it is kept)."
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
       ],
       "paragraphs_cn": [
-        "占位说明——待补充：一件精选作品，附简短说明（地点、时间、留下的一句理由）。"
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
       ],
       "media": [
         {
           "src": "./media/archive-01.webp",
-          "alt": "城市摄影 · 布料市场仰视",
+          "alt": "城市摄影 · 暖光走廊",
           "credit": "PLACEHOLDER",
-          "ratio": 0.562,
-          "w": 1012,
-          "h": 1800
+          "ratio": 1.495,
+          "w": 1280,
+          "h": 856
         }
       ]
     },
     {
       "type": "work",
-      "title": "Work two · to be filled",
-      "title_cn": "作品二 · 待补充",
+      "title": "Lighthouse by the sea",
+      "title_cn": "海边灯塔",
       "work_meta": "PLACEHOLDER · place · time",
       "work_meta_cn": "占位 · 地点 · 时间",
       "paragraphs": [
-        "PLACEHOLDER — to be filled: the second selected piece."
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
       ],
       "paragraphs_cn": [
-        "占位说明——待补充：第二件精选作品。"
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
       ],
       "media": [
         {
           "src": "./media/archive-02.webp",
-          "alt": "城市摄影 · 巷道纵深",
-          "credit": "PLACEHOLDER",
-          "ratio": 0.983,
-          "w": 1769,
-          "h": 1800
-        }
-      ]
-    },
-    {
-      "type": "work",
-      "title": "Work three · to be filled",
-      "title_cn": "作品三 · 待补充",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: the third selected piece."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：第三件精选作品。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-03.webp",
           "alt": "城市摄影 · 海边灯塔",
           "credit": "PLACEHOLDER",
           "ratio": 1.779,
@@ -107,42 +84,19 @@
     },
     {
       "type": "work",
-      "title": "Work four · to be filled",
-      "title_cn": "作品四 · 待补充",
+      "title": "Overpass at night",
+      "title_cn": "夜间高架",
       "work_meta": "PLACEHOLDER · place · time",
       "work_meta_cn": "占位 · 地点 · 时间",
       "paragraphs": [
-        "PLACEHOLDER — to be filled: the fourth selected piece."
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
       ],
       "paragraphs_cn": [
-        "占位说明——待补充：第四件精选作品。"
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
       ],
       "media": [
         {
-          "src": "./media/archive-04.webp",
-          "alt": "城市摄影 · 三角梅与老墙",
-          "credit": "PLACEHOLDER",
-          "ratio": 0.75,
-          "w": 960,
-          "h": 1280
-        }
-      ]
-    },
-    {
-      "type": "work",
-      "title": "Work five · to be filled",
-      "title_cn": "作品五 · 待补充",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: the fifth selected piece."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：第五件精选作品。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-05.webp",
+          "src": "./media/archive-03.webp",
           "alt": "城市摄影 · 夜间高架",
           "credit": "PLACEHOLDER",
           "ratio": 1.779,
@@ -153,24 +107,162 @@
     },
     {
       "type": "work",
-      "title": "Work six · to be filled",
-      "title_cn": "作品六 · 待补充",
+      "title": "Shophouse on the arcade",
+      "title_cn": "骑楼小店",
       "work_meta": "PLACEHOLDER · place · time",
       "work_meta_cn": "占位 · 地点 · 时间",
       "paragraphs": [
-        "PLACEHOLDER — to be filled: the sixth selected piece. The room is ready for six to twelve works."
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
       ],
       "paragraphs_cn": [
-        "占位说明——待补充：第六件精选作品。本馆可容纳六至十二件作品。"
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
+      ],
+      "media": [
+        {
+          "src": "./media/archive-04.webp",
+          "alt": "城市摄影 · 骑楼小店",
+          "credit": "PLACEHOLDER",
+          "ratio": 1.488,
+          "w": 1800,
+          "h": 1210
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Spiral stair",
+      "title_cn": "螺旋楼梯",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
+      ],
+      "media": [
+        {
+          "src": "./media/archive-05.webp",
+          "alt": "城市摄影 · 螺旋楼梯",
+          "credit": "PLACEHOLDER",
+          "ratio": 1.0,
+          "w": 1080,
+          "h": 1080
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Chandeliers underwater",
+      "title_cn": "水下吊灯",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
       ],
       "media": [
         {
           "src": "./media/archive-06.webp",
-          "alt": "城市摄影 · 白色建筑与蓝天",
+          "alt": "城市摄影 · 水下吊灯",
           "credit": "PLACEHOLDER",
-          "ratio": 1.44,
+          "ratio": 1.333,
           "w": 1800,
-          "h": 1250
+          "h": 1350
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "The skyline",
+      "title_cn": "城市天际线",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
+      ],
+      "media": [
+        {
+          "src": "./media/archive-07.webp",
+          "alt": "城市摄影 · 城市天际线",
+          "credit": "PLACEHOLDER",
+          "ratio": 1.779,
+          "w": 1800,
+          "h": 1012
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "A tree, a blue wall",
+      "title_cn": "树与蓝墙",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
+      ],
+      "media": [
+        {
+          "src": "./media/archive-08.webp",
+          "alt": "城市摄影 · 树与蓝墙",
+          "credit": "PLACEHOLDER",
+          "ratio": 1.779,
+          "w": 1800,
+          "h": 1012
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Water curtain",
+      "title_cn": "水幕",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
+      ],
+      "media": [
+        {
+          "src": "./media/archive-09.webp",
+          "alt": "城市摄影 · 水幕",
+          "credit": "PLACEHOLDER",
+          "ratio": 1.321,
+          "w": 1800,
+          "h": 1363
+        }
+      ]
+    },
+    {
+      "type": "work",
+      "title": "The yellow canopy",
+      "title_cn": "黄伞步道",
+      "work_meta": "PLACEHOLDER · place · time",
+      "work_meta_cn": "占位 · 地点 · 时间",
+      "paragraphs": [
+        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
+      ],
+      "paragraphs_cn": [
+        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
+      ],
+      "media": [
+        {
+          "src": "./media/archive-10.webp",
+          "alt": "城市摄影 · 黄伞步道",
+          "credit": "PLACEHOLDER",
+          "ratio": 1.333,
+          "w": 1800,
+          "h": 1350
         }
       ]
     }

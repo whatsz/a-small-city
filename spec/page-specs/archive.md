@@ -55,14 +55,15 @@ ARCHIVE 是**摄影展墙式**展馆：不以某个城市或地点为主题的�
 - **系列标题**（`.arch-index h2`）：Cormorant，`--fs-title-archindex`，最大宽 26ch，中文 `.6em`。
 - **作品数**（`.arch-count`）：等宽标注，`--fs-eyebrow`，如 `3 pc`，靠右。
 
-### 作品网格（`.arch-grid`）—— 2026-12-17 重做
+### 作品网格（`.arch-grid`）—— 2026-12-17 二次重做（瀑布流）
 
-- `grid-template-columns: repeat(3,1fr)` 桌面三列；`≤860px` 改两列。
-- 间距 `clamp(10px,1.6vw,18px)`，顶部 `clamp(18px,3vh,30px)`，`align-items:start`。
-- **作品图**（`.arch-img img`）：`width:100%; height:auto`，**不设 `aspect-ratio`、不设 `object-fit:cover`、不加滤镜**。照片按自身原始比例渲染，底部参差形成错落节奏。
-- **竖图限高**：`[data-tall="1"] img{max-height:clamp(260px,40vh,420px); width:auto; margin:0 auto}` —— 避免一张超竖图把整行撑到首屏之外。`data-tall` 由数据里的 `ratio < 0.95` 判定。
+- **结构**：`.arch-grid > .arch-col × N`，每列 `display:flex; flex-direction:column`，列内自上而下堆叠。
+- **列数由 JS 决定**：`matchMedia('(max-width:860px)')` → 宽屏 3 列 / 窄屏 2 列。视口跨断点时监听 `change` 重渲染（仅档位变化才重建，避免拖动窗口频繁重排）。
+- **分列算法**：按顺序逐张放进「当前最矮的一列」（贪心），高度估算 `1/ratio`。保证阅读顺序从左到右、从上到下，同时各列高度接近、底部不留大块空白。
+- **为什么不用 CSS `column`**：`column` 会先填满第一列再排第二列，阅读顺序会变成竖排；也不能用 grid 等宽行 —— 作品比例差异大（1.0 方图到 1.78 横图），等宽行会让横图下方留大片空白。
+- **作品图**（`.arch-img img`）：`width:100%; height:auto`，**不设 `aspect-ratio`、不设 `object-fit:cover`、不加滤镜**。照片按自身原始比例渲染。
 - **图注**（`.arch-img figcaption`）：等宽微标注，`--fs-micro`，大写，**默认 `opacity:0`，悬停浮现**。
-- **作品数据**：每个 `figure` 携带 `data-src / data-alt / data-title / data-meta / data-note`，查看器直接读这些属性，不用内嵌数据容器。
+- **作品数据**：每个 `figure` 携带 `data-src / data-alt / data-title / data-meta / data-note`，查看器直接读这些属性，不用内嵌数据容器。JSON 里每张图额外记 `ratio / w / h`（生成时用 PIL 读出），供分列算法使用。
 
 ### 作品查看器（`.arch-viewer`）—— 2026-12-17 新增
 
@@ -92,14 +93,16 @@ ARCHIVE 是**摄影展墙式**展馆：不以某个城市或地点为主题的�
 
 ## 素材现状（2026-12-17）
 
-- 六张作品抓自 `flaneurtang.mysxl.cn` 的「城市拍摄作品」（原站图床 `sxlcdn`，去掉 URL 的 `?imageMogr2/...` 裁剪参数即得原图）。
-- 统一压到长边 1800px、webp q86，存为 `media/archive-01.webp` … `archive-06.webp`，合计约 2MB。
+- **10 件作品**（2026-12-17 用户二次选定）：暖光走廊、海边灯塔、夜间高架、骑楼小店、螺旋楼梯、水下吊灯、城市天际线、树与蓝墙、水幕、黄伞步道。
+- 抓自 `flaneurtang.mysxl.cn` 的「城市拍摄作品」（原站图床 `sxlcdn`，去掉 URL 的 `?imageMogr2/...` 裁剪参数即得原图）。
+- 统一压到长边 1800px、webp q86，存为 `media/archive-01.webp` … `archive-10.webp`，合计约 3.4MB。
 - 原 `archive-1/2/3.webp` 三张占位图已删除。
-- 作品标题、地点、时间、说明**全部为 PLACEHOLDER**，待补真实信息（后台可编辑）。
+- **素材比例分布**：9 张横图（1.32–1.78）+ 1 张方图（1.00），无竖图。瀑布流布局正是为这种比例差异设计的。
+- 作品标题（中英）、地点、时间、说明**全部为 PLACEHOLDER**，待补真实信息（后台可编辑）。
 
 ## 响应式
 
-- **窄屏（≤860px）**：`grid-template-columns:repeat(2,1fr)` 改两列，竖图限高收到 `clamp(220px,38vh,340px)`。三列会把作品压成小图，两列才能看清。
+- **窄屏（≤860px）**：列数由 JS 降为 2 列（390px 下每张约 175px）。三列在手机上每张只有约 110px，看不清。
 
 ## 继承检查（ARCHIVE 用的 token）
 
@@ -124,6 +127,6 @@ ARCHIVE 是**摄影展墙式**展馆：不以某个城市或地点为主题的�
 2. **遮名测试**：遮住"ARCHIVE"名称，访客能否判断这是"一组摄影收藏/展墙"，而非普通图集或文章。
 3. **首屏**：首屏即出现多件精选作品，标题退为轻量索引。
 4. **画廊整体**：作品共同构成画廊，不是每件作品各占网格。
-5. **已修复项复核**：① 作品渲染比例须等于原始比例（e2e 断言 `aspect-ratio:auto` + 无 `grayscale`）；② 横竖错落须同时存在竖图与横图；③ 点击打开查看器、←/→ 切换、ESC 关闭且不退馆。
+5. **已修复项复核**：① 作品渲染比例须等于原始比例（e2e 断言 `aspect-ratio:auto` + 无 `grayscale`）；② **比例多样**（至少 3 种比例、极差 > 0.2 —— 不断言「必须有竖图」，素材本身可能全是横图，那不是代码问题）；③ 点击打开查看器、←/→ 切换、ESC 关闭且不退馆。
 6. **技术回归**：图片 file:// 与 HTTP 均加载；移动端无横向溢出；无页面报错。
 7. **e2e**：按本页真实结构写断言（展墙元素、系列索引、作品网格），替代旧的统一版式断言。

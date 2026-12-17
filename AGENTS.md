@@ -30,4 +30,10 @@
 - 建筑 `data-id` 仍是旧名（`work/film/life/coffee/people/writing`），标签已是新名（WORK/STORIES/CITY/PLACES/ARCHIVE/PROFILE）。改名前不要按新名找 DOM。
 
 ## 验证
-`.checks/e2e-fullsite.js` 中的旧版式断言已作废（它们在固化同质化结构）。以 SPEC 第 5 节的验收流程为准，逐步重写 e2e。
+`.checks/e2e-fullsite.js` 已于 2026-12-17 按各馆真实结构重写完成（v3），共 119 项断言，全部通过。旧版用联合选择器一把抓、固化同质化结构的断言已全部移除。
+
+新版结构：HOME 独立断言（城市舞台/小女孩/六建筑/导航/路线）→ 六馆各自独立断言块（按 `spec/page-specs/*.md` 描述的真实 DOM 结构）→ 跨馆技术回归（返回条滚动行为、file:// 兜底、移动端无溢出、无页面报错）。
+
+维护约定：新增或调整某馆结构时，同步更新该馆对应的断言块；**禁止**再写跨馆联合选择器（如 `.a, .b, .c` 一把抓），它会把"六馆长得一样"固化进测试。断言内容须与 LEVEL 3 页面规范一致，不以"当前实现"为唯一依据。
+
+运行：先起本地服务 `python3 -m http.server 8901`，再 `node .checks/e2e-fullsite.js`。`.checks/` 在 `.gitignore` 内，属本地验证工具，不入库。

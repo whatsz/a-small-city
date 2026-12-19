@@ -129,7 +129,7 @@
      三种收藏品各自的纸色：摄影哑光相纸 / 文章打字纸 / 手工记录卡，另有便签纸。
      图钉、微光等静态装饰用 --accent-room（C2）；交互反馈只用 --accent-action。 */
   --arch-paper: #F8F4EA;        /* 摄影：哑光相纸暖白边 */
-  --arch-bg: #E9E4D9;           /* ARCHIVE 页面底：规范 §4.2 --color-surface 浅沙，比 PROFILE 象牙白略暖略深，不泛黄 */
+  --arch-bg: #E9E4D9;           /* ARCHIVE 旧页面底（浅沙）。2026-12-20 起整馆改用牛皮纸纹理 media/arch-kraft-paper.webp + 兜底色 #E0BA8A，本变量已不再被 .room[data-id="people"] 引用，保留供回退 */
   --arch-paper-2: #F4EFE4;      /* 摄影：第二张相纸的细微色差 */
   --arch-paper-3: #FBF8F1;      /* 摄影：第三张相纸的细微色差 */
   --arch-sheet: #FBF7EE;        /* 文章：打字纸 */
@@ -140,6 +140,8 @@
   --arch-ink-soft: rgba(58,50,40,.66);
   --arch-line: rgba(58,50,40,.16);
   --arch-shadow: rgba(50,40,26,.16);
+  --arch-terra: #7A3B2A;        /* 标题 keeping 专用深陶（2026-12-20）；静态装饰 --accent-room 仍用馆灰 #7A7468，两者分离 */
+  --fs-arch-article: 12px;      /* ARCHIVE 文章卡内的文章标题（2026-12-20：16px 过大，定 12px） */
 
   /* ---------- 间距梯级（新页面唯一可用值） ---------- */
   --space-1: 4px;

@@ -334,12 +334,12 @@
   .room[data-id="coffee"]{--rbg:#e9d9bc;--rink:#241d12;--rbody:rgba(36,29,18,.70);--rmute:rgba(36,29,18,.44);--rline:rgba(36,29,18,.15);--raccent:#a9743a;--accent-room:var(--raccent)}
   .room[data-id="film"]{--rbg:#161613;--rink:#efe9da;--rbody:rgba(239,233,218,.68);--rmute:rgba(239,233,218,.40);--rline:rgba(239,233,218,.15);--raccent:#d5a35e;--accent-room:var(--raccent)}
   .room[data-id="life"]{--rbg:#e6dfca;--rink:#1d211a;--rbody:rgba(29,33,26,.70);--rmute:rgba(29,33,26,.44);--rline:rgba(29,33,26,.14);--raccent:#6d7d55;--accent-room:var(--raccent)}
-  .room[data-id="people"]{--rbg:var(--arch-bg);--rink:#1d1b16;--rbody:rgba(29,27,22,.72);--rmute:rgba(29,27,22,.44);--rline:rgba(29,27,22,.14);--raccent:#7a7468;--accent-room:var(--raccent)}
-  /* ARCHIVE 整馆纸面颗粒：底色+纹理统一铺满标题区与收藏画布（画布透明，纹理自然透出） */
+  .room[data-id="people"]{--rbg:#E0BA8A;--rink:#1d1b16;--rbody:rgba(29,27,22,.82);--rmute:rgb(88,70,46);--rline:rgba(29,27,22,.14);--raccent:#7a7468;--accent-room:var(--raccent)}
+  /* ARCHIVE 整馆底色：真实牛皮纸纹理（Wikimedia Commons 无缝贴图，600px 等比平铺），画布透明让纹理自然透出 */
   .room[data-id="people"]{
-    background-color:var(--arch-bg);
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0.5 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
-    background-repeat:repeat;background-size:140px 140px}
+    background-color:#E0BA8A;
+    background-image:url("./media/arch-kraft-paper.webp");
+    background-repeat:repeat;background-size:600px 600px}
   .room[data-id="writing"]{--rbg:#f5f1e8;--rink:#1e1b14;--rbody:rgba(30,27,20,.76);--rmute:rgba(30,27,20,.48);--rline:rgba(30,27,20,.16);--raccent:#a67c3d;--accent-room:var(--raccent)}
 
 
@@ -589,13 +589,17 @@
   .arch-wall-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:var(--fs-eyebrow);letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(12px,2vh,20px)}
   .arch-wall-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
   .arch-wall-title{font-family:var(--font-serif);font-weight:400;font-size:var(--fs-title-stage);line-height:1.02;letter-spacing:-.015em;margin:0 0 clamp(10px,1.8vh,18px);max-width:18ch}
-  .arch-wall-title em{font-style:italic;color:var(--accent-room)}
+  .arch-wall-title em{font-style:italic;color:var(--arch-terra)}  /* keeping：2026-12-20 起用专用深陶，与正文区分；其余静态装饰仍用 --accent-room 馆灰 */
   .arch-wall-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.5em}
   .arch-wall-lede{font-family:var(--font-serif-cn);font-size:var(--fs-lead-stage);line-height:1.66;color:var(--rbody);max-width:52ch;margin:0}
   .arch-wall-lede .cn{display:block;font-size:.88em;color:var(--rmute);margin-top:5px}
 
   /* 顶部信息区下方的极细分隔线 */
   .arch-rule{border:none;border-top:1px solid var(--rline);margin:clamp(22px,3.2vh,34px) 0 0}
+
+  /* 底板材质署名（CC BY 2.0，低调置于画布下方） */
+  .arch-credit{font-family:var(--font-serif-cn);font-size:var(--fs-cn-small);line-height:1.5;
+    color:var(--rmute);margin:clamp(18px,3vh,28px) 0 0;text-align:center}
 
   /* ===== 收藏画布：自由错落，无网格无分区 ===== */
   /* 收藏画布：取消底色与纸面颗粒，照片直接浮在页面暖白上（方案 C，轻盈无边界） */
@@ -641,7 +645,7 @@
   .arch-sheet h3{font-family:var(--font-serif);font-weight:400;font-size:1.05em;
     line-height:1.2;margin:0 0 10px;color:var(--arch-ink)}
   .arch-sheet-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-  .arch-sheet-list li{font-family:var(--font-serif-cn);font-size:var(--fs-micro);
+  .arch-sheet-list li{font-family:var(--font-serif-cn);font-size:var(--fs-arch-article);
     line-height:1.4;color:var(--arch-ink-soft);padding-bottom:7px;border-bottom:1px solid var(--arch-line)}
   .arch-sheet-list li:last-child{border-bottom:0;padding-bottom:0}
   .arch-sheet-list li b{font-family:"SF Mono","Menlo",monospace;font-weight:400;color:var(--accent-room);margin-right:8px}
@@ -2195,6 +2199,7 @@ function renderRoom(el, d){
         <div class="arch-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"></circle></svg></div>
         ${cards}${noteItem}
       </div>
+      <p class="arch-credit">底板牛皮纸纹理来自 Wikimedia Commons（CC BY 2.0）</p>
       ${foot}
       <div class="arch-viewer" data-arch-viewer aria-hidden="true" role="dialog" aria-modal="true">
         <div class="arch-viewer-bar">

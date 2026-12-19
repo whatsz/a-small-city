@@ -3,7 +3,7 @@
 > **层级**：LEVEL 3 · 页面专有布局与交互
 > **上级**：`../exhibition-experience-v1.1.html`（体验与信息架构）＋ `../global-design-system-v1.0.md`（全局视觉）
 > **建筑 data-id**：`people`（DOM 里仍是旧名，标签为 ARCHIVE）
-> **状态**：完整版式规范。**2026-12-19 更新**：删除 INDEX；文章改为一张可拖动列表卡；手工改为与摄影相同的相纸照片卡；跟随光点改为 Estro 式 SVG 变色球。
+> **状态**：完整版式规范。**2026-12-20 更新**：整馆底板改牛皮纸纹理（600px 平铺）；文字配色加深（正文 0.82 / 次要实色暖墨）；标题 keeping 单独用深陶 `--arch-terra`；文章列表卡标题字号 12px（`--fs-arch-article`）。此前 2026-12-19 更新：删除 INDEX；文章改为一张可拖动列表卡；手工改为与摄影相同的相纸照片卡；跟随光点改为 Estro 式 SVG 变色球。
 
 ## 定位与归属
 
@@ -11,7 +11,8 @@ ARCHIVE 是**个人收藏画布**展馆：不以某个城市或地点为主题�
 
 - **内容主题**：不以地点为主题的个人照片、文章、手工与个人记录。精选且值得长期保存（LEVEL 1 §04A）。
 - **边距档位**：归 `--gutter-editorial`（C3 裁决）。版心 `--measure-archive: 1120px`。
-- **色温**：`--rbg:var(--arch-bg)`（暖纸白）/ `--rink:#1d1b16` / `--accent-room:#7a7468`。
+- **色温**：`--rbg:#E0BA8A`（牛皮纸兜底色）/ `--rink:#1d1b16` / `--rbody:rgba(29,27,22,.82)`（正文，牛皮纸底上约 6.4:1）/ `--rmute:rgb(88,70,46)`（次要实色暖墨，约 5.0:1，不随纸纹发飘）/ `--accent-room:#7a7468`（静态装饰）/ `--arch-terra:#7A3B2A`（标题 keeping 专用深陶）。
+- **整馆底板材质**：真实牛皮纸纹理 `media/arch-kraft-paper.webp`（源自 Wikimedia Commons 无缝贴图 1024×1024，CC BY 2.0），`background-repeat:repeat` + `background-size:600px 600px` 等比平铺，铺满标题区与收藏画布（`.arch-canvas` 透明，纹理自然透出）。`#E0BA8A` 与纹理平均色 (224,186,138) 一致，供加载前/`.foot` 渐变兜底。旧 `--arch-bg:#E9E4D9` 浅沙底与 SVG 颗粒纹理已停用。
 
 ## 已确认的设计（不得动）
 
@@ -32,14 +33,14 @@ ARCHIVE 是**个人收藏画布**展馆：不以某个城市或地点为主题�
 
 ## 版式序列（`.arch-canvas`）
 
-- **容器**：`position:relative; width:100%; height:clamp(900px,135vh,1220px)`，暖纸白底 `var(--rbg)` + 极克制纸面颗粒。
+- **容器**：`position:relative; width:100%; height:clamp(900px,135vh,1220px)`，**透明**（`background:transparent`）——底板牛皮纸纹理从馆级背景透出，画布自身无底色。
 - **藏品项**（`.arch-item`）：`position:absolute`，用 `left/top/width/transform:rotate` 散落。坐标写在 `people.json` 每件的 `pos`（`l/t/w/r`），CMS 可编辑。
 - **摄影**（`.arch-ph`）：哑光相纸 `var(--arch-paper)` + 纸面微颗粒，三种色差 `.c2/.3`；底部 `.arch-cap` 等宽短图注。
 - **手工**（`.arch-ph`）：与摄影**相同相纸形式**，复用 `.arch-ph`，6 张真实作品照片（`media/handmade-01.webp` … `06.webp`，来自旧站"手工作品及小画儿"），文字描述后补。
-- **文章列表卡**（`.arch-sheet`）：一张打字纸列出全部文章标题（`.arch-sheet-list`，字号 `--fs-micro`），点击卡片在查看器里选篇；不逐篇铺在画布上。
-- **便签留言板**（`.arch-note`）：`var(--arch-note-bg)`，斜体，顶部标注「留言板 · guestbook」+计数，留言区限高滚动，下方输入框可投稿。**纯静态站、无后端：留言存访客浏览器 `localStorage`（`asc-archive-guestbook`），不跨设备共享**；2026-12-19 曾尝试开通 WorkBuddy 云服务改公开留言，激活确认被关闭，按系统指示用本地实现，不重复弹窗。输入框 `pointerdown` 阻止冒泡，不误拖整纸。
+- **文章列表卡**（`.arch-sheet`）：一张打字纸列出全部文章标题（`.arch-sheet-list`，字号 `--fs-arch-article`=12px，牛皮纸上阅读清楚且不抢摄影），点击卡片在查看器里选篇；不逐篇铺在画布上。卡片标题 `h3` 用衬线 1.05em。
+- **便签留言板**（`.arch-note`）：`var(--arch-note-bg)`，斜体，顶部标注「留言板 · guestbook」+计数，留言区限高滚动，下方输入框可投稿。**留言跨访客共享**：接 Supabase 外部后端（PostgREST，表 `public.guestbook`，RLS 公开读+匿名插入、无删改防篡改），30s 轮询自动刷新，新留言自动滚入；读取失败显示「留言板暂时连不上」、提交失败显示「留言没有发出去」并恢复输入框。素材来源：底板牛皮纸为 Wikimedia Commons 素材（CC BY 2.0），署名置于馆内合适处。
 - **初始版式编辑**：每件藏品 `pos`（l/t/w/r）即初始版式（也是 RESET 目标），CMS 可改；页面加 `?arrange=1` 进入排版模式，RESET 变「COPY LAYOUT · 复制版式」导出当前布局 JSON 回填。
-- **材质 token**：`--arch-paper` / `--arch-paper-2/3` / `--arch-sheet` / `--arch-sheet-2` / `--arch-record` / `--arch-note-bg` / `--arch-ink` / `--arch-ink-soft` / `--arch-line` / `--arch-shadow` / `--arch-bg` 定义在 `styles/tokens.css`（唯一允许字面色值处）。
+- **材质/专用 token**：`--arch-paper` / `--arch-paper-2/3` / `--arch-sheet` / `--arch-sheet-2` / `--arch-record` / `--arch-note-bg` / `--arch-ink` / `--arch-ink-soft` / `--arch-line` / `--arch-shadow` / `--arch-terra`（标题深陶）/ `--fs-arch-article`（文章标题 12px）/ `--arch-bg`（旧浅沙，已停用保留供回退）定义在 `styles/tokens.css`（唯一允许字面色值处）。
 
 ## 交互
 
@@ -67,10 +68,11 @@ ARCHIVE 是**个人收藏画布**展馆：不以某个城市或地点为主题�
 | 类别 | 变量 | ARCHIVE 取值 |
 |---|---|---|
 | 版心 | `--measure-archive` | `1120px` |
-| 纸底/墨色 | `--rbg` / `--rink` / `--rbody` / `--rmute` / `--rline` | 见 `.room[data-id="people"]` |
-| 强调·装饰 | `--accent-room`（`--raccent`） | `#7a7468`（斜体标题、便签装饰） |
+| 纸底/墨色 | `--rbg` / `--rink` / `--rbody` / `--rmute` / `--rline` | `#E0BA8A` / `#1d1b16` / `rgba(29,27,22,.82)` / `rgb(88,70,46)` / `rgba(29,27,22,.14)` |
+| 强调·装饰 | `--accent-room`（`--raccent`） | `#7a7468`（文章序号、留言板标题等静态装饰） |
+| 强调·标题专用 | `--arch-terra` | `#7A3B2A`（仅标题 keeping，不与装饰共用） |
 | 强调·交互 | `--accent-action` / `--accent-action-dark` | focus 轮廓、跳转链接、查看器选篇 hover |
-| 字号 | `--fs-title-stage` / `--fs-lead-stage` / `--fs-small` / `--fs-micro` / `--fs-eyebrow` | 标题 / 导语 / 提示与按钮 / 图注与列表 / 眉标 |
+| 字号 | `--fs-title-stage` / `--fs-lead-stage` / `--fs-small` / `--fs-micro` / `--fs-arch-article` / `--fs-eyebrow` | 标题 / 导语 / 提示与按钮 / 图注与眉标 / **文章列表卡标题 12px** / 眉标 |
 | 材质 | `--arch-*`（见上） | tokens.css |
 
 **纪律**：新增元素只引用上述 token，不新造色值/字号/间距/时长。变色球颜色是用户明确要求的唯一亮点（8s 循环，与 Estro 一致），不视为"新造强调色"。

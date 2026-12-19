@@ -3,107 +3,83 @@
 > **层级**：LEVEL 3 · 页面专有布局与交互
 > **上级**：`../exhibition-experience-v1.1.html`（体验与信息架构）＋ `../global-design-system-v1.0.md`（全局视觉）
 > **建筑 data-id**：`people`（DOM 里仍是旧名，标签为 ARCHIVE）
-> **状态**：完整版式规范。**2026-12-17 编写**。
+> **状态**：完整版式规范。**2026-12-19 更新**：删除 INDEX；文章改为一张可拖动列表卡；手工改为与摄影相同的相纸照片卡；跟随光点改为 Estro 式 SVG 变色球。
 
 ## 定位与归属
 
-ARCHIVE 是**摄影展墙式**展馆：不以某个城市或地点为主题的精选摄影、手作、手绘与个人记录（LEVEL 1 §04A、§05）。作品共同构成一个画廊，访客在其中欣赏一组私人收藏。
+ARCHIVE 是**个人收藏画布**展馆：不以某个城市或地点为主题的精选摄影、文章、手工与个人记录（LEVEL 1 §04A、§05）。不同类型的收藏品以纸本形态混合呈现，访客可自由拖动、重新整理、点击查看。
 
-- **内容主题**：不以地点为主题的个人照片、手作、手绘与个人记录。精选且值得长期保存（LEVEL 1 §04A）。
-- **参考图**：摄影展墙参考，借鉴作品墙的呈现。
+- **内容主题**：不以地点为主题的个人照片、文章、手工与个人记录。精选且值得长期保存（LEVEL 1 §04A）。
 - **边距档位**：归 `--gutter-editorial`（C3 裁决）。版心 `--measure-archive: 1120px`。
-- **色温**：`--rbg:#d4d2ce` / `--rink:#1d1b16` / `--raccent:#7a7468`（灰褐，见 GDS §4.4）。
+- **色温**：`--rbg:var(--arch-bg)`（暖纸白）/ `--rink:#1d1b16` / `--accent-room:#7a7468`。
 
 ## 已确认的设计（不得动）
 
-- **首屏直接出现多件精选作品**，标题退为轻量索引（SPEC §3·05）。
-- **作品共同构成一个画廊**，不是每件作品各拥有一个网格。
-- **点击进单件大图**，支持前后切换；地点/年份/说明为次要信息（SPEC §3·05，**当前待实现**，见"待修复"）。
-- **保留照片原始横竖比例与色彩**：参考图的黑白是作品属性，不是网站滤镜（SPEC §3·05）。
+- **标题与说明**（沿用定稿）：标题 `Things worth keeping.` / `值得留下的。`；说明 `Selected photography, handmade objects and writings — kept here, not in a feed.` / `精选的个人摄影、手工作品与写的文章——存在这里，而非信息流里。`
+- **顶部信息区**（`.arch-head`）：标题占满版心（**无 INDEX**）；下方 `.arch-rule` 极细分隔线。
+- **工具栏**（`.arch-toolbar`）：画布上方一行，左 `DRAG TO EXPLORE，欢迎拖动，点击看看`、右 `RESET ARRANGEMENT`，两者同色 `--rbody`、字号 `--fs-small`。
+- **便签**：文案 `不必按我放的顺序看，随你摆。— T.M.`（`desk_note`/`desk_note_by`，CMS 可编辑），是画布内"可拖动"的唯一文字提示，可拖动但无详情。
+- **收藏画布**（`.arch-canvas`）：摄影/文章卡/手工/便签自由错落混排，无网格、无分区、允许少量重叠、有视觉主次。
+- **收藏品整体移动**：每件藏品的图片、纸张、文字、图注作为完整单元，一并拖动，不分离。
+- **点击行为**：摄影/手工相纸卡 → 详情查看器；文章列表卡 → 查看器内展示选篇列表，点具体某篇才跳公众号全文。
 
 ## 首屏构成
 
-首屏是**作品展墙的开场**，标题与导语在顶部，作品墙在下方。首屏即出现多件精选作品。
+1. **顶部信息区**（`.arch-head`）：眉标 → 标题 → 导语。
+2. **细分隔线**（`hr.arch-rule`）。
+3. **工具栏**（`.arch-toolbar`）：DRAG TO EXPLORE 提示 + RESET ARRANGEMENT。
+4. **收藏画布**（`.arch-canvas`）：紧随工具栏，首屏即可见散落藏品。
 
-首屏元素（`.arch-wall`）：
+## 版式序列（`.arch-canvas`）
 
-1. **眉标**（`.arch-wall-eyebrow`）：等宽标注 `05 ARCHIVE`，下方 44px 细线。
-2. **标题**（`.arch-wall-title`）：Cormorant Garamond，`--fs-title-stage`，行高 1.04，最大宽 18ch。斜体 `em` 用 `--accent-room`，中文副题 `.cn` 为 `.3em`。
-3. **导语**（`.arch-wall-lede`）：Noto Serif SC，`--fs-lead-stage`，行高 1.62，最大宽 50ch，中文行 `.86em`。
-
-## 版式序列
-
-从上到下：
-
-| 区块 | 类名 | 内容 |
-|---|---|---|
-| 头部 | `.arch-wall` | 眉标 + 标题 + 导语 |
-| 展墙组 | `.arch-series` | 多个作品系列，每个系列含索引 + 作品网格 |
-
-**系列间距**：`.arch-series` 顶部 `clamp(44px,8vh,84px)`，让每个系列独立。
-
-### 系列索引（`.arch-index`）
-
-顶部细线，左侧编号 + 系列标题，右侧作品数：
-
-- **编号**（`.arch-no`）：等宽标注，`--fs-caption`，如 `01`。
-- **系列标题**（`.arch-index h2`）：Cormorant，`--fs-title-archindex`，最大宽 26ch，中文 `.6em`。
-- **作品数**（`.arch-count`）：等宽标注，`--fs-eyebrow`，如 `3 pc`，靠右。
-
-### 作品网格（`.arch-grid`）
-
-- `grid-template-columns: repeat(auto-fill, minmax(200px,1fr))`，自适应列数。
-- 间距 `clamp(10px,1.6vw,18px)`，顶部 `clamp(16px,2.6vh,26px)`。
-- **作品图**（`.arch-img img`）：当前 `aspect-ratio:1/1` + `filter:grayscale(1) contrast(1.04)`（**双重错误，待修复**，见下）。
-- **图注**（`.arch-img figcaption`）：等宽微标注，`--fs-micro`，大写。
-- **说明**（`.arch-note`）：Noto Serif SC，`--fs-cn-small`，行高 1.7，最大宽 44ch。
-
-## 媒介与节奏
-
-- **作品墙为主**：多件作品构成画廊，文字退为轻量索引和图注。
-- **系列节奏**：每个系列一组作品，系列间大间距，让每个系列独立。
-- **网格自适应**：作品数不同，网格列数自适应，不强制固定列。
+- **容器**：`position:relative; width:100%; height:clamp(900px,135vh,1220px)`，暖纸白底 `var(--rbg)` + 极克制纸面颗粒。
+- **藏品项**（`.arch-item`）：`position:absolute`，用 `left/top/width/transform:rotate` 散落。坐标写在 `people.json` 每件的 `pos`（`l/t/w/r`），CMS 可编辑。
+- **摄影**（`.arch-ph`）：哑光相纸 `var(--arch-paper)` + 纸面微颗粒，三种色差 `.c2/.3`；底部 `.arch-cap` 等宽短图注。
+- **手工**（`.arch-ph`）：与摄影**相同相纸形式**，复用 `.arch-ph`，6 张真实作品照片（`media/handmade-01.webp` … `06.webp`，来自旧站"手工作品及小画儿"），文字描述后补。
+- **文章列表卡**（`.arch-sheet`）：一张打字纸列出全部文章标题（`.arch-sheet-list`，字号 `--fs-micro`），点击卡片在查看器里选篇；不逐篇铺在画布上。
+- **便签留言板**（`.arch-note`）：`var(--arch-note-bg)`，斜体，顶部标注「留言板 · guestbook」+计数，留言区限高滚动，下方输入框可投稿。**纯静态站、无后端：留言存访客浏览器 `localStorage`（`asc-archive-guestbook`），不跨设备共享**；2026-12-19 曾尝试开通 WorkBuddy 云服务改公开留言，激活确认被关闭，按系统指示用本地实现，不重复弹窗。输入框 `pointerdown` 阻止冒泡，不误拖整纸。
+- **初始版式编辑**：每件藏品 `pos`（l/t/w/r）即初始版式（也是 RESET 目标），CMS 可改；页面加 `?arrange=1` 进入排版模式，RESET 变「COPY LAYOUT · 复制版式」导出当前布局 JSON 回填。
+- **材质 token**：`--arch-paper` / `--arch-paper-2/3` / `--arch-sheet` / `--arch-sheet-2` / `--arch-record` / `--arch-note-bg` / `--arch-ink` / `--arch-ink-soft` / `--arch-line` / `--arch-shadow` / `--arch-bg` 定义在 `styles/tokens.css`（唯一允许字面色值处）。
 
 ## 交互
 
-- **滚动浏览**：默认交互是滚动，作品墙依次呈现。
-- **点击看大图（待实现）**：SPEC §3·05 要求"点击进单件大图，支持前后切换"。**当前未实现**，作品为静态展示，见"待修复"。
-- **返回城市**：底部返回条提供返回城市入口。
+- **统一拖动**：所有藏品（照片/文章卡/手工/便签）桌面端 `.arch-item` 可 pointer 拖动。`offsetLeft/Top` 记录原位，位移 >3px 才算拖动，拖动后吞掉紧随的 click；抬起阴影 + 置顶，松手停留新位置、不吸附、不交换。
+- **RESET ARRANGEMENT**：工具栏按钮，恢复全部藏品初始位置、大小、角度、层级（用 `base*` data 记录）。
+- **Estro 式变色光点**（`.arch-cursor`）：`position:fixed`，SVG `<circle r=6>` + `archBallColor` 8s 循环变色（blue→…→lime），`requestAnimationFrame` 缓动跟随鼠标；悬停藏品 `.hover`、拖动 `.drag` 时放大；仅画布内可拖藏品上显示、桌面端（≥861px）才显示，移动端隐藏。尊重 `prefers-reduced-motion`（停止变色，取 `--accent-action` 静态）。**这是全页唯一更亮的视觉元素**。
+- **DRAG TO EXPLORE 提示**：工具栏左侧，文字清晰可见；首次成功拖动后 `.faded` 适度淡出（仍保留）。
+- **点击详情**：单击（非拖动）或键盘 Enter/Space → `.arch-viewer`。照片/手工显示大图 + 信息；文章列表卡显示选篇列表 `.arch-pick`，点某篇 `window.open` 跳公众号全文。
+- **查看器**（`.arch-viewer`）：顶栏计数器 + CLOSE；舞台大图 `object-fit:contain` + ‹/›；底部标题 / meta / note（文章为选篇列表）/ 跳转链接。`←` `→` 循环切换，`ESC` 或点 `CLOSE` 或点空白关闭；打开时 `body{overflow:hidden}`。
+- **键盘接管**：`el._archKey` 只在查看器打开时接管 `←/→/ESC`。
+- **返回城市**：底部 `.foot` 的 `back to the city` 按钮。
 
-## 待修复（SPEC §3·05 明确要求，当前未满足）
+## 素材现状
 
-以下为 SPEC 明确指出、当前实现尚未满足的项，**登记为待办**：
-
-1. **保留原始横竖比例与色彩**：当前 `.arch-img img` 强制 `aspect-ratio:1/1` + `filter:grayscale(1)`，是**双重错误**。需改为保留照片原始比例（去掉 `aspect-ratio:1/1`），去掉黑白滤镜（`grayscale`）。参考图的黑白是作品自身属性，网站不应强加滤镜。
-2. **点击看大图 + 前后切换**：当前作品为静态展示，未实现点击进入单件大图及前后切换。地点/年份/说明应为次要信息。
+- **17 件藏品**（`people.json` 的 `items`）：10 摄影（`media/archive-01.webp` … `archive-10.webp`）+ 1 文章列表卡（含 3 篇真实公众号标题与链接）+ 6 手工照片（`media/handmade-01.webp` … `06.webp`，用户从旧站 12 张中选定 2/3/4/5/6/7）+ 1 便签。
+- 年份、标签暂无真实数据，留空（INDEX 已删除，不再显示占位）。
+- 手工照片的文字描述由用户后补（当前仅有短图注）。
 
 ## 响应式
 
-- **窄屏（≤860px）**：作品网格列数自然减少（`auto-fill minmax(200px,1fr)` 在窄屏下列数减少），无需特殊处理。
+- **窄屏（≤860px）**：`.arch-canvas` 退为纵向 flex 流，`height:auto`，无颗粒底；藏品 `position:static`、宽度 `min(420px,100%)`、禁用拖动以免干扰滚动；工具栏正常流式排列；光点隐藏。查看器保持全屏。
 
 ## 继承检查（ARCHIVE 用的 token）
 
 | 类别 | 变量 | ARCHIVE 取值 |
 |---|---|---|
 | 版心 | `--measure-archive` | `1120px` |
-| 纸底 | `--rbg` | `#d4d2ce` |
-| 墨色 | `--rink` / `--rbody` / `--rmute` | `#1d1b16` / `rgba(29,27,22,.72)` / `rgba(29,27,22,.44)` |
-| 分隔线 | `--rline` | `rgba(29,27,22,.14)` |
-| 强调·装饰 | `--accent-room` | `#7a7468`（`var(--raccent)`） |
-| 字号·标题 | `--fs-title-stage` / `--fs-title-archindex` | 主标题 / 系列标题 |
-| 字号·正文 | `--fs-lead-stage` / `--fs-cn-small` | 导语 / 说明 |
-| 字号·标注 | `--fs-eyebrow` / `--fs-caption` / `--fs-micro` | 眉标 / 编号 / 图注 |
+| 纸底/墨色 | `--rbg` / `--rink` / `--rbody` / `--rmute` / `--rline` | 见 `.room[data-id="people"]` |
+| 强调·装饰 | `--accent-room`（`--raccent`） | `#7a7468`（斜体标题、便签装饰） |
+| 强调·交互 | `--accent-action` / `--accent-action-dark` | focus 轮廓、跳转链接、查看器选篇 hover |
+| 字号 | `--fs-title-stage` / `--fs-lead-stage` / `--fs-small` / `--fs-micro` / `--fs-eyebrow` | 标题 / 导语 / 提示与按钮 / 图注与列表 / 眉标 |
+| 材质 | `--arch-*`（见上） | tokens.css |
 
-**纪律**：新增内容元素必须引用上述 `--fs-*` 变量，强调色按"装饰用 `--accent-room`"分层，不得新造色值或字号。**作品图不得强加比例或滤镜**（见"待修复"）。
+**纪律**：新增元素只引用上述 token，不新造色值/字号/间距/时长。变色球颜色是用户明确要求的唯一亮点（8s 循环，与 Estro 一致），不视为"新造强调色"。
 
 ## 验收
 
-按 SPEC §5 验收流程：
-
-1. **截图对照**：桌面 1440 + 移动 375，与摄影展墙参考图并排比对。核对作品墙、系列索引、网格。
-2. **遮名测试**：遮住"ARCHIVE"名称，访客能否判断这是"一组摄影收藏/展墙"，而非普通图集或文章。
-3. **首屏**：首屏即出现多件精选作品，标题退为轻量索引。
-4. **画廊整体**：作品共同构成画廊，不是每件作品各占网格。
-5. **待修复项**：保留原始比例与色彩、点击看大图——修复后逐项核对。
-6. **技术回归**：图片 file:// 与 HTTP 均加载；移动端无横向溢出；无页面报错。
-7. **e2e**：按本页真实结构写断言（展墙元素、系列索引、作品网格），替代旧的统一版式断言。
+1. **截图对照**：桌面 1440 + 移动 375，核对标题占满、工具栏分行、收藏画布错落、便签位置、变色球。
+2. **遮名测试**：遮住"ARCHIVE"名称，访客能否判断这是"一组可自由整理的个人收藏"。
+3. **首屏**：标题导语、细线、工具栏、下方即见多件散落藏品。
+4. **画布整体**：藏品共同构成一张自由收藏画布，不是等宽网格或分区。
+5. **技术回归**：图片 file:// 与 HTTP 均加载；拖动不误弹查看器；文章卡点击显示选篇列表并跳公众号、照片/手工点击开详情、←/→、ESC 关闭且不退馆；RESET 恢复布局；移动端无横向溢出、可正常滚动；无页面报错。
+6. **e2e**：按本页真实结构写断言（`.arch-head` / `.arch-toolbar` / `.arch-canvas` / `.arch-item` 三形态 / 文章列表卡 / 手工照片 / 变色球 / 拖动 / 查看器 / 重置），不写跨馆联合选择器。

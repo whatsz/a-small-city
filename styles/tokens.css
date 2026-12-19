@@ -129,7 +129,7 @@
      三种收藏品各自的纸色：摄影哑光相纸 / 文章打字纸 / 手工记录卡，另有便签纸。
      图钉、微光等静态装饰用 --accent-room（C2）；交互反馈只用 --accent-action。 */
   --arch-paper: #F8F4EA;        /* 摄影：哑光相纸暖白边 */
-  --arch-bg: #F6F1E7;           /* ARCHIVE 画布背景：比站点 --color-paper 略暖的纸白，不泛黄 */
+  --arch-bg: #E9E4D9;           /* ARCHIVE 页面底：规范 §4.2 --color-surface 浅沙，比 PROFILE 象牙白略暖略深，不泛黄 */
   --arch-paper-2: #F4EFE4;      /* 摄影：第二张相纸的细微色差 */
   --arch-paper-3: #FBF8F1;      /* 摄影：第三张相纸的细微色差 */
   --arch-sheet: #FBF7EE;        /* 文章：打字纸 */

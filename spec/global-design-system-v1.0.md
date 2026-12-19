@@ -244,7 +244,7 @@ Display Serif = Cormorant Garamond / Noto Serif SC；Body Sans = Inter / Noto Sa
 | `film` | 02 STORIES | `#161613` 黑 | `#EFE9DA` | `#D5A35E` 金 |
 | `life` | 03 CITY | `#E6DFCA` 暖沙 | `#1D211A` | `#6D7D55` 苔绿 |
 | `coffee` | 04 PLACES | `#E9D9BC` 焦糖 | `#241D12` | `#A9743A` 铜 |
-| `people` | 05 ARCHIVE | `#D4D2CE` 石 | `#1D1B16` | `#7A7468` 石灰 |
+| `people` | 05 ARCHIVE | `#E9E4D9` 浅沙（2026-12-19 由 `#D4D2CE` 石改为规范 §4.2 `--color-surface`，整馆铺纸面颗粒纹理） | `#1D1B16` | `#7A7468` 石灰 |
 | `writing` | 06 PROFILE | `#F5F1E8` 象牙 | `#1E1B14` | `#A67C3D` 铜金 |
 
 **规范定义**：

@@ -595,11 +595,11 @@
   /* ===== 收藏画布：自由错落，无网格无分区 ===== */
   .arch-canvas{position:relative;width:100%;height:clamp(900px,135vh,1220px);margin:clamp(20px,3vh,30px) 0 0;
     background-color:var(--rbg);
-    /* 极克制的纸面颗粒，不与收藏品争夺注意力 */
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0.5 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"),radial-gradient(120% 90% at 50% 30%,var(--rbg) 55%,var(--rbg) 100%);
+    /* 极克制的纸面颗粒，不与收藏品争夺注意力；遮罩只在最边缘自然淡出，避免中段硬边 */
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0.5 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"),linear-gradient(var(--rbg),var(--rbg));
     background-repeat:repeat,no-repeat;background-size:140px 140px,100% 100%;
-    -webkit-mask-image:radial-gradient(120% 90% at 50% 30%,#000 55%,transparent 100%);
-    mask-image:radial-gradient(120% 90% at 50% 30%,#000 55%,transparent 100%)}
+    -webkit-mask-image:radial-gradient(100% 110% at 50% 50%,#000 0%,#000 95%,transparent 100%);
+    mask-image:radial-gradient(100% 110% at 50% 50%,#000 0%,#000 95%,transparent 100%)}
   /* 所有收藏品：可自由拖动的独立物件，整体移动 */
   .arch-item{position:absolute;cursor:grab;touch-action:none;user-select:none;
     transition:filter var(--dur-200) var(--ease),transform var(--dur-200) var(--ease)}
@@ -2166,7 +2166,7 @@ function renderRoom(el, d){
     }).join('');
     const noteItem = d.desk_note ? `<div class="arch-item arch-item-note" data-piece="${items.length}" data-kind="note"
       aria-label="guestbook"
-      style="left:78.7%;top:635px;width:19.4%;transform:rotate(3deg)">
+      style="left:78.9%;top:54px;width:20%;transform:rotate(3deg)">
       <div class="arch-note" data-guestbook>
         <div class="arch-gb-head"><span>留言板 · guestbook</span><b data-gb-count>0</b></div>
         <div class="arch-gb-scroll" data-gb-list><div class="arch-gb-msg arch-gb-empty">${esc(d.desk_note)}</div></div>

@@ -10,8 +10,6 @@
 <meta name="description" content="A small city — a digital exhibition. Six spaces: WORK, STORIES, CITY, PLACES, ARCHIVE, PROFILE.">
 <link rel="stylesheet" href="./fonts/fonts.css">
 <link rel="stylesheet" href="./styles/tokens.css">
-<!-- 留言板云服务 SDK（可选；加载失败时留言退回本机浏览器存储） -->
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <link rel="stylesheet" href="./styles/colors.css">
 <link rel="stylesheet" href="./styles/typography.css">
 <link rel="stylesheet" href="./styles/spacing.css">
@@ -2769,51 +2767,69 @@ function bindArchiveViewer(el){
     const formEl = gb.querySelector('[data-gb-form]');
     const inputEl = formEl.querySelector('input');
     const KEY = 'asc-archive-guestbook';
-    const localLoad = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { return []; } };
-    const localSave = arr => { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch(e) {} };
     const fmt = t => { const d = new Date(t); return isNaN(d) ? '' : `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; };
-    /* 云端客户端（只在 WorkBuddy 托管域名且 SDK 已加载时创建） */
-    let cloud = null;
-    try {
-      if (window.WorkBuddyCloud && /\.workbuddy\.|\.app\.workbuddy\./.test(location.host)){
-        cloud = window.WorkBuddyCloud.createWorkBuddyCloud({
-          endpoint: 'https://a-small-city.app.workbuddy.host',
-          publishableKey: 'wbpk_KuFOQKRDmrPx0bU1pNiKF9_d1E0dqZIJTTd4pDBYctlx8PnM0Fq2yXo'
-        });
-      }
-    } catch(e) { cloud = null; }
+    /* 云端留言：Supabase REST 直连。读取公开、写入匿名。
+       失败时明确提示，绝不静默把留言只存进访客本机（那样会让人以为留言成功）。 */
+    const SB_URL = 'https://ixnzfxbsmrmubywtowvr.supabase.co';
+    const SB_KEY = 'sb_publishable_LgHsIVUn-i05Ott6ILyoBw_R7714v-H';
+    const sbHeaders = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+    /* GET 不能带 Content-Type：会触发 CORS 预检并被拒，导致读取全部失败 */
+    const sbRead = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
+    let lastMsgs = [];
     function paint(msgs){
+      lastMsgs = msgs;
       countEl.textContent = msgs.length;
       if (!msgs.length){ listEl.innerHTML = `<div class="arch-gb-msg arch-gb-empty">还没有留言，写下第一句吧。</div>`; return; }
       listEl.innerHTML = msgs.map(m => `<div class="arch-gb-msg">${escAttr(m.text)}<time>${escAttr(m.time)}</time></div>`).join('');
       listEl.scrollTop = listEl.scrollHeight;
     }
-    async function loadMsgs(){
-      if (cloud){
-        try {
-          const { data, error } = await cloud.database.from('guestbook')
-            .select('message, created_at').order('created_at', { ascending: false }).limit(50);
-          if (!error && Array.isArray(data)) return data.map(r => ({ text: r.message, time: fmt(r.created_at) }));
-        } catch(e) {}
-      }
-      return localLoad();
+    function paintError(msg){
+      listEl.innerHTML = `<div class="arch-gb-msg arch-gb-empty">${escAttr(msg)}</div>`;
+      countEl.textContent = '!';
     }
-    loadMsgs().then(paint);
+    async function loadMsgs(){
+      /* 注意：不能在 URL 上挂 &_=时间戳 之类参数，PostgREST 会当成过滤器解析并返回 400；
+         防缓存靠 cache:'no-store' 请求头即可。 */
+      const r = await fetch(`${SB_URL}/rest/v1/guestbook?select=message,created_at&order=created_at.desc&limit=50`,
+        { headers: sbRead, cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const rows = await r.json();
+      if (!Array.isArray(rows)) throw new Error('bad payload');
+      return rows.map(x => ({ text: x.message, time: fmt(x.created_at) }));
+    }
+    loadMsgs().then(paint).catch(() => paintError('留言板暂时连不上，稍后刷新试试。'));
+    /* 自动刷新：访客停留时每 30 秒拉一次，别人新留言会自动滚进来 */
+    let gbTimer = null;
+    function startGbpoll(){
+      if (gbTimer) return;
+      gbTimer = setInterval(() => {
+        if (!document.body.contains(gb)) { clearInterval(gbTimer); gbTimer = null; return; }
+        if (document.hidden) return;
+        loadMsgs().then(paint).catch(() => {});
+      }, 30000);
+    }
+    startGbpoll();
     formEl.addEventListener('submit', async e => {
       e.preventDefault();
       const text = inputEl.value.trim();
       if (!text) return;
-      inputEl.disabled = true;
-      if (cloud){
-        try {
-          const { error } = await cloud.database.from('guestbook').insert({ message: text, name: null });
-          if (!error){ inputEl.value = ''; paint(await loadMsgs()); inputEl.disabled = false; return; }
-        } catch(e) {}
+      const btn = formEl.querySelector('button');
+      inputEl.disabled = true; if (btn) btn.disabled = true;
+      try {
+        const r = await fetch(`${SB_URL}/rest/v1/guestbook`, {
+          method: 'POST',
+          headers: { ...sbHeaders, Prefer: 'return=minimal' },
+          body: JSON.stringify({ message: text, name: null })
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        inputEl.value = '';
+        paint([{ text, time: fmt(new Date()) }].concat(lastMsgs));
+        loadMsgs().then(paint).catch(() => {});
+      } catch(err) {
+        paintError('留言没有发出去，请检查网络后重试。');
+      } finally {
+        inputEl.disabled = false; if (btn) btn.disabled = false;
       }
-      const msgs = localLoad();
-      msgs.push({ text, time: fmt(new Date()) });
-      localSave(msgs); inputEl.value = ''; paint(msgs);
-      inputEl.disabled = false;
     });
     /* 输入框内点击/拖动不触发整张便签拖动 */
     formEl.addEventListener('pointerdown', e => e.stopPropagation());

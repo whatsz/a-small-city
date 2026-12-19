@@ -9,6 +9,8 @@
   "title_cn": "值得留下的。",
   "intro": "Selected photography, handmade objects and writings — kept here, not in a feed.",
   "intro_cn": "精选的个人摄影、手工作品与写的文章——存在这里，而非信息流里。",
+  "desk_note": "不必按我放的顺序看，随你摆。",
+  "desk_note_by": "— T.M.",
   "paragraphs": [
     "Everything interesting happens in the space between two buildings: the crossing, the wait, the accidental conversation. I would rather design that space than the buildings.",
     "A city is not its roofs. It is the people who are slightly late."
@@ -35,236 +37,289 @@
       "num": "04"
     }
   ],
-  "blocks": [
+  "items": [
     {
-      "type": "work",
+      "id": "corridor",
+      "kind": "photo",
       "title": "Warm light, long corridor",
       "title_cn": "暖光走廊",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-01.webp",
-          "alt": "城市摄影 · 暖光走廊",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.495,
-          "w": 1280,
-          "h": 856
-        }
-      ]
+      "cap": "corridor",
+      "src": "./media/archive-01.webp",
+      "alt": "a warm corridor at night",
+      "note_cn": "所有有趣的事，都发生在两栋建筑之间。",
+      "pos": {
+        "l": "0.6%",
+        "t": "19px",
+        "w": "18.7%",
+        "r": -3
+      }
     },
     {
-      "type": "work",
+      "id": "lighthouse",
+      "kind": "photo",
       "title": "Lighthouse by the sea",
       "title_cn": "海边灯塔",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-02.webp",
-          "alt": "城市摄影 · 海边灯塔",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.779,
-          "w": 1800,
-          "h": 1012
-        }
-      ]
+      "cap": "lighthouse",
+      "src": "./media/archive-02.webp",
+      "alt": "a lighthouse by the sea",
+      "note_cn": "",
+      "pos": {
+        "l": "23.6%",
+        "t": "53px",
+        "w": "15.5%",
+        "r": 3
+      }
     },
     {
-      "type": "work",
+      "id": "overpass",
+      "kind": "photo",
       "title": "Overpass at night",
       "title_cn": "夜间高架",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-03.webp",
-          "alt": "城市摄影 · 夜间高架",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.779,
-          "w": 1800,
-          "h": 1012
-        }
-      ]
+      "cap": "overpass",
+      "src": "./media/archive-03.webp",
+      "alt": "an overpass at night",
+      "note_cn": "",
+      "pos": {
+        "l": "45.5%",
+        "t": "42px",
+        "w": "17.4%",
+        "r": -2
+      }
     },
     {
-      "type": "work",
+      "id": "shophouse",
+      "kind": "photo",
       "title": "Shophouse on the arcade",
       "title_cn": "骑楼小店",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-04.webp",
-          "alt": "城市摄影 · 骑楼小店",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.488,
-          "w": 1800,
-          "h": 1210
-        }
-      ]
+      "cap": "shophouse",
+      "src": "./media/archive-04.webp",
+      "alt": "a shophouse on an arcade",
+      "note_cn": "",
+      "pos": {
+        "l": "20.2%",
+        "t": "228px",
+        "w": "15.8%",
+        "r": -4
+      }
     },
     {
-      "type": "work",
+      "id": "stair",
+      "kind": "photo",
       "title": "Spiral stair",
       "title_cn": "螺旋楼梯",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-05.webp",
-          "alt": "城市摄影 · 螺旋楼梯",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.0,
-          "w": 1080,
-          "h": 1080
-        }
-      ]
+      "cap": "stair",
+      "src": "./media/archive-05.webp",
+      "alt": "a spiral stair",
+      "note_cn": "",
+      "pos": {
+        "l": "33.0%",
+        "t": "297px",
+        "w": "16.9%",
+        "r": 3
+      }
     },
     {
-      "type": "work",
+      "id": "chandeliers",
+      "kind": "photo",
       "title": "Chandeliers underwater",
       "title_cn": "水下吊灯",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-06.webp",
-          "alt": "城市摄影 · 水下吊灯",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.333,
-          "w": 1800,
-          "h": 1350
-        }
-      ]
+      "cap": "chandeliers",
+      "src": "./media/archive-06.webp",
+      "alt": "chandeliers under water",
+      "note_cn": "",
+      "pos": {
+        "l": "63.8%",
+        "t": "347px",
+        "w": "17.5%",
+        "r": -2
+      }
     },
     {
-      "type": "work",
+      "id": "skyline",
+      "kind": "photo",
       "title": "The skyline",
       "title_cn": "城市天际线",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-07.webp",
-          "alt": "城市摄影 · 城市天际线",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.779,
-          "w": 1800,
-          "h": 1012
-        }
-      ]
+      "cap": "skyline",
+      "src": "./media/archive-07.webp",
+      "alt": "a city skyline",
+      "note_cn": "",
+      "pos": {
+        "l": "13.9%",
+        "t": "654px",
+        "w": "16.4%",
+        "r": 2
+      }
     },
     {
-      "type": "work",
+      "id": "bluewall",
+      "kind": "photo",
       "title": "A tree, a blue wall",
       "title_cn": "树与蓝墙",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-08.webp",
-          "alt": "城市摄影 · 树与蓝墙",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.779,
-          "w": 1800,
-          "h": 1012
-        }
-      ]
+      "cap": "blue wall",
+      "src": "./media/archive-08.webp",
+      "alt": "a tree beside a blue wall",
+      "note_cn": "",
+      "pos": {
+        "l": "82.8%",
+        "t": "305px",
+        "w": "14.7%",
+        "r": 4
+      }
     },
     {
-      "type": "work",
+      "id": "water",
+      "kind": "photo",
       "title": "Water curtain",
       "title_cn": "水幕",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
-        {
-          "src": "./media/archive-09.webp",
-          "alt": "城市摄影 · 水幕",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.321,
-          "w": 1800,
-          "h": 1363
-        }
-      ]
+      "cap": "water curtain",
+      "src": "./media/archive-09.webp",
+      "alt": "a water curtain",
+      "note_cn": "",
+      "pos": {
+        "l": "52.8%",
+        "t": "567px",
+        "w": "17.8%",
+        "r": 3
+      }
     },
     {
-      "type": "work",
+      "id": "canopy",
+      "kind": "photo",
       "title": "The yellow canopy",
       "title_cn": "黄伞步道",
-      "work_meta": "PLACEHOLDER · place · time",
-      "work_meta_cn": "占位 · 地点 · 时间",
-      "paragraphs": [
-        "PLACEHOLDER — to be filled: where and when this was taken, and one line on why it is kept."
-      ],
-      "paragraphs_cn": [
-        "占位说明——待补充：这张照片的地点、时间，以及留下它的理由。"
-      ],
-      "media": [
+      "cap": "canopy",
+      "src": "./media/archive-10.webp",
+      "alt": "a yellow canopy walkway",
+      "note_cn": "",
+      "pos": {
+        "l": "12.7%",
+        "t": "832px",
+        "w": "17.5%",
+        "r": -2
+      }
+    },
+    {
+      "id": "writing-index",
+      "kind": "writing",
+      "title": "Writings",
+      "title_cn": "写过的文章",
+      "cap": "writing · index",
+      "articles": [
         {
-          "src": "./media/archive-10.webp",
-          "alt": "城市摄影 · 黄伞步道",
-          "credit": "PLACEHOLDER",
-          "ratio": 1.333,
-          "w": 1800,
-          "h": 1350
+          "title": "在城市里爬坡",
+          "url": "https://mp.weixin.qq.com/s/pG8zM-xfH6a1NW4G42W3nQ"
+        },
+        {
+          "title": "深圳，还在等我回来吗？",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzI3MTExNzI3Ng==&mid=2670767299&idx=1&sn=05c80b3f4af25c8dd16decc6adfe04f7&chksm=f002b270c7753b66bf30b96eaf0af155ecea3d144d4d93b691297392b82c1a0900cb5ac5a4b4&token=1540766750&lang=zh_CN#rd"
+        },
+        {
+          "title": "这座城的另一面",
+          "url": "https://mp.weixin.qq.com/s/I741Cyzr_1DSotWMlk3Dpw"
         }
-      ]
+      ],
+      "pos": {
+        "l": "69.2%",
+        "t": "33px",
+        "w": "26.6%",
+        "r": 2
+      }
+    },
+    {
+      "id": "handmade-01",
+      "kind": "handmade",
+      "title": "Handmade 01",
+      "title_cn": "黏土小怪兽",
+      "cap": "handmade · 01",
+      "src": "./media/handmade-01.webp",
+      "alt": "a little clay creature",
+      "note_cn": "",
+      "pos": {
+        "l": "1.6%",
+        "t": "249px",
+        "w": "16.9%",
+        "r": 4
+      }
+    },
+    {
+      "id": "handmade-02",
+      "kind": "handmade",
+      "title": "Handmade 02",
+      "title_cn": "串珠项链",
+      "cap": "handmade · 02",
+      "src": "./media/handmade-02.webp",
+      "alt": "a beaded necklace",
+      "note_cn": "",
+      "pos": {
+        "l": "47.6%",
+        "t": "274px",
+        "w": "16.9%",
+        "r": -4
+      }
+    },
+    {
+      "id": "handmade-03",
+      "kind": "handmade",
+      "title": "Handmade 03",
+      "title_cn": "手链",
+      "cap": "handmade · 03",
+      "src": "./media/handmade-03.webp",
+      "alt": "a handmade bracelet",
+      "note_cn": "",
+      "pos": {
+        "l": "31.3%",
+        "t": "533px",
+        "w": "16.6%",
+        "r": 3
+      }
+    },
+    {
+      "id": "handmade-04",
+      "kind": "handmade",
+      "title": "Handmade 04",
+      "title_cn": "银色手链",
+      "cap": "handmade · 04",
+      "src": "./media/handmade-04.webp",
+      "alt": "a silver bracelet",
+      "note_cn": "",
+      "pos": {
+        "l": "5.9%",
+        "t": "484px",
+        "w": "17.7%",
+        "r": -3
+      }
+    },
+    {
+      "id": "handmade-05",
+      "kind": "handmade",
+      "title": "Handmade 05",
+      "title_cn": "项链",
+      "cap": "handmade · 05",
+      "src": "./media/handmade-05.webp",
+      "alt": "a necklace",
+      "note_cn": "",
+      "pos": {
+        "l": "66.6%",
+        "t": "852px",
+        "w": "15.6%",
+        "r": -3
+      }
+    },
+    {
+      "id": "handmade-06",
+      "kind": "handmade",
+      "title": "Handmade 06",
+      "title_cn": "人物侧写",
+      "cap": "handmade · 06",
+      "src": "./media/handmade-06.webp",
+      "alt": "a portrait sketch",
+      "note_cn": "",
+      "pos": {
+        "l": "39.2%",
+        "t": "764px",
+        "w": "16.2%",
+        "r": -3
+      }
     }
   ]
 }

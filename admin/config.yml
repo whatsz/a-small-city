@@ -46,6 +46,8 @@ collections:
 
       - { label: "导语 (英文)", name: "intro", widget: "text", required: false, hint: "标题下、正文上方的一句话简介" }
       - { label: "导语 (中文)", name: "intro_cn", widget: "text", required: false }
+      - { label: "档案桌便签文字", name: "desk_note", widget: "text", required: false, hint: "ARCHIVE b 版：散落照片桌上那张手写便签的内容" }
+      - { label: "档案桌便签署名", name: "desk_note_by", widget: "string", required: false, hint: "如 — T.M." }
 
       - label: "正文段落"
         name: "paragraphs"
@@ -75,6 +77,7 @@ collections:
           - { label: "类型", name: "type", widget: "select", options: ["case", "feature", "place", "work", "video", "text", "profile"], default: "case", hint: "case=项目案例 feature=专题 place=地点 work=收藏作品 video=视频 text=图文 profile=档案" }
           - { label: "标题 (英文)", name: "title", widget: "string" }
           - { label: "标题 (中文)", name: "title_cn", widget: "string", required: false }
+          - { label: "图注短标签", name: "cap", widget: "string", required: false, hint: "ARCHIVE b 版：拍立得相纸下的手写体短标签，如 corridor" }
           - { label: "角色/角色说明 (英文)", name: "role", widget: "string", required: false }
           - { label: "角色/角色说明 (中文)", name: "role_cn", widget: "string", required: false }
           - { label: "地点信息 (英文)", name: "place_meta", widget: "string", required: false, hint: "如城市、地址；仅 place 类型使用" }
@@ -105,6 +108,41 @@ collections:
             # fields:
             #   - { label: "图片", name: "src", widget: "image" }
             #   - { label: "图注", name: "credit", widget: "string" }
+
+      - label: "收藏品（ARCHIVE 自由画布）"
+        name: "items"
+        widget: "list"
+        collapsed: false
+        hint: "仅 ARCHIVE 使用。kind: photo=摄影 / writing=文章 / handmade=手工；pos 为初始坐标 l/t/w/r（相对画布）"
+        fields:
+          - { label: "标识 (id)", name: "id", widget: "string", required: false, hint: "英文短标识，如 corridor" }
+          - { label: "类型", name: "kind", widget: "select", options: ["photo", "writing", "handmade"], default: "photo" }
+          - { label: "标题 (英文)", name: "title", widget: "string" }
+          - { label: "标题 (中文)", name: "title_cn", widget: "string", required: false }
+          - { label: "图注短标签", name: "cap", widget: "string", required: false, hint: "如 corridor / essay · 01" }
+          - { label: "年份", name: "year", widget: "string", required: false, hint: "如 2023；用于 INDEX 的 YEAR 列" }
+          - { label: "标签", name: "tags", widget: "list", field: { label: "一个标签", name: "text", widget: "string" }, hint: "真实主题标签，用于 INDEX 的 KEYWORDS 列" }
+          - { label: "图片", name: "src", widget: "image", required: false, hint: "photo / handmade 使用" }
+          - { label: "图片说明", name: "alt", widget: "string", required: false }
+          - { label: "作品信息", name: "meta", widget: "string", required: false, hint: "photo 使用，如地点、时间" }
+          - { label: "文章摘录 (英文)", name: "excerpt", widget: "text", required: false, hint: "writing 使用" }
+          - { label: "文章摘录 (中文)", name: "excerpt_cn", widget: "text", required: false }
+          - { label: "日期", name: "date", widget: "string", required: false, hint: "writing 使用，如 2024.03" }
+          - { label: "跳转链接", name: "url", widget: "string", required: false, hint: "writing 填公众号文章链接，点击藏品直接跳转全文；留空则打开详情" }
+          - { label: "材料", name: "material", widget: "string", required: false, hint: "handmade 使用" }
+          - { label: "制作时间", name: "made", widget: "string", required: false, hint: "handmade 使用" }
+          - { label: "制作过程", name: "process", widget: "text", required: false, hint: "handmade 使用" }
+          - { label: "说明", name: "note", widget: "text", required: false }
+          - { label: "说明 (中文)", name: "note_cn", widget: "text", required: false }
+          - label: "初始位置"
+            name: "pos"
+            widget: "object"
+            hint: "访客进来看到的版式、也是点 RESET 后恢复的版式。想可视化排版：打开页面加 ?arrange=1，拖好后点按钮复制 JSON，粘贴到这里。"
+            fields:
+              - { label: "左", name: "l", widget: "string", hint: "如 12%" }
+              - { label: "上", name: "t", widget: "string", hint: "如 300px" }
+              - { label: "宽", name: "w", widget: "string", hint: "如 19%" }
+              - { label: "旋转", name: "r", widget: "number", required: false, hint: "度数，如 -4" }
 
   # ============ 首页建筑标签（文字可编辑） ============
   - name: "labels"

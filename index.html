@@ -334,7 +334,7 @@
   .room[data-id="coffee"]{--rbg:#e9d9bc;--rink:#241d12;--rbody:rgba(36,29,18,.70);--rmute:rgba(36,29,18,.44);--rline:rgba(36,29,18,.15);--raccent:#a9743a;--accent-room:var(--raccent)}
   .room[data-id="film"]{--rbg:#161613;--rink:#efe9da;--rbody:rgba(239,233,218,.68);--rmute:rgba(239,233,218,.40);--rline:rgba(239,233,218,.15);--raccent:#d5a35e;--accent-room:var(--raccent)}
   .room[data-id="life"]{--rbg:#e6dfca;--rink:#1d211a;--rbody:rgba(29,33,26,.70);--rmute:rgba(29,33,26,.44);--rline:rgba(29,33,26,.14);--raccent:#6d7d55;--accent-room:var(--raccent)}
-  .room[data-id="people"]{--rbg:#d4d2ce;--rink:#1d1b16;--rbody:rgba(29,27,22,.72);--rmute:rgba(29,27,22,.44);--rline:rgba(29,27,22,.14);--raccent:#7a7468;--accent-room:var(--raccent)}
+  .room[data-id="people"]{--rbg:var(--arch-bg);--rink:#1d1b16;--rbody:rgba(29,27,22,.72);--rmute:rgba(29,27,22,.44);--rline:rgba(29,27,22,.14);--raccent:#7a7468;--accent-room:var(--raccent)}
   .room[data-id="writing"]{--rbg:#f5f1e8;--rink:#1e1b14;--rbody:rgba(30,27,20,.76);--rmute:rgba(30,27,20,.48);--rline:rgba(30,27,20,.16);--raccent:#a67c3d;--accent-room:var(--raccent)}
 
 
@@ -572,31 +572,146 @@
   .place-hero{position:relative;min-height:340px}
   .place-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
-  /* ---------- 05 ARCHIVE（The Study）：真实书房背景 + 干净照片网格 ---------- */
+  /* ---------- 05 ARCHIVE（b 版）：档案桌 · 散落拍立得 ----------
+     实体照片散落桌面：相纸 + 图钉 + 手写便签 + 牛皮纸目录，可拖动重排、点击看大图。
+     C2：交互反馈只用 --accent-action；图钉是静态装饰用 --accent-room。 */
   .room[data-id="people"] .inner{width:min(var(--measure-archive),100%)}
-  /* 书房照片作为顶部横幅，标题放在图片下方（不在照片上压字，保证可读） */
-  .arch-hero{position:relative;height:clamp(220px,34vh,340px);margin-bottom:clamp(20px,3.4vh,38px);
-    border-radius:3px;overflow:hidden;
-    background:url("./media/archive-room-bg.webp") center 32%/cover no-repeat;
-    box-shadow:0 18px 40px -22px rgba(70,48,20,.45)}
-  .arch-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg, rgba(245,238,222,.08) 0%, rgba(245,238,222,0) 55%, rgba(245,238,222,.45) 100%)}
-  .arch-wall{max-width:62ch;padding-top:clamp(2px,1vh,10px);margin-bottom:clamp(20px,3.2vh,36px)}
+
+  /* ===== 顶部信息区：标题占满（INDEX 已删除） ===== */
+  .arch-head{display:block}
+  .arch-head-l{width:100%;max-width:62ch}
+  .arch-wall{padding-top:clamp(2px,1vh,10px)}
   .arch-wall-eyebrow{display:flex;align-items:center;gap:14px;color:var(--rmute);font-size:var(--fs-eyebrow);letter-spacing:.26em;text-transform:uppercase;margin-bottom:clamp(12px,2vh,20px)}
   .arch-wall-eyebrow i{display:block;width:44px;height:1px;background:var(--rline)}
-  .arch-wall-title{font-family:var(--font-serif);font-weight:400;font-size:clamp(38px,4.6vw,68px);line-height:1.04;letter-spacing:-.02em;margin:0 0 clamp(10px,1.8vh,18px);max-width:18ch}
+  .arch-wall-title{font-family:var(--font-serif);font-weight:400;font-size:var(--fs-title-stage);line-height:1.02;letter-spacing:-.015em;margin:0 0 clamp(10px,1.8vh,18px);max-width:18ch}
   .arch-wall-title em{font-style:italic;color:var(--accent-room)}
-  .arch-wall-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.55em}
-  .arch-wall-lede{font-family:var(--font-serif-cn);font-size:var(--fs-cn-small);line-height:1.62;color:var(--rbody);max-width:52ch;margin:0}
-  .arch-wall-lede .cn{display:block;font-size:.86em;color:var(--rmute);margin-top:.5em}
-  /* 作品网格：三列等宽，图片按自身原始比例渲染（不裁切、不加滤镜）。
-     图片宽度撑满格子、高度按比例自适应，间距呼吸。 */
-  .arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,24px);
-    margin-top:clamp(18px,3vh,30px)}
-  .arch-img{margin:0;cursor:pointer}
-  .arch-img img{width:100%;height:auto;display:block;transition:opacity var(--dur-200) var(--ease)}
-  .arch-img:hover img{opacity:.82}
-  .arch-img figcaption{font-size:var(--fs-micro);letter-spacing:.18em;text-transform:uppercase;color:var(--rmute);margin-top:6px}
+  .arch-wall-title .cn{display:block;font-size:.3em;letter-spacing:.14em;color:var(--rmute);margin-top:.5em}
+  .arch-wall-lede{font-family:var(--font-serif-cn);font-size:var(--fs-lead-stage);line-height:1.66;color:var(--rbody);max-width:52ch;margin:0}
+  .arch-wall-lede .cn{display:block;font-size:.88em;color:var(--rmute);margin-top:5px}
+
+  /* 顶部信息区下方的极细分隔线 */
+  .arch-rule{border:none;border-top:1px solid var(--rline);margin:clamp(22px,3.2vh,34px) 0 0}
+
+  /* ===== 收藏画布：自由错落，无网格无分区 ===== */
+  .arch-canvas{position:relative;width:100%;height:clamp(900px,135vh,1220px);margin:clamp(20px,3vh,30px) 0 0;
+    background-color:var(--rbg);
+    /* 极克制的纸面颗粒，不与收藏品争夺注意力 */
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0.5 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"),radial-gradient(120% 90% at 50% 30%,var(--rbg) 55%,var(--rbg) 100%);
+    background-repeat:repeat,no-repeat;background-size:140px 140px,100% 100%;
+    -webkit-mask-image:radial-gradient(120% 90% at 50% 30%,#000 55%,transparent 100%);
+    mask-image:radial-gradient(120% 90% at 50% 30%,#000 55%,transparent 100%)}
+  /* 所有收藏品：可自由拖动的独立物件，整体移动 */
+  .arch-item{position:absolute;cursor:grab;touch-action:none;user-select:none;
+    transition:filter var(--dur-200) var(--ease),transform var(--dur-200) var(--ease)}
+  /* 画布区域隐藏系统鼠标箭头，只留变色圆点（与 Estro 一致）；移动端不受影响 */
+  @media (min-width:861px){
+    .arch-canvas,.arch-canvas .arch-item,.arch-canvas .arch-item *{cursor:none}
+  }
+  /* 排版模式（?arrange=1）下的缩放手柄：拖动改藏品宽度，高度随比例自适应 */
+  .arch-resize{position:absolute;right:-7px;bottom:-7px;width:16px;height:16px;display:none;
+    border-radius:50%;background:var(--accent-action);border:2px solid var(--arch-paper,#fff);
+    box-shadow:0 1px 3px rgba(50,40,26,.4);cursor:nwse-resize;z-index:60;touch-action:none}
+  body.arrange .arch-resize{display:block}
+  .arch-item:active{cursor:grabbing}
+  .arch-item:hover,.arch-item:focus-visible{filter:drop-shadow(0 16px 22px var(--arch-shadow));z-index:50;outline:none}
+  .arch-item.dragging{filter:drop-shadow(0 26px 34px var(--arch-shadow));transition:none;z-index:99}
+  .arch-item:focus-visible{outline:1px solid var(--accent-action);outline-offset:4px}
+
+  /* 摄影：哑光相纸，暖白边，不同色差 */
+  .arch-ph{padding:var(--space-2) var(--space-2) clamp(26px,3.4vh,34px);background:var(--arch-paper);
+    box-shadow:0 4px 10px var(--arch-shadow),0 1px 2px rgba(50,40,26,.14);
+    /* 哑光纸面微颗粒 */
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0.04 0'/></filter><rect width='60' height='60' filter='url(%23p)'/></svg>"),none}
+    background-repeat:repeat,no-repeat;background-size:60px 60px,auto}
+  .arch-ph.c2{background-color:var(--arch-paper-2)}
+  .arch-ph.c3{background-color:var(--arch-paper-3)}
+  .arch-ph img{display:block;width:100%;height:auto;pointer-events:none}
+  .arch-cap{position:absolute;left:13px;bottom:9px;font-family:"SF Mono","Menlo",monospace;
+    font-size:var(--fs-micro);letter-spacing:.16em;text-transform:uppercase;color:var(--arch-ink-soft)}
+
+  /* 文章列表卡：一张打字纸列出文章标题，点开后再选具体某篇（不逐篇铺在画布上）。
+     字号收小，退为收藏索引，不与摄影争夺注意力。 */
+  .arch-sheet{padding:var(--space-3) var(--space-4) var(--space-4);background:var(--arch-sheet);
+    box-shadow:0 4px 10px var(--arch-shadow),0 1px 2px rgba(50,40,26,.14);
+    border-top:2px solid var(--arch-ink);font-family:var(--font-serif-cn)}
+  .arch-sheet-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    font-family:"SF Mono","Menlo",monospace;font-size:var(--fs-micro);letter-spacing:.16em;
+    text-transform:uppercase;color:var(--arch-ink-soft);margin-bottom:10px}
+  .arch-sheet h3{font-family:var(--font-serif);font-weight:400;font-size:1.05em;
+    line-height:1.2;margin:0 0 10px;color:var(--arch-ink)}
+  .arch-sheet-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .arch-sheet-list li{font-family:var(--font-serif-cn);font-size:var(--fs-micro);
+    line-height:1.4;color:var(--arch-ink-soft);padding-bottom:7px;border-bottom:1px solid var(--arch-line)}
+  .arch-sheet-list li:last-child{border-bottom:0;padding-bottom:0}
+  .arch-sheet-list li b{font-family:"SF Mono","Menlo",monospace;font-weight:400;color:var(--accent-room);margin-right:8px}
+  .arch-sheet-foot{font-family:"SF Mono","Menlo",monospace;font-size:var(--fs-micro);
+    letter-spacing:.12em;text-transform:uppercase;color:var(--rmute);margin-top:11px}
+
+  /* 手工：与摄影相同的相纸卡形式（复用 .arch-ph），点开看作品大图；文字描述后补 */
+
+  /* 便签 → 互动留言板：仍然是可拖动的收藏物件，但内部可留言、留言在纸内滚动。
+     纯静态站无后端，留言保存在访客自己的浏览器（localStorage），不跨设备。 */
+  .arch-note{padding:var(--space-3) 18px var(--space-3);background:var(--arch-note-bg);
+    box-shadow:0 4px 10px var(--arch-shadow),0 1px 2px rgba(50,40,26,.14);
+    font-family:var(--font-serif-cn);font-size:var(--fs-cn-small);font-style:italic;line-height:1.7;color:var(--arch-ink)}
+  .arch-gb-head{font-family:"SF Mono","Menlo",monospace;font-style:normal;font-size:var(--fs-micro);
+    letter-spacing:.18em;text-transform:uppercase;color:var(--arch-ink-soft);
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;
+    padding-bottom:6px;border-bottom:1px solid var(--arch-line)}
+  .arch-gb-head b{font-weight:400;color:var(--accent-room)}
+  .arch-gb-scroll{max-height:108px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;
+    margin-bottom:9px;scrollbar-width:thin;padding-right:2px}
+  .arch-gb-msg{font-style:italic;line-height:1.55;color:var(--arch-ink);word-break:break-word}
+  .arch-gb-msg time{display:block;font-family:"SF Mono","Menlo",monospace;font-style:normal;
+    font-size:8.5px;letter-spacing:.1em;color:var(--arch-ink-soft);margin-top:2px}
+  .arch-gb-empty{font-style:italic;color:var(--arch-ink-soft);opacity:.7}
+  .arch-gb-form{display:flex;gap:6px;align-items:center}
+  .arch-gb-form input{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.34);
+    border:1px solid var(--arch-line);border-radius:0;padding:5px 8px;
+    font-family:var(--font-serif-cn);font-size:var(--fs-micro);color:var(--arch-ink);
+    font-style:normal;outline:none}
+  .arch-gb-form input:focus{border-color:var(--accent-action)}
+  .arch-gb-form button{flex:0 0 auto;background:none;border:1px solid var(--arch-line);
+    color:var(--arch-ink-soft);cursor:pointer;padding:4px 8px;font-family:"SF Mono","Menlo",monospace;
+    font-size:var(--fs-micro);letter-spacing:.1em;transition:color var(--dur-200) var(--ease),border-color var(--dur-200) var(--ease)}
+  .arch-gb-form button:hover{color:var(--accent-action);border-color:var(--accent-action)}
+
+  /* 画布上方工具栏：提示在左、RESET 在右，同一行，不压住藏品 */
+  .arch-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;
+    margin:clamp(14px,2vh,20px) 0 4px}
+  /* DRAG TO EXPLORE 提示（字号稍大、颜色与 RESET 一致，清晰可读） */
+  .arch-draghint{font-family:"SF Mono","Menlo",monospace;font-size:var(--fs-lead-stage);
+    line-height:1.66;letter-spacing:.14em;text-transform:uppercase;color:var(--rbody);
+    transition:opacity var(--dur-slow) var(--ease)}
+  .arch-draghint.faded{opacity:.4}
+
+  /* Estro 风格波点：跟随鼠标、带缓动滞后的光点；SVG 小圆 8s 循环变色，
+     是全页唯一更亮的视觉元素。悬停/拖动藏品时浮在物件上并放大，静止/离开时隐去。 */
+  .arch-cursor{position:fixed;top:0;left:0;width:22px;height:22px;display:none;
+    pointer-events:none;z-index:120;opacity:0;
+    transition:opacity var(--dur-200) var(--ease),width var(--dur-200) var(--ease),height var(--dur-200) var(--ease)}
+  @media (min-width:861px){ .arch-cursor{display:block} }
+  .arch-cursor svg{display:block;width:100%;height:100%;overflow:visible}
+  .arch-cursor circle{fill:#B1502F;animation:archBallColor 8s linear infinite}
+  @keyframes archBallColor{
+    0%{fill:#1e90ff}10%{fill:#7fff00}20%{fill:#dc143c}30%{fill:#bdb76b}
+    40%{fill:#ff8c00}50%{fill:#9400d3}60%{fill:#1e90ff}70%{fill:#ffd700}
+    80%{fill:#4b0082}90%{fill:#f4a460}100%{fill:#00ff00}}
+  /* 空白处：小球、淡显；漂到藏品上：放大、更清楚；拖动时最大最亮（同 Estro：scale 1→4，opacity 1→.75） */
+  .arch-cursor.on{opacity:.4}
+  .arch-cursor.hover{width:60px;height:60px;opacity:.8}
+  .arch-cursor.drag{width:76px;height:76px;opacity:1}
+  /* 尊重 prefers-reduced-motion：光点停止变色与放大，仅静态跟随 */
+  @media (prefers-reduced-motion: reduce){
+    .arch-cursor circle{animation:none;fill:var(--accent-action)}
+  }
+
+  /* 重置按钮：工具栏右侧文字按钮（与提示同一颜色） */
+  .arch-reset{background:none;border:0;cursor:pointer;flex:0 0 auto;
+    font-family:"SF Mono","Menlo",monospace;font-size:var(--fs-lead-stage);
+    line-height:1.66;letter-spacing:.14em;text-transform:uppercase;color:var(--rbody);
+    padding:0;transition:color var(--dur-200) var(--ease)}
+  .arch-reset:hover{color:var(--accent-action)}
 
   /* 作品查看器（点击看大图 + 前后切换） */
   .arch-viewer{position:fixed;inset:0;z-index:220;display:flex;flex-direction:column;
@@ -621,6 +736,20 @@
   .arch-viewer-meta h3{font-family:var(--font-serif);font-weight:400;font-size:var(--fs-title-archindex);margin:0 0 .4em;color:#e8e4dc}
   .arch-viewer-meta .meta-line{font-family:"SF Mono","Menlo",monospace;font-size:var(--fs-micro);letter-spacing:.2em;text-transform:uppercase;color:rgba(232,228,220,.5);margin-bottom:.9em}
   .arch-viewer-meta p{font-family:var(--font-serif-cn);font-size:var(--fs-cn-small);line-height:1.7;color:rgba(232,228,220,.78);max-width:52ch;margin:0 auto}
+  .arch-viewer-link{display:inline-block;margin-top:14px;font-family:"SF Mono","Menlo",monospace;
+    font-size:var(--fs-micro);letter-spacing:.2em;text-transform:uppercase;color:var(--accent-action-dark);
+    text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;
+    transition:opacity var(--dur-200) var(--ease)}
+  .arch-viewer-link:hover{opacity:.8}
+  /* 文章选篇列表：点具体某篇才跳公众号全文 */
+  .arch-viewer-meta .arch-pick{display:flex;align-items:baseline;gap:12px;max-width:44ch;margin:8px auto;
+    padding-bottom:8px;border-bottom:1px solid rgba(232,228,220,.16);
+    font-family:var(--font-serif-cn);font-size:var(--fs-cn-small);color:#e8e4dc;
+    text-decoration:none;text-align:left;transition:color var(--dur-200) var(--ease)}
+  .arch-viewer-meta .arch-pick:hover{color:var(--accent-action-dark)}
+  .arch-viewer-meta .arch-pick b{font-family:"SF Mono","Menlo",monospace;font-weight:400;
+    font-size:var(--fs-micro);color:var(--accent-action-dark)}
+  .arch-viewer-meta .arch-pick span{margin-left:auto;font-size:var(--fs-micro);opacity:.6}
 
   /* ---------- 06 PROFILE（V4 编辑式档案页）---------- */
   /* ---------- 06 PROFILE（V4 编辑式档案页）---------- */
@@ -750,7 +879,14 @@
     .pf-tl-vbody .pf-tl-desc{font-size:var(--fs-pftldesc-v)}
     .work-story-media{grid-template-columns:1fr}
     .work-story-head{flex-direction:column;align-items:flex-start;gap:8px}
-    /* ARCHIVE 的列数由 JS 按视口决定（窄屏 2 列），此处无需覆盖 */
+    /* ARCHIVE：窄屏画布退化为纵向堆叠，关闭拖动避免干扰滚动；INDEX 折叠为入口 */
+    .arch-canvas{height:auto;display:flex;flex-direction:column;gap:16px;align-items:center;
+      background-image:none}
+    .arch-canvas .arch-item{position:static!important;width:min(420px,100%)!important;
+      transform:none!important;cursor:default}
+    .arch-canvas .arch-item:active{cursor:default}
+    .arch-toolbar{margin-bottom:8px}
+    .arch-head{flex-direction:column;gap:18px}
   }
   .room .rv{opacity:0;transform:translateY(20px)}
   .room.active .rv{opacity:1;transform:none;transition:opacity var(--dur-850) var(--ease),transform var(--dur-850) var(--ease);transition-delay:calc(var(--d,0)*85ms + 140ms)}
@@ -1963,53 +2099,105 @@ function renderRoom(el, d){
       ${foot}`;
   }
 
-  /* 05 ARCHIVE（Munari 摄影展墙）：标题退为轻量索引 → 作品墙铺开 → 点击进查看器。
-     作品保留原始横竖比例与色彩（不加 aspect-ratio / object-fit / 滤镜）。
-     系列索引条已移除：分类收进页头，正文只留作品（SPEC §3·05）。 */
-  /* 05 ARCHIVE（The Study）：真实书房背景 + 干净照片网格。
-     作品按自身原始比例渲染（不裁切、不加滤镜）。
-     三列等宽网格，间距呼吸，图片宽度撑满格子、高度按比例自适应。 */
+  /* 05 ARCHIVE（最终版）：个人收藏画布 · 摄影/文章/手工/便签自由错落混排。
+     每件藏品（图片+纸张+文字+图注）作为完整单元，可自由拖动、点击查看详情。
+     初始布局错落有主次、允许少量重叠；RESET 恢复初始构图。 */
   function renderPeopleRoom(){
-    const pieces = [];
-    arr(d.blocks).forEach(b => {
-      arr(b.media).forEach(m => {
-        const src = mediaSrc(m);
-        if (!src) return;
-        pieces.push({
-          src,
-          alt: (m && m.alt) || '',
-          credit: (m && m.credit) || '',
-          title: txt(b.title),
-          title_cn: txt(b.title_cn),
-          meta: txt(b.work_meta),
-          meta_cn: txt(b.work_meta_cn),
-          note: txt(arr(b.paragraphs)[0]),
-          note_cn: txt(arr(b.paragraphs_cn)[0])
-        });
-      });
-    });
-    const wall = pieces.map((p, i) =>
-      `<figure class="arch-img" data-piece="${i}"
-        data-src="${esc(p.src)}" data-alt="${esc(p.alt)}"
-        data-title="${esc(p.title_cn || p.title)}" data-title-en="${esc(p.title)}"
-        data-meta="${esc([p.meta_cn || p.meta, p.credit].filter(Boolean).join(' · '))}"
-        data-note="${esc(p.note_cn || p.note)}"
-        role="button" tabindex="0" aria-label="${esc(p.title_cn || p.title || 'view piece')}">
-        <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async">
-        ${p.credit ? `<figcaption>${esc(p.credit)}</figcaption>` : ''}
-      </figure>`).join('');
+    const items = arr(d.items).map(it => ({
+      id: txt(it.id),
+      kind: txt(it.kind) || 'photo',
+      title: txt(it.title),
+      title_cn: txt(it.title_cn),
+      cap: txt(it.cap),
+      year: txt(it.year),
+      tags: arr(it.tags).map(t => txt(t)).filter(Boolean),
+      src: mediaSrc(it.src),
+      alt: txt(it.alt),
+      meta: txt(it.meta),
+      excerpt: txt(it.excerpt),
+      excerpt_cn: txt(it.excerpt_cn),
+      date: txt(it.date),
+      material: txt(it.material),
+      made: txt(it.made),
+      process: txt(it.process),
+      note: txt(it.note),
+      note_cn: txt(it.note_cn),
+      url: txt(it.url) || '',
+      articles: arr(it.articles).map(a => ({ title: txt(a.title), url: txt(a.url) })).filter(a => a.title),
+      pos: (it.pos && typeof it.pos === 'object') ? it.pos : {}
+    })).filter(it => it.id || it.title);
+
+    /* 每件藏品的纸本形态内部（一个 .arch-item = 一件完整藏品） */
+    const body = it => {
+      if (it.kind === 'writing'){
+        const list = it.articles.map((a, n) =>
+          `<li><b>${String(n + 1).padStart(2, '0')}</b>${esc(a.title)}</li>`).join('');
+        return `<div class="arch-sheet">
+          <div class="arch-sheet-top"><span>${esc(it.cap || 'writing')}</span><span>${esc(it.title_cn || '')}</span></div>
+          <h3>${esc(it.title)}</h3>
+          <ul class="arch-sheet-list">${list}</ul>
+          <div class="arch-sheet-foot">click to read ↗</div>
+        </div>`;
+      }
+      /* 手工与摄影相同形式：哑光相纸 + 短图注；文字描述后补 */
+      const ci = (it.kind === 'photo' ? items.filter(x => x.kind === 'photo') : items.filter(x => x.kind === 'handmade')).indexOf(it) % 3;
+      const cls = ci === 1 ? ' c2' : (ci === 2 ? ' c3' : '');
+      return `<div class="arch-ph${cls}">
+        <img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy" decoding="async">
+        <span class="arch-cap">${esc(it.cap || it.title || '')}</span></div>`;
+    };
+
+    const cards = items.map((it, i) => {
+      const p = it.pos;
+      const s = `left:${p.l || '0'};top:${p.t || '0'};width:${p.w || '18%'};transform:rotate(${p.r || 0}deg)`;
+      const label = it.title_cn || it.title;
+      const attrs = { kind: it.kind, src: it.src, alt: it.alt, title: it.title,
+        'title-cn': it.title_cn, cap: it.cap, year: it.year, tags: it.tags.join(', '),
+        meta: it.meta, excerpt: it.excerpt, 'excerpt-cn': it.excerpt_cn,
+        material: it.material, made: it.made, process: it.process, note: it.note, 'note-cn': it.note_cn,
+        url: it.url || '', articles: JSON.stringify(it.articles) };
+      const dataStr = Object.entries(attrs).map(([k,v]) =>
+        `data-${k}="${k === 'articles' ? String(v).replace(/"/g, '&quot;') : esc(v)}"`).join(' ');
+      return `<div class="arch-item" data-piece="${i}" data-kind="${esc(it.kind)}" role="button" tabindex="0"
+        aria-label="${esc(label)}" ${dataStr}
+        style="${s}">
+        ${body(it)}
+      </div>`;
+    }).join('');
+    const noteItem = d.desk_note ? `<div class="arch-item arch-item-note" data-piece="${items.length}" data-kind="note"
+      aria-label="guestbook"
+      style="left:78.7%;top:635px;width:19.4%;transform:rotate(3deg)">
+      <div class="arch-note" data-guestbook>
+        <div class="arch-gb-head"><span>留言板 · guestbook</span><b data-gb-count>0</b></div>
+        <div class="arch-gb-scroll" data-gb-list><div class="arch-gb-msg arch-gb-empty">${esc(d.desk_note)}</div></div>
+        <form class="arch-gb-form" data-gb-form>
+          <input type="text" maxlength="60" placeholder="写点什么…" aria-label="留言">
+          <button type="submit">SEND</button>
+        </form>
+      </div></div>` : '';
+
     return `
-      <div class="arch-hero rv" style="--d:0" aria-hidden="true"></div>
-      <header class="arch-wall rv" style="--d:1">
-        <div class="arch-wall-eyebrow">${esc(d.number || '05')}<i></i><span>${esc(d.label || 'ARCHIVE')}</span><span class="w-cn">${esc(d.label_cn || '')}</span></div>
-        <h1 class="arch-wall-title">${d.title_pre || ''}${d.title_em ? `<em>${esc(d.title_em)}</em>` : ''}${d.title_post || ''}${d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : ''}</h1>
-        <p class="arch-wall-lede">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>
-      </header>
-      <div class="arch-grid">${wall}</div>
+      <div class="arch-head rv" style="--d:0">
+        <div class="arch-head-l">
+          <div class="arch-wall">
+            <div class="arch-wall-eyebrow">${esc(d.number || '05')}<i></i><span>${esc(d.label || 'ARCHIVE')}</span><span class="w-cn">${esc(d.label_cn || '')}</span></div>
+            <h1 class="arch-wall-title">${d.title_pre || ''}${d.title_em ? `<em>${esc(d.title_em)}</em>` : ''}${d.title_post || ''}${d.title_cn ? `<span class="cn">${esc(d.title_cn)}</span>` : ''}</h1>
+            <p class="arch-wall-lede">${esc(txt(d.intro))}${d.intro_cn ? `<span class="cn">${esc(d.intro_cn)}</span>` : ''}</p>
+          </div>
+        </div>
+      <hr class="arch-rule">
+      <div class="arch-toolbar rv" style="--d:1">
+        <div class="arch-draghint">DRAG TO EXPLORE，欢迎拖动，不必按我的顺序随你摆</div>
+        <button class="arch-reset" type="button">RESET ARRANGEMENT</button>
+      </div>
+      <div class="arch-canvas rv" style="--d:1">
+        <div class="arch-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"></circle></svg></div>
+        ${cards}${noteItem}
+      </div>
       ${foot}
       <div class="arch-viewer" data-arch-viewer aria-hidden="true" role="dialog" aria-modal="true">
         <div class="arch-viewer-bar">
-          <span data-arch-counter>01 / ${String(pieces.length).padStart(2, '0')}</span>
+          <span data-arch-counter>01 / ${String(items.length).padStart(2, '0')}</span>
           <button class="arch-viewer-close" data-arch-close type="button">CLOSE ✕</button>
         </div>
         <div class="arch-viewer-stage">
@@ -2021,6 +2209,7 @@ function renderRoom(el, d){
           <h3 data-arch-title></h3>
           <div class="meta-line" data-arch-meta></div>
           <p data-arch-note></p>
+          <a class="arch-viewer-link" data-arch-link href="#" target="_blank" rel="noopener"></a>
         </div>
       </div>`;
   }
@@ -2276,43 +2465,79 @@ function renderRoom(el, d){
 }
 window.__renderRoom = renderRoom;
 
-/* ARCHIVE 作品查看器：点击作品进大图，←/→ 前后切换，ESC 或点关闭退出。
-   数据直接从每个 figure 的 data-* 读取，不额外发请求、不用 <script> 容器。 */
-/* ARCHIVE 作品查看器：点击作品进大图，←/→ 前后切换，ESC 或点关闭退出。
-   数据直接从每个 figure 的 data-* 读取，不额外发请求、不用内嵌数据容器。 */
+/* ARCHIVE 档案桌：照片可拖动重排；点击（非拖动）进查看器，←/→ 切换，ESC 关闭。
+   数据直接从每个 .arch-item 的 data-* 读取，不额外发请求、不用内嵌数据容器。 */
 function bindArchiveViewer(el){
+  const escAttr = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const viewer = el.querySelector('[data-arch-viewer]');
   if (!viewer) return;
-  const thumbs = [...el.querySelectorAll('.arch-img')];
+  const canvas = el.querySelector('.arch-canvas');
+  const thumbs = [...el.querySelectorAll('.arch-item')];
   if (!thumbs.length) return;
 
+  /* 藏品数据：图片+文字+图注作为整体单元，类型决定详情呈现 */
   const pieces = thumbs.map(t => ({
-    src:   t.dataset.src   || '',
-    alt:   t.dataset.alt   || '',
-    title: t.dataset.title || '',
-    meta:  t.dataset.meta  || '',
-    note:  t.dataset.note  || ''
-  })).filter(p => p.src);
+    src:      t.dataset.src || '',
+    alt:      t.dataset.alt || '',
+    kind:     t.dataset.kind || 'photo',
+    title:    t.dataset.title || '',
+    'title-cn': t.dataset['title-cn'] || '',
+    cap:      t.dataset.cap || '',
+    year:     t.dataset.year || '',
+    meta:     t.dataset.meta || '',
+    excerpt:  t.dataset.excerpt || '',
+    'excerpt-cn': t.dataset['excerpt-cn'] || '',
+    material: t.dataset.material || '',
+    made:     t.dataset.made || '',
+    process:  t.dataset.process || '',
+    note:     t.dataset.note || '',
+    'note-cn': t.dataset['note-cn'] || '',
+    url:      t.dataset.url || '',
+    articles: (() => { try { return JSON.parse(t.dataset.articles || '[]'); } catch(e) { return []; } })()
+  })).filter(p => p.src || p.kind === 'writing');
 
   const imgEl    = viewer.querySelector('[data-arch-img]');
   const counter  = viewer.querySelector('[data-arch-counter]');
   const titleEl  = viewer.querySelector('[data-arch-title]');
   const metaEl   = viewer.querySelector('[data-arch-meta]');
   const noteEl   = viewer.querySelector('[data-arch-note]');
+  const linkEl   = viewer.querySelector('[data-arch-link]');
   let idx = 0;
 
   const pad2 = n => String(n).padStart(2, '0');
+  /* 详情按藏品类型区分：摄影=大图+信息 / 文章=标题+摘录 / 手工=大图+材料+过程 */
   function show(i){
     idx = (i + pieces.length) % pieces.length;
     const p = pieces[idx];
-    imgEl.src = p.src;
+    const hasImg = !!p.src;
+    imgEl.src = p.src || '';
     imgEl.alt = p.alt || '';
+    imgEl.style.display = hasImg ? '' : 'none';
     counter.textContent = `${pad2(idx + 1)} / ${pad2(pieces.length)}`;
-    titleEl.textContent = p.title || '';
-    metaEl.textContent = p.meta || '';
-    metaEl.style.display = p.meta ? '' : 'none';
-    noteEl.textContent = p.note || '';
-    noteEl.style.display = p.note ? '' : 'none';
+    titleEl.textContent = p.title || (p.kind === 'handmade' ? 'Handmade object' : 'Collection');
+    const metaLine = [p.year, p.cap, p.kind === 'handmade' && p.material ? p.material : '', p.made]
+      .filter(Boolean).join(' · ');
+    metaEl.textContent = metaLine;
+    metaEl.style.display = metaLine ? '' : 'none';
+    /* 文章列表卡：详情区改成可点击的选篇列表，点具体某篇才跳公众号全文 */
+    if (p.kind === 'writing' && p.articles.length){
+      noteEl.innerHTML = p.articles.map((a, n) =>
+        `<a class="arch-pick" href="${escAttr(a.url)}" target="_blank" rel="noopener"><b>${String(n+1).padStart(2,'0')}</b>${escAttr(a.title)} <span>↗</span></a>`
+      ).join('');
+      noteEl.style.display = '';
+    } else {
+      noteEl.textContent = (p.kind === 'handmade' ? (p.process || p.note_cn || p.note) : (p.note_cn || p.note));
+      noteEl.style.display = noteEl.textContent ? '' : 'none';
+    }
+    /* 跳转链接：仅单篇文章/手工预留；文章列表卡用上面的选篇列表 */
+    if (p.url && !(p.kind === 'writing' && p.articles.length)){
+      linkEl.textContent = 'READ FULL TEXT · 阅读全文';
+      linkEl.href = p.url;
+      linkEl.style.display = '';
+    } else {
+      linkEl.style.display = 'none';
+    }
   }
   function open(i){
     show(i);
@@ -2326,12 +2551,197 @@ function bindArchiveViewer(el){
     document.body.style.overflow = '';
   }
 
+  /* 拖动重排：所有收藏品（照片/文章/手工/便签）统一可拖动。
+     offsetLeft/Top 不受 rotate 影响；移动超过阈值才算拖动，松手后停留在新位置、不吸附。
+     窄屏物件为 static，跳过拖动以免干扰滚动。 */
+  let dragEl = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, suppressClick = false;
+  if (canvas){
+    /* 画布高度随藏品自动加长：取所有藏品（含旋转后的视觉范围）的最大底边 + 留白，
+       保证没有照片/便签被中途截断。图片懒加载会改变高度，故图片载入后再算一次。 */
+    function fitCanvas(){
+      const first = canvas.querySelector('.arch-item');
+      if (first && getComputedStyle(first).position === 'static') return;
+      const cb = canvas.getBoundingClientRect();
+      let maxBottom = 0;
+      canvas.querySelectorAll('.arch-item').forEach(it => {
+        const r = it.getBoundingClientRect();
+        maxBottom = Math.max(maxBottom, r.bottom - cb.top);
+      });
+      if (maxBottom > 0) canvas.style.height = Math.ceil(maxBottom + 56) + 'px';
+    }
+    fitCanvas();
+    /* 图片加载完成后重算（懒加载图片初始高度为 0） */
+    canvas.querySelectorAll('.arch-item img').forEach(img => {
+      if (img.complete) return;
+      img.addEventListener('load', fitCanvas, { once: true });
+    });
+    window.addEventListener('resize', fitCanvas);
+    el._archFit = fitCanvas;
+    canvas.addEventListener('pointerdown', e => {
+      const it = e.target.closest('.arch-item');
+      if (!it || getComputedStyle(it).position === 'static') return;
+      dragEl = it; moved = false;
+      it.setPointerCapture(e.pointerId);
+      it.classList.add('dragging');
+      sx = e.clientX; sy = e.clientY;
+      ox = it.offsetLeft; oy = it.offsetTop;
+      canvas.querySelectorAll('.arch-item').forEach(x => { if (x !== it) x.style.zIndex = 1; });
+      it.style.zIndex = 99;
+      e.preventDefault();
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!dragEl) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+      if (!moved) return;
+      dragEl.style.left = ox + dx + 'px';
+      dragEl.style.top  = oy + dy + 'px';
+    });
+    const endDrag = () => {
+      if (!dragEl) return;
+      dragEl.classList.remove('dragging');
+      if (moved) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); fadeHintOnce(); fitCanvas(); }
+      dragEl = null;
+      if (cursor) cursor.classList.remove('drag');
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    /* Estro 风格波点：跟随鼠标、带缓动滞后；悬停/拖动藏品时浮在物件上并放大。
+       只在画布内、且鼠标靠近可拖动藏品时显示，静止/离开时隐去，不铺满背景。 */
+    const cursor = el.querySelector('.arch-cursor');
+    let curX = 0, curY = 0, tgtX = 0, tgtY = 0, rafId = null, curVisible = false;
+    const ease = 0.18;
+    function moveCursor(){
+      curX += (tgtX - curX) * ease;
+      curY += (tgtY - curY) * ease;
+      if (cursor){
+        cursor.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
+      }
+      rafId = requestAnimationFrame(moveCursor);
+    }
+    function setCursorTarget(x, y){ tgtX = x; tgtY = y; }
+    function showCursor(){
+      if (!cursor) return;
+      curVisible = true;
+      cursor.classList.add('on');
+      if (!rafId) rafId = requestAnimationFrame(moveCursor);
+    }
+    function hideCursor(){
+      if (!cursor || !curVisible) return;
+      curVisible = false;
+      cursor.classList.remove('on', 'hover', 'drag');
+    }
+    canvas.addEventListener('pointermove', e => {
+      setCursorTarget(e.clientX, e.clientY);
+      const it = e.target.closest('.arch-item');
+      const isInteract = it && getComputedStyle(it).position !== 'static';
+      /* 空白处也显示小球（小、淡）；漂到藏品上放大、变清楚；拖动最大 */
+      showCursor();
+      if (cursor){
+        if (dragEl) cursor.classList.add('drag');
+        else if (isInteract) cursor.classList.add('hover');
+        else cursor.classList.remove('drag', 'hover');
+      }
+    });
+    canvas.addEventListener('pointerenter', showCursor);
+    canvas.addEventListener('pointerleave', hideCursor);
+  }
+
+  /* DRAG TO EXPLORE 提示：首次成功拖动后适度淡出（不隐藏，新访客仍可见） */
+  const hint = el.querySelector('.arch-draghint');
+  let hintFaded = false;
+  function fadeHintOnce(){
+    if (hint && !hintFaded) { hintFaded = true; hint.classList.add('faded'); }
+  }
+
+  /* RESET ARRANGEMENT：恢复初始位置、大小、角度、层级。
+     ?arrange=1 排版模式：按钮改为「复制版式」，把当前布局导出为 JSON 供回填 CMS。 */
+  const arrangeMode = /[?&]arrange=1/.test(location.search);
+  const resetBtn = el.querySelector('.arch-reset');
+  if (resetBtn){
+    if (arrangeMode){
+      document.body.classList.add('arrange');
+      resetBtn.textContent = 'COPY LAYOUT · 复制版式';
+      /* 排版模式：每件藏品加缩放手柄，拖动改宽度（高度按图片比例自动），可调照片在面板上的显示大小 */
+      thumbs.forEach(t => {
+        const h = document.createElement('span');
+        h.className = 'arch-resize'; h.setAttribute('aria-hidden', 'true');
+        t.appendChild(h);
+        h.addEventListener('pointerdown', e => {
+          e.stopPropagation(); e.preventDefault();
+          const startX = e.clientX, startW = t.getBoundingClientRect().width;
+          const cb = canvas.getBoundingClientRect();
+          h.setPointerCapture(e.pointerId);
+          const move = ev => {
+            const dx = ev.clientX - startX;
+            const w = Math.max(60, startW + dx);
+            t.style.width = (w / cb.width * 100).toFixed(1) + '%';
+          };
+          const up = () => { h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up);
+            if (el._archFit) el._archFit(); };
+          h.addEventListener('pointermove', move);
+          h.addEventListener('pointerup', up);
+        });
+      });
+      resetBtn.addEventListener('click', () => {
+        const cb = canvas.getBoundingClientRect();
+        const out = thumbs.map(t => {
+          const r = t.getBoundingClientRect();
+          return {
+            id: t.dataset.kind === 'note' ? '便签' : (t.dataset.titleCn || t.dataset.title || ''),
+            pos: {
+              l: ((r.left - cb.left) / cb.width * 100).toFixed(1) + '%',
+              t: Math.round(r.top - cb.top) + 'px',
+              w: (r.width / cb.width * 100).toFixed(1) + '%',
+              r: Number((t.dataset.baseRot || 0))
+            }
+          };
+        });
+        const json = JSON.stringify(out, null, 2);
+        (navigator.clipboard ? navigator.clipboard.writeText(json) : Promise.reject()).catch(() => {}).finally(() => {
+          resetBtn.textContent = 'COPIED ✓ 已复制';
+          setTimeout(() => { resetBtn.textContent = 'COPY LAYOUT · 复制版式'; }, 1600);
+        });
+        console.log(json);
+      });
+    } else {
+      resetBtn.addEventListener('click', () => {
+        thumbs.forEach(t => {
+          if (t.dataset.baseLeft !== undefined) {
+            t.style.left = t.dataset.baseLeft;
+            t.style.top = t.dataset.baseTop;
+            t.style.width = t.dataset.baseWidth;
+            t.style.transform = `rotate(${t.dataset.baseRot}deg)`;
+            t.style.zIndex = '';
+          }
+        });
+        if (el._archFit) el._archFit();
+      });
+    }
+  }
+  /* 记录每件藏品的初始布局，供 RESET 使用 */
+  thumbs.forEach(t => {
+    const cs = getComputedStyle(t);
+    t.dataset.baseLeft = t.style.left || cs.left;
+    t.dataset.baseTop  = t.style.top || cs.top;
+    t.dataset.baseWidth = t.style.width || cs.width;
+    const rot = /rotate\((-?[\d.]+)deg\)/.exec(t.style.transform || '');
+    t.dataset.baseRot = rot ? rot[1] : '0';
+  });
+
+
   thumbs.forEach(t => {
     const i = Number(t.dataset.piece) || 0;
-    t.addEventListener('click', () => open(i));
-    t.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
-    });
+    /* 便签可拖动但无详情，点击不打开查看器 */
+    const opens = t.dataset.kind !== 'note';
+    if (opens){
+      /* 全部藏品点击打开详情查看器；文章卡在查看器里展示选篇列表，点具体某篇才跳公众号 */
+      t.addEventListener('click', () => { if (!suppressClick) open(i); });
+      t.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+      });
+    }
   });
   viewer.querySelector('[data-arch-close]').addEventListener('click', close);
   viewer.querySelector('[data-arch-prev]').addEventListener('click', () => show(idx - 1));
@@ -2346,6 +2756,84 @@ function bindArchiveViewer(el){
     return false;
   };
   el._archClose = close;
+
+  /* 留言板：云端数据库公开留言（仅 WorkBuddy 托管域名生效，跨访客共享）；
+     本机 / GitHub Pages 或 SDK/网络失败时退回 localStorage（只存本机，不跨设备）。
+     SDK 可选加载，加载失败不影响页面。 */
+  const gb = el.querySelector('[data-guestbook]');
+  if (gb){
+    const listEl = gb.querySelector('[data-gb-list]');
+    const countEl = gb.querySelector('[data-gb-count]');
+    const formEl = gb.querySelector('[data-gb-form]');
+    const inputEl = formEl.querySelector('input');
+    const KEY = 'asc-archive-guestbook';
+    const fmt = t => { const d = new Date(t); return isNaN(d) ? '' : `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; };
+    /* 云端留言：Supabase REST 直连。读取公开、写入匿名。
+       失败时明确提示，绝不静默把留言只存进访客本机（那样会让人以为留言成功）。 */
+    const SB_URL = 'https://ixnzfxbsmrmubywtowvr.supabase.co';
+    const SB_KEY = 'sb_publishable_LgHsIVUn-i05Ott6ILyoBw_R7714v-H';
+    const sbHeaders = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+    /* GET 不能带 Content-Type：会触发 CORS 预检并被拒，导致读取全部失败 */
+    const sbRead = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
+    let lastMsgs = [];
+    function paint(msgs){
+      lastMsgs = msgs;
+      countEl.textContent = msgs.length;
+      if (!msgs.length){ listEl.innerHTML = `<div class="arch-gb-msg arch-gb-empty">还没有留言，写下第一句吧。</div>`; return; }
+      listEl.innerHTML = msgs.map(m => `<div class="arch-gb-msg">${escAttr(m.text)}<time>${escAttr(m.time)}</time></div>`).join('');
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+    function paintError(msg){
+      listEl.innerHTML = `<div class="arch-gb-msg arch-gb-empty">${escAttr(msg)}</div>`;
+      countEl.textContent = '!';
+    }
+    async function loadMsgs(){
+      /* 注意：不能在 URL 上挂 &_=时间戳 之类参数，PostgREST 会当成过滤器解析并返回 400；
+         防缓存靠 cache:'no-store' 请求头即可。 */
+      const r = await fetch(`${SB_URL}/rest/v1/guestbook?select=message,created_at&order=created_at.desc&limit=50`,
+        { headers: sbRead, cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const rows = await r.json();
+      if (!Array.isArray(rows)) throw new Error('bad payload');
+      return rows.map(x => ({ text: x.message, time: fmt(x.created_at) }));
+    }
+    loadMsgs().then(paint).catch(() => paintError('留言板暂时连不上，稍后刷新试试。'));
+    /* 自动刷新：访客停留时每 30 秒拉一次，别人新留言会自动滚进来 */
+    let gbTimer = null;
+    function startGbpoll(){
+      if (gbTimer) return;
+      gbTimer = setInterval(() => {
+        if (!document.body.contains(gb)) { clearInterval(gbTimer); gbTimer = null; return; }
+        if (document.hidden) return;
+        loadMsgs().then(paint).catch(() => {});
+      }, 30000);
+    }
+    startGbpoll();
+    formEl.addEventListener('submit', async e => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+      const btn = formEl.querySelector('button');
+      inputEl.disabled = true; if (btn) btn.disabled = true;
+      try {
+        const r = await fetch(`${SB_URL}/rest/v1/guestbook`, {
+          method: 'POST',
+          headers: { ...sbHeaders, Prefer: 'return=minimal' },
+          body: JSON.stringify({ message: text, name: null })
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        inputEl.value = '';
+        paint([{ text, time: fmt(new Date()) }].concat(lastMsgs));
+        loadMsgs().then(paint).catch(() => {});
+      } catch(err) {
+        paintError('留言没有发出去，请检查网络后重试。');
+      } finally {
+        inputEl.disabled = false; if (btn) btn.disabled = false;
+      }
+    });
+    /* 输入框内点击/拖动不触发整张便签拖动 */
+    formEl.addEventListener('pointerdown', e => e.stopPropagation());
+  }
 }
 
 function applyLabel(lb){

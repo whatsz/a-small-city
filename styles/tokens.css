@@ -125,6 +125,22 @@
   --room-archive-bg: #D4D2CE;--room-archive-ink: #1D1B16;--room-archive-accent: #7A7468;
   --room-profile-bg: #F5F1E8;--room-profile-ink: #1E1B14;--room-profile-accent: #A67C3D;
 
+  /* ---------- ARCHIVE 收藏画布 · 纸本材质（2026-12-18 最终修改） ----------
+     三种收藏品各自的纸色：摄影哑光相纸 / 文章打字纸 / 手工记录卡，另有便签纸。
+     图钉、微光等静态装饰用 --accent-room（C2）；交互反馈只用 --accent-action。 */
+  --arch-paper: #F8F4EA;        /* 摄影：哑光相纸暖白边 */
+  --arch-bg: #F6F1E7;           /* ARCHIVE 画布背景：比站点 --color-paper 略暖的纸白，不泛黄 */
+  --arch-paper-2: #F4EFE4;      /* 摄影：第二张相纸的细微色差 */
+  --arch-paper-3: #FBF8F1;      /* 摄影：第三张相纸的细微色差 */
+  --arch-sheet: #FBF7EE;        /* 文章：打字纸 */
+  --arch-sheet-2: #F5F0E5;      /* 文章：第二张纸的细微色差 */
+  --arch-record: #F3EDE0;       /* 手工：作品记录卡 */
+  --arch-note-bg: #EDE5D5;      /* 便签纸 */
+  --arch-ink: #3A3228;          /* 纸上墨迹 */
+  --arch-ink-soft: rgba(58,50,40,.66);
+  --arch-line: rgba(58,50,40,.16);
+  --arch-shadow: rgba(50,40,26,.16);
+
   /* ---------- 间距梯级（新页面唯一可用值） ---------- */
   --space-1: 4px;
   --space-2: 8px;

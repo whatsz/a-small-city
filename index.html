@@ -14,6 +14,22 @@
 <link rel="stylesheet" href="./styles/typography.css">
 <link rel="stylesheet" href="./styles/spacing.css">
 <link rel="stylesheet" href="./styles/components.css">
+<!-- 关键字体预加载：微信等 WebView 中若分片到得晚，会退回系统字体，字形宽度与字重都会变 -->
+<link rel="preload" href="./fonts/cormorant-garamond/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/cormorant-garamond/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-118-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-117-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-116-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-115-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-114-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-119-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-113-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-112-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-111-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-110-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-109-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-108-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/noto-serif-sc/noto-serif-sc-105-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{
     --paper:#F3EDE2;
@@ -32,6 +48,9 @@
   }
   *{box-sizing:border-box}
   html,body{height:100%;margin:0}
+  /* 阻止 iOS 微信 WKWebView 在横竖屏/系统字体设置变化时自行放大文字。
+     Android Chrome/vivo 的整体字体偏大来自浏览器层缩放，CSS 无法覆盖，见 spec/page-specs 记录 */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{
     background:var(--paper);
     color:var(--ink);
@@ -623,7 +642,9 @@
   .arch-item:focus-visible{outline:1px solid var(--accent-action);outline-offset:4px}
 
   /* 摄影：哑光相纸，暖白边，不同色差 */
-  .arch-ph{padding:var(--space-2) var(--space-2) clamp(26px,3.4vh,34px);background:var(--arch-paper);
+  /* 图注 .arch-cap 相对本相纸定位：桌面端卡片本身是定位祖先时可省略，但手机端卡片改为 static 后，
+     若不在此声明 relative，16 个图注会失去参照、全部堆到同一坐标（压在便签输入框下方形成乱码方块） */
+  .arch-ph{position:relative;padding:var(--space-2) var(--space-2) clamp(26px,3.4vh,34px);background:var(--arch-paper);
     box-shadow:0 4px 10px var(--arch-shadow),0 1px 2px rgba(50,40,26,.14);
     /* 哑光纸面微颗粒 */
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0.04 0'/></filter><rect width='60' height='60' filter='url(%23p)'/></svg>"),none}
@@ -782,10 +803,6 @@
   .pf-nav-item i{font-style:normal;color:var(--accent-room)}
   .pf-nav-item:hover,.pf-nav-item:focus-visible{color:var(--accent-action);outline:none}
 
-  /* 01 区块底部的翻页条：左「01 / 03」，右「← →」，下接通栏分栏线 */
-  .pf-pager{display:flex;align-items:center;justify-content:space-between;padding:clamp(18px,2.9vw,42px) 0 12px;font-family:"SF Mono","Menlo","IBM Plex Mono","Roboto Mono","Courier New",monospace;font-size:var(--fs-eyebrow);letter-spacing:.2em;color:var(--rmute)}
-  .pf-pager-arrows{display:flex;gap:18px;color:var(--rink)}
-
   /* 版式比例取自参考图（1024 宽量测）：左右页边距 5%，人像 528×540 占页宽 51.6% 贴右，文字列 27%。
      三个区块之间为通栏细线（.pf-rule），区块内留白按参考图逐段对应。 */
   .pf-rule{border:none;border-top:1px solid var(--rline);margin:0;width:100%}
@@ -865,6 +882,8 @@
     .place-spread{grid-template-columns:1fr}
     .place-hero{min-height:240px}
     .pf-intro{grid-template-columns:1fr}
+    /* 手机端主标题被 .room h1 压到 10.5vw，.cn 的 .3em 会掉到正文以下；设下限 --fs-body-serif 保证不低于正文，宽屏仍按 .3em */
+    .pf-title .cn{font-size:max(var(--fs-body-serif),.3em)}
     .pf-portrait{order:-1;align-self:auto}
     .pf-portrait img{max-width:420px;height:auto;aspect-ratio:1.03}
     .pf-ap-grid{grid-template-columns:1fr}
@@ -873,10 +892,11 @@
     .pf-cta-link{padding:6px 16px}
     .pf-cta-link:first-child{border-left:0;padding-left:0}
     .pf-tl-svg{display:none}
-    .pf-tl-vertical{display:block;border-left:1px solid var(--rline);margin-left:6px;padding-left:0}
+    /* 菱形旋转后外接框会越出 .inner 的 overflow-x:hidden；留 10px 并把节点中心对回竖线 */
+    .pf-tl-vertical{display:block;border-left:1px solid var(--rline);margin-left:10px;padding-left:0}
     .pf-tl-vrow{position:relative;padding:0 0 26px 22px}
     .pf-tl-vrow:last-child{padding-bottom:6px}
-    .pf-tl-vnode{position:absolute;left:-6.5px;top:6px;width:9px;height:9px;background:var(--rbg);border:1.5px solid var(--accent-room);transform:rotate(45deg)}
+    .pf-tl-vnode{position:absolute;left:-5px;top:6px;width:9px;height:9px;background:var(--rbg);border:1.5px solid var(--accent-room);transform:rotate(45deg)}
     .pf-tl-vrow--special .pf-tl-vnode{background:var(--accent-room)}
     .pf-tl-vbody{padding-top:0}
     .pf-tl-vbody .pf-tl-time{margin-bottom:3px}
@@ -887,10 +907,12 @@
     /* ARCHIVE：窄屏画布退化为纵向堆叠，关闭拖动避免干扰滚动；INDEX 折叠为入口 */
     .arch-canvas{height:auto;display:flex;flex-direction:column;gap:16px;align-items:center;
       background-image:none}
+    /* 移动端已禁用拖动：必须放开 touch-action，否则手指落在卡片上无法滚动 */
     .arch-canvas .arch-item{position:static!important;width:min(420px,100%)!important;
-      transform:none!important;cursor:default}
+      transform:none!important;cursor:default;touch-action:pan-y}
     .arch-canvas .arch-item:active{cursor:default}
-    .arch-toolbar{margin-bottom:8px}
+    /* 移动端已禁用拖动，DRAG TO EXPLORE 提示与 RESET 均无作用，整条工具栏隐藏 */
+    .arch-toolbar{display:none}
     .arch-head{flex-direction:column;gap:18px}
   }
   .room .rv{opacity:0;transform:translateY(20px)}
@@ -939,6 +961,9 @@
     .room{padding:26px 22px;justify-content:flex-start;padding-top:68px}
     .room .cols{grid-template-columns:1fr;gap:26px}
     .room h1{font-size:var(--fs-title-roomh1)}
+    /* 移动端统一纸纹合成：避开 X5 / 旧 WKWebView 对 multiply 的渲染差异 */
+    #grain{mix-blend-mode:normal;opacity:.10}
+    body.inside #grain{opacity:.05}
   }
   @media (prefers-reduced-motion:reduce){
     #grain{animation:none}
@@ -2208,7 +2233,8 @@ function renderRoom(el, d){
         </div>
         <div class="arch-viewer-stage">
           <button class="arch-viewer-nav prev" data-arch-prev type="button" aria-label="previous">‹</button>
-          <img data-arch-img src="" alt="">
+          <!-- 空 src 会被浏览器当成当前页面 URL 去加载，失败后在图上渲染出 tofu 方块；初始隐藏，show() 时会设 src 并显示 -->
+          <img data-arch-img alt="" style="display:none">
           <button class="arch-viewer-nav next" data-arch-next type="button" aria-label="next">›</button>
         </div>
         <div class="arch-viewer-meta">
@@ -2362,7 +2388,6 @@ function renderRoom(el, d){
         </div>
         ${portrait}
       </section>
-      <div class="pf-pager rv" style="--d:2"><span>${esc(intro.pager || '01 / 03')}</span><span class="pf-pager-arrows"><i>←</i><i>→</i></span></div>
       <hr class="pf-rule">
 
       <section class="pf-approach" aria-label="Approach">

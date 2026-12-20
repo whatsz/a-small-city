@@ -35,7 +35,7 @@ ARCHIVE 是**个人收藏画布**展馆：不以某个城市或地点为主题�
 
 - **容器**：`position:relative; width:100%; height:clamp(900px,135vh,1220px)`，**透明**（`background:transparent`）——底板牛皮纸纹理从馆级背景透出，画布自身无底色。
 - **藏品项**（`.arch-item`）：`position:absolute`，用 `left/top/width/transform:rotate` 散落。坐标写在 `people.json` 每件的 `pos`（`l/t/w/r`），CMS 可编辑。
-- **摄影**（`.arch-ph`）：哑光相纸 `var(--arch-paper)` + 纸面微颗粒，三种色差 `.c2/.3`；底部 `.arch-cap` 等宽短图注。
+- **摄影**（`.arch-ph`）：哑光相纸 `var(--arch-paper)` + 纸面微颗粒，三种色差 `.c2/.3`；底部 `.arch-cap` 等宽短图注。**`.arch-ph` 必须 `position:relative`**——`.arch-cap` 是 `position:absolute`，桌面端靠 `.arch-item` 作定位祖先，但手机端 `.arch-item` 改为 `static` 后，若不在此声明 relative，全部 16 个图注会失去参照堆到同一坐标，压在便签输入框下方形成一串 tofu 方块。
 - **手工**（`.arch-ph`）：与摄影**相同相纸形式**，复用 `.arch-ph`，6 张真实作品照片（`media/handmade-01.webp` … `06.webp`，来自旧站"手工作品及小画儿"），文字描述后补。
 - **文章列表卡**（`.arch-sheet`）：一张打字纸列出全部文章标题（`.arch-sheet-list`，字号 `--fs-arch-article`=12px，牛皮纸上阅读清楚且不抢摄影），点击卡片在查看器里选篇；不逐篇铺在画布上。卡片标题 `h3` 用衬线 1.05em。
 - **便签留言板**（`.arch-note`）：`var(--arch-note-bg)`，斜体，顶部标注「留言板 · guestbook」+计数，留言区限高滚动，下方输入框可投稿。**留言跨访客共享**：接 Supabase 外部后端（PostgREST，表 `public.guestbook`，RLS 公开读+匿名插入、无删改防篡改），30s 轮询自动刷新，新留言自动滚入；读取失败显示「留言板暂时连不上」、提交失败显示「留言没有发出去」并恢复输入框。素材来源：底板牛皮纸为 Wikimedia Commons 素材（CC BY 2.0），署名置于馆内合适处。
@@ -61,7 +61,7 @@ ARCHIVE 是**个人收藏画布**展馆：不以某个城市或地点为主题�
 
 ## 响应式
 
-- **窄屏（≤860px）**：`.arch-canvas` 退为纵向 flex 流，`height:auto`，无颗粒底；藏品 `position:static`、宽度 `min(420px,100%)`、禁用拖动以免干扰滚动；工具栏正常流式排列；光点隐藏。查看器保持全屏。
+- **窄屏（≤860px）**：`.arch-canvas` 退为纵向 flex 流，`height:auto`，无颗粒底；藏品 `position:static`、宽度 `min(420px,100%)`、禁用拖动以免干扰滚动；**藏品必须 `touch-action:pan-y`**——基础 `.arch-item` 的 `touch-action:none` 若未重置，手指落在照片卡上会被判定为拖动而吞掉滚动，表现为「滑到第二张就卡住」；**工具栏 `.arch-toolbar` 整条隐藏**（`DRAG TO EXPLORE` 提示与 `RESET ARRANGEMENT` 在移动端无作用，2026-12-20 定）；藏品顺序即 JSON `items` 数组顺序，手机端按此纵向排列；光点隐藏。查看器保持全屏。
 
 ## 继承检查（ARCHIVE 用的 token）
 
@@ -83,5 +83,5 @@ ARCHIVE 是**个人收藏画布**展馆：不以某个城市或地点为主题�
 2. **遮名测试**：遮住"ARCHIVE"名称，访客能否判断这是"一组可自由整理的个人收藏"。
 3. **首屏**：标题导语、细线、工具栏、下方即见多件散落藏品。
 4. **画布整体**：藏品共同构成一张自由收藏画布，不是等宽网格或分区。
-5. **技术回归**：图片 file:// 与 HTTP 均加载；拖动不误弹查看器；文章卡点击显示选篇列表并跳公众号、照片/手工点击开详情、←/→、ESC 关闭且不退馆；RESET 恢复布局；移动端无横向溢出、可正常滚动；无页面报错。
+5. **技术回归**：图片 file:// 与 HTTP 均加载；拖动不误弹查看器；文章卡点击显示选篇列表并跳公众号、照片/手工点击开详情、←/→、ESC 关闭且不退馆；RESET 恢复布局（桌面）；移动端工具栏隐藏、藏品按 JSON 数组顺序纵向排列、无横向溢出、可正常滚动；**移动端 16 个 `.arch-cap` 图注须各有独立坐标（不堆叠）、便签输入框下方无 tofu 方块**；无页面报错。
 6. **e2e**：按本页真实结构写断言（`.arch-head` / `.arch-toolbar` / `.arch-canvas` / `.arch-item` 三形态 / 文章列表卡 / 手工照片 / 变色球 / 拖动 / 查看器 / 重置），不写跨馆联合选择器。

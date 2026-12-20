@@ -10,14 +10,15 @@
 2. **LEVEL 2 · 全局视觉** — `spec/global-design-system-v1.0.md`
    字体、字号、色彩、间距、组件、动效。附录 B · 冲突清单：**C1–C8 全部已裁决**（§2.3/§3.4/§4.3/§5.3/§7）。
    视觉层有疑问先查这里；标 `[待定]` 的条目**不得自行选边**。
-3. **LEVEL 3 · 页面施工** — `spec/page-specs/*.md`（页面专有）＋ `docs/SPEC-six-rooms.md`（六馆结构与验收）
+3. **LEVEL 3 · 页面施工** — `spec/page-specs/README.md`（**唯一入口**，列出七馆规范与文件归属）→ 再读对应馆的 `spec/page-specs/*.md`。
+   六馆总纲（遮名测试/保留清单/施工顺序/验收流程）见 `spec/SPEC-six-rooms.md`；其 §3 逐馆规格已过时，以 page-specs 为准（见该文件头部状态说明）。
 
-参考图索引：`spec/assets/references/reference-index.md`（哪张图对应哪个馆、借鉴什么、不要照搬什么）。
+参考图索引：`spec/assets/references/reference-index.md`（哪张图对应哪个馆、借鉴什么、不要照搬什么）。一致性验证：`spec/validation/home-profile-consistency.md`。历史留档：`spec/archive/`（仅供追溯，不得当施工依据）。
 
 ## 硬性规则
 - 六个展馆是六种不同的展览体验，**不是**同一套编辑式网页的六种排版变体。禁止给五馆套用同一种开场配方（编号→大标题→副标题→导语→标签→内容）。
 - 先展品后说明：进馆首屏应立即出现主要视觉（≤200px 距顶），不放宣言式介绍。
-- 施工顺序与逐馆验收标准见 SPEC 第 7、5 节，每馆完成截图对照后才进下一馆。
+- 施工顺序见 `spec/SPEC-six-rooms.md` §7（01 媒体路径 → 02 STORIES → 03 WORK → 04 CITY → 05 PLACES → 06 ARCHIVE → 07 PROFILE），逐馆验收标准见 §5；每馆完成截图对照后才进下一馆。
 - 媒体路径用相对入口的写法（`./media/...`），保证 file:// 双击打开也能加载。
 - 不许动：城市首页、建筑模型、小女孩行走逻辑、进退馆机制、原生技术架构。
 - 视觉层不许各自发明：新页面/改版只能引用 `styles/tokens.css` 的变量；不得在页面里新造色值、字号、间距。

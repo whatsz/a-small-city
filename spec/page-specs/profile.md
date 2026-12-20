@@ -3,7 +3,7 @@
 > **层级**：LEVEL 3 · 页面专有布局与交互
 > **上级**：`../exhibition-experience-v1.1.html`（体验与信息架构）＋ `../global-design-system-v1.0.md`（全局视觉）
 > **建筑 data-id**：`writing`（DOM 里仍是旧名，标签为 PROFILE）
-> **状态**：**完整版式规范**（2026-12-20 补齐）。与 `docs/SPEC-six-rooms.md` §3「06 PROFILE」的关系：那份文件定「取消文学化宣言、直接进入两层分档」的方向，本文件定当前实现的版式、交互与验收。`docs/PROFILE-维护说明.md` 管字段怎么改、`docs/profile-copy-draft.md` 是文案草稿，两者都不替代本规范。
+> **状态**：**完整版式规范**（2026-12-20 补齐）。与 `../SPEC-six-rooms.md` §3「06 PROFILE」的关系：那份文件定「取消文学化宣言、直接进入两层分档」的方向，本文件定当前实现的版式、交互与验收。`profile-maintenance.md` 管字段怎么改、`../archive/profile-copy-draft.md` 是历史文案草稿，两者都不替代本规范。
 
 ## 定位与归属
 
@@ -98,7 +98,7 @@ PROFILE 是**编辑出版物式的人物档案**。访客的主观感受必须�
 
 ## 验收
 
-1. **截图对照**：桌面 1440×900 + 移动 375×812，对照 07A PROFILE 参考图；照 `docs/assets/validation/profile-body-final.jpg` 核对标题/正文字体。
+1. **截图对照**：桌面 1440×900 + 移动 375×812，对照 07A PROFILE 参考图；照 `../assets/validation/profile-body-final.jpg` 核对标题/正文字体。
 2. **遮名测试**：遮住「PROFILE」名称，访客应判断为「一份关于某个人的编辑式档案」，而不是「文章列表/项目案例页」。
 3. **首屏**：顶栏、大标题、肖像、中文引言可见；无占位媒体框、无文学化宣言。
 4. **分栏顶底**：1440px 下 `.pf-sec-eyebrow` 顶端与 `.pf-portrait img` 顶端实测同为 115.59px（顶底锁死）；375px 下肖像在文字之前、无横向溢出。

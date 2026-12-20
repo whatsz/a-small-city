@@ -26,6 +26,13 @@
 5. **继承检查**：本页用了哪些 `styles/tokens.css` 变量；有没有引入未登记的字号或色值。
 6. **验收**：遮名测试（遮住馆名还能认出是哪个馆）+ 1440/375 截图对照 07A 参考图。
 
-## 提醒
+## 施工入口与文件归属（2026-12-20 合并后）
 
-`docs/SPEC-six-rooms.md` 与 `docs/` 下其它文件目前与 `spec/` 并存，存在内容重叠。**在用户明确下令合并前，两边都不得删除或改写**；新写的页面规范放本目录，并注明与 `docs/SPEC-six-rooms.md` 对应小节的关系。
+**本文件是 LEVEL 3 的唯一入口**。施工模型读规范的顺序：`AGENTS.md` → LEVEL 1 `../exhibition-experience-v1.1.html` → LEVEL 2 `../global-design-system-v1.0.md` → **本文件** → 对应馆的 page-spec。不要再去找 `docs/`（已并入本目录树，`docs/` 已空）。
+
+- 下文各页规范中的 **`SPEC §N`** 一律指 `../SPEC-six-rooms.md`（六馆总纲：§0 遮名测试、§5 验收流程、§6 保留清单、§7 施工顺序）。该文件 §3 的逐馆规格**已过时**，以本目录各馆 page-spec 为准，详见该文件头部状态说明。
+- `profile-maintenance.md` 是 PROFILE 的内容操作手册（怎么改 `writing.json` 字段），不是版式规范。
+- `../archive/` 存历史留档：`../archive/profile-copy-draft.md`（文案草稿，已被 `content/rooms/writing.json` 取代）、`../archive/TASK-mobile-polish.md`（阶段 02 已完成任务清单）。**仅供追溯，不得当施工依据。**
+- 一致性验证见 `../validation/home-profile-consistency.md`；参考图索引见 `../assets/references/reference-index.md`。
+
+**施工顺序**（SPEC §7）：01 媒体路径 → 02 STORIES → 03 WORK → 04 CITY → 05 PLACES → 06 ARCHIVE → 07 PROFILE。素材不足时可用明确标注的结构测试素材验证版式，但不得当正式上线内容。

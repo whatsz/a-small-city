@@ -187,5 +187,7 @@ PROFILE 页所有内容集中在一个文件：**`content/rooms/writing.json`**�
 
 ## 修改后的验证
 
-改完 JSON 后，建议顺手测一下（或让 AI 帮忙跑）：
-`node .checks/verify-profile-v4.js` —— 覆盖 V4 Brief 的 8 项验收，28 项全部通过即正常。
+改完 JSON 后，起本地服务 `python3 -m http.server 8901`，再跑全站回归：
+`node .checks/e2e-fullsite.js` —— 含 PROFILE 结构与技术回归（当前 137 项断言）。
+
+> 注：早期文档提到的 `.checks/verify-profile-v4.js`（V4 Brief 8 项验收）已不存在，验收统一并入全站回归脚本。`.checks/` 在 `.gitignore` 内，本地验证工具，不入库。

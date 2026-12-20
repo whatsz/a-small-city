@@ -1,5 +1,7 @@
 # PROFILE 文案草稿（2026-12-15）
 
+> **历史留档（2026-12-20 归档）**：这是 PROFILE 文案的早期草稿，内容已被 `content/rooms/writing.json` 的实际文案取代。**仅供追溯，不得当施工依据**。现行文案见 `writing.json`，版式规范见 `../page-specs/profile.md`。
+
 来源：旧站「关于我」三段 + 「我的优势」清单。改写原则（Brief §06）：简短、准确、易于查找；不做冗长自传；不堆砌形容词。
 
 ## 首屏宣言标题（title_pre / title_em / title_post）

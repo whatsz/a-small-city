@@ -277,6 +277,13 @@
   #index .ix.now b{color:var(--accent-action)}
   #index .ix.now i{border-color:var(--accent-action);box-shadow:0 0 0 2px rgba(177,80,47,.13)}
   #index .ix.now i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--accent-action)}
+  /* 未开放馆（CITY / PLACES）：导航可见但标注建设中，虚线圆点示意未开放 */
+  #index .ix.uc{color:rgba(56,53,45,.46)}
+  #index .ix.uc:hover,#index .ix.uc.hov{color:rgba(56,53,45,.46)}
+  #index .ix.uc b{color:rgba(56,53,45,.4)}
+  #index .ix.uc i{order:4;border-style:dashed;border-color:rgba(56,53,45,.4);background:transparent}
+  #index .ix.uc i::after{content:none}
+  #index .ix.uc::after{order:5;content:"建设中";font-size:.82em;letter-spacing:.14em;color:rgba(56,53,45,.46)}
   @media (max-width:1100px){ .hud--tr{display:none} }
   @media (max-width:760px){
     #index{top:auto;bottom:18px;right:50%;transform:translateX(50%);flex-direction:row;gap:14px;
@@ -286,6 +293,7 @@
     #index .ix .en{display:none}
     #index .ix b{color:rgba(56,53,45,.55)}
     #index .ix i{display:none}
+    #index .ix.uc::after{display:none}
     #walk{bottom:84px}
   }
 
@@ -970,6 +978,67 @@
     .room .rv{transform:none}
     #stage img{transition:none}
   }
+  /* ------------------------------------------------ under-construction
+     建设中提示层：CITY / PLACES 暂未开放，点击入口或直达地址时拦截。
+     视觉规范：纸本底、衬线标题（--font-serif）、正文（--font-serif-cn）、
+     交互反馈仅用 --accent-action（C2）。 */
+  .uc-overlay{
+    position:fixed;inset:0;z-index:var(--z-overlay);
+    background:rgba(24,22,18,.55);
+    display:flex;align-items:center;justify-content:center;
+    padding:var(--gutter-stage);
+    animation:uc-fade var(--dur-base) var(--ease) both;
+  }
+  .uc-overlay[hidden]{display:none}
+  @keyframes uc-fade{from{opacity:0}to{opacity:1}}
+  .uc-card{
+    background:var(--color-paper);
+    border:1px solid var(--color-line);
+    max-width:min(480px,100%);
+    padding:var(--space-6) var(--space-5);
+    text-align:center;
+    animation:uc-rise var(--dur-slow) var(--ease) both;
+  }
+  @keyframes uc-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .uc-eyebrow{
+    font-family:var(--font-mono);
+    font-size:var(--fs-micro);
+    letter-spacing:var(--ls-wide);
+    text-transform:uppercase;
+    color:var(--accent-action);
+    margin-bottom:var(--space-2);
+  }
+  .uc-title{
+    font-family:var(--font-serif);
+    font-size:var(--fs-h2);
+    font-weight:var(--weight-regular);
+    line-height:var(--lh-tight);
+    color:var(--ink);
+    margin-bottom:var(--space-3);
+  }
+  .uc-desc{
+    font-family:var(--font-serif-cn);
+    font-size:var(--fs-body-serif);
+    line-height:var(--lh-body);
+    color:var(--muted);
+    margin-bottom:var(--space-5);
+  }
+  .uc-btn{
+    font-family:var(--font-serif);
+    font-size:var(--fs-body-serif);
+    font-weight:var(--weight-regular);
+    color:#fff;
+    background:var(--accent-action);
+    border:0;
+    padding:var(--space-2) var(--space-5);
+    cursor:pointer;
+    transition:filter var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+  }
+  .uc-btn:hover,.uc-btn:focus-visible{filter:brightness(1.08);outline:none}
+  @media (prefers-reduced-motion:reduce){
+    .uc-overlay,.uc-card{animation:none}
+    .uc-btn{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -1000,6 +1069,17 @@
     <button class="plate" data-id="coffee"  style="left:74.0%;top:49.5%" aria-label="04 PLACES"><b>04</b><span>PLACES</span><span class="tick"></span></button>
     <button class="plate" data-id="people"  style="left:57.3%;top:56.0%" aria-label="05 ARCHIVE"><b>05</b><span>ARCHIVE</span><span class="tick"></span></button>
     <button class="plate" data-id="writing" style="left:37.4%;top:40.4%" aria-label="06 PROFILE"><b>06</b><span>PROFILE</span><span class="tick"></span></button>
+  </div>
+</div>
+
+<!-- under-construction notice for CITY (life) & PLACES (coffee) -->
+<div class="uc-overlay" id="uc-overlay" hidden role="dialog" aria-modal="true"
+     aria-labelledby="uc-title" aria-describedby="uc-desc">
+  <div class="uc-card">
+    <p class="uc-eyebrow" id="uc-eyebrow">Under construction</p>
+    <h2 class="uc-title" id="uc-title">页面正在建设中</h2>
+    <p class="uc-desc" id="uc-desc">这一展馆尚未完成，暂时无法进入参观。请稍后再来，或先浏览已开放的其他展馆。</p>
+    <button class="uc-btn" id="uc-close" type="button">返回首页</button>
   </div>
 </div>
 
@@ -1614,7 +1694,51 @@ function girlOccluded(){
   return false;
 }
 
+/* ------------------------------------------------------------ under-construction
+   CITY (life) 与 PLACES (coffee) 暂未开放：拦截所有进馆入口（建筑点击、顶部导航、
+   步行路线翻页、直达地址），统一提示"页面正在建设中"，不渲染、不进入。 */
+const UNDER_CONSTRUCTION = new Set(['life', 'coffee']);
+
+const ucOverlay  = document.getElementById('uc-overlay');
+const ucTitle    = document.getElementById('uc-title');
+const ucDesc     = document.getElementById('uc-desc');
+const ucCloseBtn = document.getElementById('uc-close');
+let ucLastFocus  = null;
+
+const roomName = { life: 'CITY · 城市观察', coffee: 'PLACES · 值得发现的地方' };
+
+function showUnderConstruction(id){
+  const name = roomName[id] || id;
+  ucTitle.textContent = name + ' · 页面正在建设中';
+  ucDesc.textContent  = '「' + name + '」展馆尚未完成，暂时无法进入参观。请稍后再来，或先浏览已开放的其他展馆。';
+  ucLastFocus = document.activeElement;
+  ucOverlay.hidden = false;
+  if (ucCloseBtn) ucCloseBtn.focus();
+}
+
+function hideUnderConstruction(){
+  ucOverlay.hidden = true;
+  if (ucLastFocus && typeof ucLastFocus.focus === 'function') ucLastFocus.focus();
+  ucLastFocus = null;
+}
+
+if (ucCloseBtn) ucCloseBtn.addEventListener('click', hideUnderConstruction);
+if (ucOverlay) {
+  ucOverlay.addEventListener('click', (e) => { if (e.target === ucOverlay) hideUnderConstruction(); });
+  ucOverlay.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideUnderConstruction();
+  });
+}
+
+/* 导航标注：未开放馆在右侧导航标记「建设中」，点击仍会弹提示 */
+navEls.forEach(el => { if (UNDER_CONSTRUCTION.has(el.dataset.id)) el.classList.add('uc'); });
+
+/* 总闸：所有进馆路径都经 walkTo()，在此拦截未开放展馆 */
 function walkTo(id, from){
+  if (UNDER_CONSTRUCTION.has(id)){
+    showUnderConstruction(id);
+    return false;
+  }
   if (REDUCED || !SAMP){ open(id, from); return true; }
   const net = planRoute(id);
   if (!net){ open(id, from); return true; }
@@ -2009,6 +2133,9 @@ window.addEventListener('resize', () => {
    that Decap CMS edits (content/rooms/*.json). Media insertion is not part
    of the default room layout; it can be added later as an optional plugin. */
 function renderRoom(el, d){
+  /* 第三重保险：未开放展馆（CITY / PLACES）不渲染任何内容，
+     即使有人绕过入口直接调用渲染，页面也不会泄露未完成的展品。 */
+  if (el && UNDER_CONSTRUCTION.has(el.dataset.id)) return;
   /* ================= 共享工具（仅工具函数，无版式逻辑） ================= */
   const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const txt = v => {

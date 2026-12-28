@@ -41,21 +41,33 @@
         "title": "Make sense",
         "title_cn": "整理复杂的信息，",
         "desc": "让复杂的事情变得清晰。",
-        "link": { "label": "VIEW WORK", "href": "#work", "type": "room" }
+        "link": {
+          "label": "VIEW WORK",
+          "href": "",
+          "type": "room"
+        }
       },
       {
         "num": "02",
         "title": "Make things happen",
         "title_cn": "连接资源、协调合作，",
         "desc": "让项目向前推进。",
-        "link": { "label": "VIEW PROJECTS", "href": "#work", "type": "room" }
+        "link": {
+          "label": "VIEW PROJECTS",
+          "href": "",
+          "type": "room"
+        }
       },
       {
         "num": "03",
         "title": "Make things visible",
         "title_cn": "通过策划、设计和影像，",
         "desc": "将想法转化为成果。",
-        "link": { "label": "VIEW STORIES", "href": "#film", "type": "room" }
+        "link": {
+          "label": "VIEW STORIES",
+          "href": "#film",
+          "type": "room"
+        }
       }
     ]
   },
@@ -108,7 +120,7 @@
     "links": [
       {
         "label": "VIEW SELECTED WORK",
-        "href": "#work",
+        "href": "",
         "type": "room"
       },
       {

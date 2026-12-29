@@ -971,17 +971,18 @@
     #stage img{transition:none}
   }
   /* ------------------------------------------------ plate status
-     未开放馆的建筑铭牌状态：紧跟标签后的小字。
-     关闭馆 = (under construction)，用赤陶红弱化；交互反馈色不参与（C2）。
-     已开放馆不加任何标注。 */
+     建筑铭牌状态：紧跟标签、与馆名同大（1em），一眼可辨。
+     关闭馆 = (under construction) 赤陶红；开放馆 = (now open) 城市绿。
+     两色均为静态装饰（C2 room 层），不参与交互反馈。 */
   .plate .st{
     font-style:italic;
-    font-size:.62em;
+    font-size:1em;
     letter-spacing:.08em;
     text-transform:lowercase;
-    color:rgba(177,80,47,.8);
     text-shadow:inherit;
   }
+  .plate .st.st-closed{color:rgba(177,80,47,.92)}
+  .plate .st.st-open{color:var(--room-city-accent)}
 </style>
 </head>
 <body>
@@ -1632,12 +1633,12 @@ function girlOccluded(){
    状态直接标在首页建筑铭牌上（.plate .st），右侧导航不加标注。 */
 const UNDER_CONSTRUCTION = new Set(['work', 'life', 'coffee']);
 
-/* 建筑铭牌状态标注：关闭馆 (under construction) 红 / 开放馆 (now open) */
+/* 建筑铭牌状态标注（所有馆都标）：关闭馆 (under construction) 红 / 开放馆 (now open) 绿 */
 document.querySelectorAll('#plates .plate').forEach(el => {
-  if (!UNDER_CONSTRUCTION.has(el.dataset.id)) return;
+  const closed = UNDER_CONSTRUCTION.has(el.dataset.id);
   const st = document.createElement('i');
-  st.className = 'st';
-  st.textContent = '(under construction)';
+  st.className = 'st ' + (closed ? 'st-closed' : 'st-open');
+  st.textContent = closed ? '(under construction)' : '(now open)';
   st.setAttribute('aria-hidden', 'true');
   el.appendChild(st);
 });

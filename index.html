@@ -141,6 +141,10 @@
   .hud--tl .l2{color:var(--ink-soft)}
   .hud--tl .l3{color:var(--muted);letter-spacing:.22em}
   .hud--tr{top:clamp(16px,3.2vw,38px);right:var(--gutter-stage);text-align:right;color:var(--ink-soft)}
+  .hud--br{bottom:clamp(58px,8vw,88px);right:var(--gutter-stage);text-align:right;font-size:calc(var(--hud) * .82)}
+  .hud--br a{color:inherit;text-decoration:none;pointer-events:auto;border-bottom:1px solid transparent;transition:color var(--dur-350) var(--ease),border-color var(--dur-350) var(--ease)}
+  .hud--br a:hover,.hud--br a:focus-visible{color:var(--accent-action);border-bottom-color:var(--accent-action);outline:none}
+  .hud--br a:focus-visible{outline:1px solid var(--accent-action);outline-offset:3px}
   .dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:.18em;margin:0 .55em;opacity:.5}
   .hud-cn{font-style:normal;font-size:1em;color:var(--muted);letter-spacing:.18em;margin-left:.6em;text-transform:none}
   #hud-subtitle{text-transform:none;letter-spacing:.18em}
@@ -287,6 +291,13 @@
     #index .ix b{color:rgba(56,53,45,.55)}
     #index .ix i{display:none}
     #walk{bottom:84px}
+    /* 窄屏空间不足：walk 的脚印（纯装饰动画）track 右缘会伸到备案号左缘之内，
+       且 walk z-index 更高会抢走备案号左端的点击（elementFromPoint 实测），
+       故窄屏隐藏脚印、保留 walk 文字；备案号按要求与 walk 同线同字号 */
+    #walk .track{display:none}
+    /* 备案号：窄屏与 take a walk 同一水平线对齐（walk 移到 bottom:84px），右对齐；
+       字号与 walk 一致（继承 .hud 的 var(--hud)），不新造 */
+    .hud--br{bottom:84px}
   }
 
   /* --------------------------------------------------------------- rooms */
@@ -972,7 +983,7 @@
   }
   /* ------------------------------------------------ plate status
      建筑铭牌状态：紧跟标签、与馆名同大（1em），一眼可辨。
-     关闭馆 = (under construction) 赤陶红；开放馆 = (now open) 城市绿。
+     关闭馆 = 建设中 赤陶红；开放馆 = 已开放 城市绿。
      两色均为静态装饰（C2 room 层），不参与交互反馈。 */
   .plate .st{
     font-style:italic;
@@ -1021,8 +1032,11 @@
   <span class="l2" id="hud-subtitle">an ongoing exhibition of a person</span><span class="hud-cn" id="hud-subtitle-cn">一场持续生长的个人展览</span>
 </header>
 <div class="hud hud--tr" id="tr">
-  TANG MING<br>
-  SHENZHEN<span class="dot"></span>2026
+  © TANG MING<br>
+  SHENZHEN<span class="dot"></span>2027
+</div>
+<div class="hud hud--br" id="br">
+  <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">粤ICP备2026220725号</a>
 </div>
 
 <nav id="index" aria-label="places in the city">
@@ -1489,6 +1503,8 @@ function boot(){
   setTimeout(() => stage.classList.add('on'), 60);
   setTimeout(() => tlEl.classList.add('on'), 380);
   setTimeout(() => trEl.classList.add('on'), 560);
+  const brEl = document.getElementById('br');
+  if (brEl) setTimeout(() => brEl.classList.add('on'), 640);
   setTimeout(() => {
     plateEls.forEach((el, i) => setTimeout(() => el.classList.add('on'), i * 130));
   }, 900);
@@ -1633,12 +1649,12 @@ function girlOccluded(){
    状态直接标在首页建筑铭牌上（.plate .st），右侧导航不加标注。 */
 const UNDER_CONSTRUCTION = new Set(['work', 'life', 'coffee']);
 
-/* 建筑铭牌状态标注（所有馆都标）：关闭馆 (under construction) 红 / 开放馆 (now open) 绿 */
+/* 建筑铭牌状态标注（所有馆都标）：关闭馆 建设中 红 / 开放馆 已开放 绿 */
 document.querySelectorAll('#plates .plate').forEach(el => {
   const closed = UNDER_CONSTRUCTION.has(el.dataset.id);
   const st = document.createElement('i');
   st.className = 'st ' + (closed ? 'st-closed' : 'st-open');
-  st.textContent = closed ? '(under construction)' : '(now open)';
+  st.textContent = closed ? '建设中' : '已开放';
   st.setAttribute('aria-hidden', 'true');
   el.appendChild(st);
 });
